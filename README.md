@@ -61,3 +61,12 @@ As demos com login ou acesso restrito (`projetos/cafe`, `projetos/curso`, `proje
 - `frame-ancestors`, HSTS e `X-Content-Type-Options` só funcionam como cabeçalho HTTP, e o GitHub Pages não deixa configurar
   cabeçalhos; a CSP em `<meta>` cobre o resto.
 - O PIN do painel da cozinha (6 dígitos) destrava um terminal compartilhado; em produção cada pessoa teria login próprio.
+
+## Publicar na Cloudflare Pages com domínio próprio
+1. Na Cloudflare: Workers & Pages > Create > Pages > Connect to Git, escolha este repositório.
+   Framework: None. Build command: `node gerar-cabecalhos.mjs`. Output directory: `/`. Cada envio ao `main` publica sozinho.
+2. Em Custom domains, adicione o domínio (e o `www`). Com o DNS do domínio na Cloudflare, o certificado sai sozinho.
+3. Rode `node trocar-dominio.mjs seudominio.com.br`, depois `node gerar.mjs` e `node gerar-cabecalhos.mjs`, confira com `git diff` e envie.
+   Os links para o código no GitHub e para os sites da clínica (que continuam no GitHub Pages) não mudam.
+4. O `_headers` (gerado) põe HSTS, CSP e os outros cabeçalhos de segurança. Script embutido novo ou alterado só roda
+   depois de `node gerar-cabecalhos.mjs`; o build da Cloudflare já faz isso a cada envio.
