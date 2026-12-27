@@ -28,7 +28,7 @@ function ancora(t) {
 function montar(d) {
   const r = Object.assign({ verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de" }, d.rotulos);
   // O HTML já vem pronto do gerar.mjs; aqui ele é refeito para refletir o dados.js atual.
-  ["logo", "avatar", "palcoAbas", "palcoTela", "sobreTexto", "habilidades", "listaProjetos", "listaOutros", "listaExperiencia", "listaContato"]
+  ["logo", "avatar", "palcoAbas", "palcoTela", "sobreTexto", "habilidades", "ofertas", "listaProjetos", "listaOutros", "listaExperiencia", "listaContato"]
     .forEach((id) => $(id) && $(id).replaceChildren());
   $("logo").append(iniciais(d.nome), el("span", { textContent: "." }));
   $("nome").textContent = d.nome;
@@ -79,6 +79,31 @@ function montar(d) {
 
   const fone = (d.contato.telefone || "").replace(/\D/g, ""); // só dígitos, com DDD
   const zap = (texto) => `https://wa.me/55${fone}?text=${encodeURIComponent(texto)}`;
+
+  // o que eu faço
+  const o = d.ofertas;
+  $("ofertas").append(
+    el("h2", { className: "titulo", textContent: o.titulo }),
+    el("p", { className: "ofertas-intro", textContent: o.intro }),
+    el("ul", { className: "ofertas" }, o.itens.map((i) => el("li", { className: "oferta" }, [
+      el("div", {}, [el("h3", { textContent: i.titulo }), el("p", { className: "card-tipo", textContent: i.tipo })]),
+      el("div", {}, [
+        el("p", { textContent: i.texto }),
+        el("p", { className: "oferta-para" }, [el("strong", { textContent: o.para + ":" }), ` ${i.para}.`]),
+      ]),
+      el("div", { className: "oferta-modelos" }, [
+        el("p", { textContent: o.testar }),
+        ...Object.entries(i.modelos).map(([nome, texto]) => {
+          const p = d.projetos.find((x) => partesTitulo(x.titulo)[0] === nome);
+          return p && !pendente(p.demo) ? el("a", { href: p.demo, target: "_blank", rel: "noopener", textContent: texto + " ↗" }) : null;
+        }),
+      ]),
+    ]))),
+    el("div", { className: "oferta-outro" }, [
+      el("p", { textContent: o.outro }),
+      fone ? el("a", { className: "btn", href: zap(d.mensagens.geral), target: "_blank", rel: "noopener", textContent: o.botao }) : null,
+    ])
+  );
 
   // projetos
   d.projetos.forEach((p) => {

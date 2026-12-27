@@ -39,8 +39,61 @@ const DADOS = {
     "Você fala direto comigo do começo ao fim. Sou formada em Engenharia de Software pela UTFPR (2023) e cuido tanto da parte que o seu cliente vê quanto da que funciona por trás, como pedidos, agendamentos e painéis.",
   ],
 
+  // Seção "O que eu faço": cada item parte do que o cliente quer resolver. "modelos" liga o nome do projeto (antes do " · ") ao texto do link.
+  ofertas: {
+    titulo: "O que eu faço",
+    intro: "Comece pelo que você quer resolver no seu negócio. Cada item tem um modelo funcionando, de um negócio fictício, para você testar agora.",
+    para: "Para",
+    testar: "Teste um modelo",
+    itens: [
+      {
+        titulo: "Vender pela internet",
+        tipo: "Loja virtual",
+        texto: "Seus produtos com foto, preço, carrinho e pagamento, em uma loja que você atualiza sem depender de programador.",
+        para: "moda, cosméticos, alimentos, artesanato, produtos por assinatura",
+        modelos: { "Grão Norte": "Loja de cafés", "Novelo": "Loja de fios" },
+      },
+      {
+        titulo: "Receber pedidos prontos no WhatsApp",
+        tipo: "Cardápio digital e delivery",
+        texto: "O cliente escolhe os itens, vê a taxa de entrega e envia o pedido completo. Você não precisa anotar nada.",
+        para: "restaurante, pizzaria, lanchonete, confeitaria, marmitaria",
+        modelos: { "Brasa & Massa": "Pizzaria" },
+      },
+      {
+        titulo: "Marcar horários e reservas",
+        tipo: "Agendamento online",
+        texto: "O cliente vê os horários ou as datas livres, sabe o preço e faz o pedido a qualquer hora, sem esperar a sua resposta.",
+        para: "clínica, salão, barbearia, estúdio, aulas particulares, pousada",
+        modelos: { "Lá 440": "Afinador de pianos", "Pousada Remanso": "Pousada" },
+      },
+      {
+        titulo: "Apresentar o seu trabalho",
+        tipo: "Site para empresas e profissionais",
+        texto: "Quem procura você entende o que faz, vê exemplos do seu serviço e chama no WhatsApp com um toque.",
+        para: "advocacia, contabilidade, arquitetura, construção, imobiliária, prestadores de serviço",
+        modelos: { "Queiroga & Amarante": "Escritório de advocacia", "Vão Livre": "Escritório de arquitetura", "Oficina Ladrilho": "Oficina de restauro", "Morada Serra": "Imobiliária" },
+      },
+      {
+        titulo: "Divulgar um curso, um evento ou uma oferta",
+        tipo: "Página de venda",
+        texto: "Uma página só, com o que a pessoa precisa saber para se inscrever, comprar o ingresso ou pedir um orçamento.",
+        para: "cursos, professores, festivais, lançamentos, energia solar",
+        modelos: { "Trilha Aquarela": "Curso de aquarela", "Ponteio": "Festival de música", "Telhado Claro": "Energia solar" },
+      },
+      {
+        titulo: "Tirar o atendimento do papel",
+        tipo: "Sistema web sob medida",
+        texto: "O cliente acompanha o serviço e aprova o orçamento pelo site, sem precisar ligar para saber se já ficou pronto.",
+        para: "assistência técnica, oficina, ateliê, escola, serviços com várias etapas",
+        modelos: { "Ponteiro": "Relojoaria" },
+      },
+    ],
+    outro: "Não achou o seu caso? Me conte como você atende hoje, e eu digo o que dá para fazer.",
+    botao: "Contar pelo WhatsApp",
+  },
+
   habilidades: {
-    "O que eu faço": ["Sites para empresas", "Lojas virtuais", "Cardápio digital", "Agendamento online"],
     "O que você recebe": ["Site que funciona no celular", "Contato direto pelo WhatsApp", "Visual com a sua marca"],
     "Como eu trabalho": ["Proposta por escrito", "Link de teste para acompanhar", "Só publico com a sua aprovação"],
   },

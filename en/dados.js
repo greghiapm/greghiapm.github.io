@@ -37,8 +37,61 @@ const DADOS = {
     "You talk directly to me from start to finish. I have a degree in Software Engineering from UTFPR, Brazil (2023), and I take care of both what your customers see and what runs behind it, such as orders, bookings and dashboards.",
   ],
 
+  // "What I do" section: each item starts from what the client wants to solve. "modelos" maps the project name (before " · ") to the link text.
+  ofertas: {
+    titulo: "What I do",
+    intro: "Start with what you want to solve in your business. Each item has a working demo of a fictional business, in Portuguese, that you can try now.",
+    para: "For",
+    testar: "Try a demo",
+    itens: [
+      {
+        titulo: "Sell online",
+        tipo: "Online store",
+        texto: "Your products with photos, prices, cart and payment, in a store you can update without a developer.",
+        para: "fashion, cosmetics, food, crafts, subscription products",
+        modelos: { "Grão Norte": "Coffee shop", "Novelo": "Yarn shop" },
+      },
+      {
+        titulo: "Get complete orders on WhatsApp",
+        tipo: "Digital menu and delivery",
+        texto: "Customers pick their items, see the delivery fee and send the full order. You don't have to write anything down.",
+        para: "restaurants, pizzerias, snack bars, bakeries, meal prep",
+        modelos: { "Brasa & Massa": "Pizzeria" },
+      },
+      {
+        titulo: "Take bookings and reservations",
+        tipo: "Online booking",
+        texto: "Customers see the open times or dates, know the price and send their request at any hour, without waiting for your reply.",
+        para: "clinics, hair salons, barbershops, studios, private lessons, inns",
+        modelos: { "Lá 440": "Piano tuner", "Pousada Remanso": "Inn" },
+      },
+      {
+        titulo: "Show your work",
+        tipo: "Business and professional websites",
+        texto: "People looking for you understand what you do, see examples of your work and message you on WhatsApp with one tap.",
+        para: "law, accounting, architecture, construction, real estate, service providers",
+        modelos: { "Queiroga & Amarante": "Law firm", "Oficina Ladrilho": "Restoration workshop", "Morada Serra": "Real estate agency" },
+      },
+      {
+        titulo: "Promote a course, an event or an offer",
+        tipo: "Landing page",
+        texto: "A single page with what people need to know to sign up, buy a ticket or ask for a quote.",
+        para: "courses, teachers, festivals, launches, solar energy",
+        modelos: { "Trilha Aquarela": "Watercolor course", "Ponteio": "Music festival", "Telhado Claro": "Solar energy" },
+      },
+      {
+        titulo: "Get customer service off paper",
+        tipo: "Custom web system",
+        texto: "Customers follow the job and approve the quote on the website, without calling to ask if it is ready.",
+        para: "repair shops, workshops, studios, schools, multi-step services",
+        modelos: { "Ponteiro": "Watch repair shop" },
+      },
+    ],
+    outro: "Can't find your case? Tell me how your business works today, and I'll tell you what can be done.",
+    botao: "Tell me on WhatsApp",
+  },
+
   habilidades: {
-    "What I build": ["Business websites", "Online stores", "Digital menus", "Online booking"],
     "What you get": ["A site that works on phones", "Direct contact via WhatsApp", "A look that fits your brand"],
     "How I work": ["Written proposal", "Test link to follow along", "Live only once you approve"],
   },

@@ -219,6 +219,33 @@ html:not(.js) .palco-controles button { display: none; }
   #listaProjetos .card:first-child .tags { margin-top: 0; }
 }
 
+/* ---------- o que eu faço ---------- */
+#ofertas .titulo { margin-bottom: 1rem; }
+.ofertas-intro { color: var(--suave); font-size: 1.15rem; max-width: 62ch; margin-bottom: 2rem; }
+.ofertas { list-style: none; border-top: 1px solid var(--borda); }
+.oferta {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 3fr); gap: 1rem 2.5rem;
+  padding-block: 1.9rem; border-bottom: 1px solid var(--borda);
+}
+.oferta h3 { font-family: var(--titulos); font-weight: 700; font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.2; text-wrap: balance; }
+.oferta .card-tipo { margin-top: 0.5rem; }
+.oferta-para { color: var(--suave); font-size: 0.98rem; margin-top: 0.5rem; }
+.oferta-para strong { color: var(--texto); }
+.oferta-modelos { display: flex; flex-direction: column; align-items: flex-start; }
+.oferta-modelos p { color: var(--suave); font-size: 0.9rem; font-weight: 600; }
+.oferta-modelos a { font-weight: 700; padding-block: 0.3rem; text-underline-offset: 3px; }
+.oferta-outro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; padding-top: 2rem; }
+.oferta-outro p { font-size: 1.15rem; font-weight: 700; max-width: 44ch; }
+.habilidades .tec { grid-column: 1 / -1; }
+@media (max-width: 1000px) {
+  .oferta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .oferta-modelos { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
+}
+@media (max-width: 640px) {
+  .oferta { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .oferta-modelos p { width: 100%; }
+}
+
 /* ---------- sobre ---------- */
 .sobre-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.25rem; align-items: start; }
 #sobreTexto {
