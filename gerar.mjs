@@ -1,7 +1,9 @@
 // Grava o conteúdo de cada idioma (dados.js e en/dados.js) no index.html e no en/index.html, e atualiza o sitemap.xml.
 // Também cria as páginas por tipo de cliente (servicos.js), uma pasta para cada.
+// No fim, recalcula a trava de segurança (CSP) das páginas: sem isso, um script alterado deixa de rodar.
 // Uso: node gerar.mjs
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // Cada idioma tem o seu arquivo de dados e a sua página.
 // Partes que a página pode não ter (por exemplo, a seção de experiência foi tirada).
@@ -149,6 +151,7 @@ function gerarServico(s, d) {
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(s.titulo)}</title>
   <meta name="description" content="${esc(s.descricao)}">
@@ -239,8 +242,20 @@ function gerarServico(s, d) {
 `);
 }
 
+// Troca os códigos sha256 da CSP pelos dos scripts e estilos que estão na página agora.
+function atualizarCsp(arq) {
+  const html = readFileSync(arq, "utf8");
+  const codigos = (tag) => [...html.matchAll(new RegExp(`<${tag}(?![^>]*(?:\\ssrc=|ld\\+json))[^>]*>([\\s\\S]*?)</${tag}>`, "g"))]
+    .map((m) => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`).join(" ");
+  const novo = html.replace(/(<meta http-equiv="Content-Security-Policy" content=")([^"]*)/, (_, a, csp) => a + ["script", "style"].reduce(
+    (c, tag) => c.replace(new RegExp(`(${tag}-src [^;]*?)'sha256-[^']*'(?: 'sha256-[^']*')*`), (_, b) => b + codigos(tag)), csp));
+  if (novo !== html) writeFileSync(arq, novo);
+}
+
 const gerados = IDIOMAS.map((i) => gerar(i.dados, i.html));
 SERVICOS.forEach((s) => gerarServico(s, gerados[0]));
+["", "en/", ...PUBLICOS.map((p) => `${p.pasta}/`), ...readdirSync("projetos", { withFileTypes: true }).filter((p) => p.isDirectory()).map((p) => `projetos/${p.name}/`)]
+  .flatMap((p) => readdirSync(p || ".").filter((a) => a.endsWith(".html")).map((a) => p + a)).forEach(atualizarCsp);
 const hoje = new Date().toISOString().slice(0, 10);
 const paginas = [...IDIOMAS.map((i) => i.pasta), ...PUBLICOS.map((s) => `${s.pasta}/`)];
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

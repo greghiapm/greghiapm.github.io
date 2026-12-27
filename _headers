@@ -84,7 +84,7 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-wJpHGcBI16uUQVWas3X2kFtE9AhawQ/4KUPjxfNoEjs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
 
 /projetos/tribuna/*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-c4Lbp9ACaZLeqi58bneQvE2vayRj15wuXJqHKAVR/DI=' 'sha256-nH2Uu0Yeuf1NhTxO99Ot/qkOKMOOwWYKFSFgQhWWFq0=' 'sha256-r/bpGKxdtPFOfDXO9xRVO0uuDkQUnqK2RVstSwczqas='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
 
 /psicologos/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-t7N9CUPw9AwlBR7RrWRNJanGssEvxz4J/OB7BCD7BMY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests

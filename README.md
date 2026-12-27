@@ -8,7 +8,7 @@ Site pessoal estático (HTML + CSS + JavaScript puro, sem build), publicado no G
 Tudo fica em **`dados.js`** (português) e **`en/dados.js`** (inglês): nome, textos, habilidades, projetos, experiência e contatos.
 Ao mudar um, mude o outro também. A versão em inglês fica em `/en/` e as duas páginas têm o botão PT/EN no menu.
 Itens com `TODO` ainda precisam ser preenchidos. Links vazios não aparecem na página.
-Depois de editar, rode `node gerar.mjs`. Ele grava o conteúdo dentro do `index.html`, para o Google e as IAs lerem sem
+Depois de editar, inclusive o script de uma demonstração, rode `node gerar.mjs`. Ele grava o conteúdo dentro do `index.html`, para o Google e as IAs lerem sem
 executar JavaScript, e atualiza o `sitemap.xml`. O `index.html` é gerado: não edite os trechos entre `<!-- gerado -->`.
 Imagens (foto, prints dos projetos, currículo em PDF) vão na pasta `assets/`.
 As páginas por tipo de cliente (`site-para-pousada/`, `site-para-advogado/`, `agenda-para-bar/`) saem do **`servicos.js`**.

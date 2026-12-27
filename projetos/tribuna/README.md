@@ -6,4 +6,4 @@ Busca de palestrantes em Wix Headless + Wix CMS. Projeto demonstrativo: agência
 
 - `js/regras.js`: pontuação e ordenação, sem DOM e sem rede.
 - `js/busca.js`, `js/perfil.js`, `js/lista.js`: uma por página.
-- `/js/wix/` não está aqui: são os módulos oficiais do Wix, instalados na hospedagem do site. Por isso esta pasta não roda sozinha no GitHub Pages.
+- `/js/wix/` não está aqui: são os módulos oficiais do Wix, instalados na hospedagem do site. Por isso esta pasta só roda no Wix: aberta em outro endereço, cada página leva à versão de lá.

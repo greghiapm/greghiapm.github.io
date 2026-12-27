@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-t7N9CUPw9AwlBR7RrWRNJanGssEvxz4J/OB7BCD7BMY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Site para psicólogos com pedido de horário pelo WhatsApp | Ana Paula Greghi</title>
 <meta name="description" content="Site próprio para psicólogos: o paciente escolhe o horário e o pedido chega pronto no seu WhatsApp.">
@@ -57,9 +58,8 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .preco .duas{align-items:start}
 .valores{margin:0;display:grid;gap:1.4rem}
 .valores div{border-bottom:2px solid var(--tinta);padding-bottom:1.2rem}
-.valores dt{font-weight:600}
+.valores dt{font-weight:700;font-size:1.35rem}
 .valores dd{margin:0}
-.valores .n{font-size:clamp(2.4rem,5vw,3.4rem);font-weight:750;line-height:1.1;letter-spacing:-.02em}
 .preco ul{margin:1.2rem 0 0;padding-left:1.2rem}
 .preco li{margin-bottom:.45rem}
 .extra{margin-top:2.6rem}
@@ -88,7 +88,7 @@ details p{margin-top:.6rem}
       <div>
         <h1>O paciente escolhe o horário. Você só confirma.</h1>
         <p>Um site com o seu nome, em que as pessoas conhecem seu trabalho e pedem uma sessão. O pedido chega pronto no seu WhatsApp, com dia e hora.</p>
-        <div class="acoes"><a class="botao zap" href="#">Conversar no WhatsApp</a><a href="#preco">Ver o preço</a></div>
+        <div class="acoes"><a class="botao zap" href="#">Conversar no WhatsApp</a><a href="#preco">Ver o que está incluído</a></div>
       </div>
       <div class="agenda">
         <table><caption>Escolha um horário, como o paciente faria</caption><thead><tr id="dias"></tr></thead><tbody id="horas"></tbody></table>
@@ -129,8 +129,9 @@ details p{margin-top:.6rem}
       </ul>
     </div>
     <dl class="valores">
-      <div><dt>Criação do site</dt><dd class="n">R$ 500</dd><dd>Pagamento único</dd></div>
-      <div><dt>Mensalidade</dt><dd class="n">R$ 40</dd><dd>A partir da publicação do site</dd></div>
+      <div><dt>Criação do site</dt><dd>Pagamento único</dd></div>
+      <div><dt>Mensalidade</dt><dd>A partir da publicação do site</dd></div>
+      <div><dt>Valores</dt><dd>Me conte como você atende e eu envio a proposta por escrito. <a class="zap" href="#">Pedir pelo WhatsApp</a></dd></div>
     </dl>
   </div>
   <div class="faixa extra">
