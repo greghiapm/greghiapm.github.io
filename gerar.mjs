@@ -12,7 +12,7 @@ const SERVICOS = new Function(readFileSync("servicos.js", "utf8") + "\nreturn SE
 // Páginas de público feitas à mão, com visual próprio: entram só nos links e no sitemap.
 const PUBLICOS = [...SERVICOS, { pasta: "psicologos", menu: "Psicólogo" }];
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const RAIZ = "https://greghiapm.github.io/";
+const RAIZ = "https://greghi.dev/";
 const IDIOMAS = [
   { idioma: "pt-BR", dados: "dados.js", html: "index.html", pasta: "" },
   { idioma: "en", dados: "en/dados.js", html: "en/index.html", pasta: "en/" },

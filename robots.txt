@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://greghiapm.github.io/sitemap.xml
+Sitemap: https://greghi.dev/sitemap.xml

@@ -22,7 +22,7 @@ const DADOS = {
 
   // O que aparece no Google, nas respostas de IA e ao compartilhar o link.
   busca: {
-    endereco: "https://greghiapm.github.io/",
+    endereco: "https://greghi.dev/",
     titulo: "Sites e lojas virtuais para pequenos negócios | Ana Paula Greghi, Piraju SP",
     descricao:
       "Sites, lojas virtuais, cardápios, agendamentos e sistemas web para pequenos negócios. Veja os modelos funcionando e peça o seu pelo WhatsApp. Atendimento remoto.",
@@ -381,7 +381,7 @@ const DADOS = {
       titulo: "Este portfólio",
       descricao: "Site pessoal responsivo, em português e inglês, com tema claro e escuro, feito sem frameworks.",
       tecnologias: ["HTML", "CSS", "JavaScript"],
-      demo: "https://greghiapm.github.io",
+      demo: "https://greghi.dev",
       codigo: "https://github.com/greghiapm/greghiapm.github.io",
       imagem: "",
     },

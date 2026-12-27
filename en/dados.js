@@ -20,7 +20,7 @@ const DADOS = {
   },
 
   busca: {
-    endereco: "https://greghiapm.github.io/en/",
+    endereco: "https://greghi.dev/en/",
     titulo: "Websites and online stores for small businesses | Ana Paula Greghi",
     descricao:
       "Websites, online stores, digital menus, booking and web systems for small businesses. Try the live models and ask for yours on WhatsApp. Remote work.",
@@ -378,7 +378,7 @@ const DADOS = {
       titulo: "This portfolio",
       descricao: "Responsive personal website in Portuguese and English, with light and dark themes, built without frameworks.",
       tecnologias: ["HTML", "CSS", "JavaScript"],
-      demo: "https://greghiapm.github.io/en/",
+      demo: "https://greghi.dev/en/",
       codigo: "https://github.com/greghiapm/greghiapm.github.io",
       imagem: "",
     },
