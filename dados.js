@@ -131,6 +131,16 @@ const DADOS = {
       imagem: "assets/energia-solar.jpg",
     },
     {
+      titulo: "Vão Livre · Site de escritório de arquitetura",
+      modelo: "site de escritório de arquitetura",
+      descricao:
+        "Os projetos aparecem com o pedido do cliente e o que foi feito, e quem visita monta o pedido de orçamento para o WhatsApp. Escritório fictício.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
+      demo: "projetos/arquitetura/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/arquitetura",
+      imagem: "assets/arquitetura.svg",
+    },
+    {
       titulo: "Queiroga & Amarante · Site de escritório de advocacia",
       modelo: "site de escritório de advocacia",
       descricao:
@@ -393,9 +403,9 @@ const DADOS = {
       },
       {
         nome: "Escritório de arquitetura",
-        texto: "Portfólio de obras com fotos grandes, etapas do projeto e pedido de orçamento pelo WhatsApp.",
-        demo: "TODO", // falta criar a demonstração
-        imagem: "",
+        texto: "Os projetos aparecem com o pedido do cliente e o que foi feito, e o visitante monta o pedido de orçamento para o WhatsApp.",
+        demo: "projetos/arquitetura/index.html",
+        imagem: "assets/arquitetura.svg",
         mensagem: "Olá, Ana Paula! Vi o site pronto de arquitetura por mensalidade e quero saber mais.",
       },
     ],
