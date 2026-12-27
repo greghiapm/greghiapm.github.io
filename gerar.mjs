@@ -99,7 +99,7 @@ function gerar(arqDados, arqHtml) {
     chamada: esc(d.chamada),
     palcoAbas: noPalco.map((p, i) => `<a href="${esc(p.demo)}" data-img="${esc(p.imagem || "")}"${i ? "" : ' aria-current="true"'}>${esc(partesTitulo(p.titulo)[0])}</a>`).join(""),
     palcoPoster: noPalco[0] && noPalco[0].imagem ? `<img src="${esc(noPalco[0].imagem)}" alt="">` : "",
-    palcoLink: noPalco[0] ? esc(noPalco[0].demo) : "#projetos",
+    palcoLink: `<a id="palcoAbrir" ${externo} href="${noPalco[0] ? esc(noPalco[0].demo) : "#projetos"}">${d.idioma === "en" ? "Open full screen ↗" : "Abrir em tela cheia ↗"}</a>`,
     zapTopo: fone ? `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>${d.idioma === "en" ? "Message me on WhatsApp" : "Falar no WhatsApp"}</a>` : "",
     resumo: esc(d.resumo),
     avatar: d.foto ? `<img src="${esc(d.foto)}" alt="${esc(r.fotoDe)} ${esc(d.nome)}">` : iniciais,
