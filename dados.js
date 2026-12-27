@@ -8,11 +8,11 @@ const DADOS = {
   // Textos fixos usados pelo script.js e pelo gerar.mjs.
   rotulos: { verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de", maisProjetos: "Ver mais projetos", queroUm: "Quero um assim" },
   nome: "Ana Paula Mourão Greghi",
-  cargo: "Desenvolvedora Full Stack",
+  cargo: "Desenvolvedora web",
   oferta: "Engenheira de software · Piraju (SP)", // linha ao lado da foto
-  chamada: "Sites, lojas virtuais e sistemas web para pequenos negócios",
+  chamada: "Criação de sites, lojas virtuais e sistemas web para pequenos negócios",
   resumo:
-    "Escolha um modelo parecido com o seu negócio e eu adapto à sua marca, aos seus produtos e ao jeito como você atende. Sou engenheira de software formada pela UTFPR e atendo de Piraju (SP), de forma remota.",
+    "Escolha um modelo parecido com o seu negócio e eu adapto à sua marca, aos seus produtos e ao jeito como você atende. Sou desenvolvedora web freelancer, engenheira de software formada pela UTFPR, e atendo de Piraju (SP), de forma remota.",
 
   // Mensagens que já vão escritas no WhatsApp. {modelo} é trocado pelo "modelo" de cada projeto.
   mensagens: {
@@ -23,9 +23,9 @@ const DADOS = {
   // O que aparece no Google, nas respostas de IA e ao compartilhar o link.
   busca: {
     endereco: "https://greghi.dev/",
-    titulo: "Sites e lojas virtuais para pequenos negócios | Ana Paula Greghi, Piraju SP",
+    titulo: "Criação de sites e lojas virtuais | Ana Paula Greghi, desenvolvedora web",
     descricao:
-      "Sites, lojas virtuais, cardápios, agendamentos e sistemas web para pequenos negócios. Veja os modelos funcionando e peça o seu pelo WhatsApp. Atendimento remoto.",
+      "Criação de sites, lojas virtuais, sites Wix e sistemas web para pequenos negócios. Teste os modelos funcionando e peça o seu pelo WhatsApp. Atendimento remoto.",
     cidade: "Piraju",
     estado: "SP",
   },

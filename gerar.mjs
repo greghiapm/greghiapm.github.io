@@ -7,10 +7,11 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // Cada idioma tem o seu arquivo de dados e a sua página.
 // Partes que a página pode não ter (por exemplo, a seção de experiência foi tirada).
-const OPCIONAIS = ["listaExperiencia", "servicos"];
+const OPCIONAIS = ["listaExperiencia", "servicos", "servicosGerais"];
 const SERVICOS = new Function(readFileSync("servicos.js", "utf8") + "\nreturn SERVICOS;")();
 // Páginas de público feitas à mão, com visual próprio: entram só nos links e no sitemap.
 const PUBLICOS = [...SERVICOS, { pasta: "psicologos", menu: "Psicólogo" }];
+const MODELOS = new Function(readFileSync("modelos.js", "utf8") + "\nreturn MODELOS;")();
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const RAIZ = "https://greghi.dev/";
 const IDIOMAS = [
@@ -109,7 +110,8 @@ function gerar(arqDados, arqHtml) {
     ].join("\n"),
     ofertas: `<h2 class="titulo">${esc(o.titulo)}</h2><p class="ofertas-intro">${esc(o.intro)}</p><ul class="ofertas">${o.itens.map((i) => `<li class="oferta"><div><h3>${esc(i.titulo)}</h3><p class="card-tipo">${esc(i.tipo)}</p></div><div><p>${esc(i.texto)}</p><p class="oferta-para"><strong>${esc(o.para)}:</strong> ${esc(i.para)}.</p></div><div class="oferta-modelos"><p>${esc(o.testar)}</p>${Object.entries(i.modelos).map(modeloDaOferta).join("")}</div></li>`).join("")}</ul><div class="oferta-outro"><p>${esc(o.outro)}</p>${fone ? `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>${esc(o.botao)}</a>` : ""}</div>`,
     listaProjetos: d.projetos.filter((p) => p.destaque).map(cartao).join("\n"),
-    servicos: PUBLICOS.map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
+    servicosGerais: PUBLICOS.filter((s) => s.geral).map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
+    servicos: PUBLICOS.filter((s) => !s.geral).map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
     maisProjetos: `${esc(r.maisProjetos)} (${outros.length})`,
     listaOutros: outros.map(cartao).join("\n"),
     listaExperiencia: d.experiencia.map((x) => `<li class="revelar"><span class="periodo">${esc(x.periodo)}</span><h3>${esc(x.cargo)}${x.empresa ? ` <span class="empresa">· ${esc(x.empresa)}</span>` : ""}</h3><p>${esc(x.descricao)}</p></li>`).join("\n"),
@@ -138,10 +140,11 @@ function gerar(arqDados, arqHtml) {
 // Página por tipo de cliente: mesmo visual do portfólio, sem depender do script.js.
 function gerarServico(s, d) {
   const url = `${RAIZ}${s.pasta}/`;
+  const demo = /^https?:/.test(s.demo) ? s.demo : `../${s.demo}`;
   const zap = esc(`https://wa.me/55${d.contato.telefone.replace(/\D/g, "")}?text=${encodeURIComponent(s.mensagem)}`);
   const externo = 'target="_blank" rel="noopener"';
   const ld = {
-    "@context": "https://schema.org", "@type": "Service", name: s.chamada, description: s.descricao, url,
+    "@context": "https://schema.org", "@type": "Service", name: s.chamada, serviceType: s.menu, description: s.descricao, url,
     areaServed: { "@type": "Country", name: "Brasil" },
     provider: { "@type": "Person", "@id": `${RAIZ}#pessoa`, name: d.nome, url: RAIZ },
   };
@@ -193,11 +196,11 @@ function gerarServico(s, d) {
         <p class="resumo">${esc(s.resumo)}</p>
         <div class="acoes">
           <a class="btn" href="${zap}" ${externo}>Pedir orçamento no WhatsApp</a>
-          <a class="btn btn-sec" href="../${s.demo}" ${externo}>Testar o modelo</a>
+          <a class="btn btn-sec" href="${demo}" ${externo}>Testar o modelo</a>
         </div>
       </div>
       <figure>
-        <a href="../${s.demo}" ${externo}><img src="../${s.imagem}" alt="${esc(s.alt)}" width="1200" height="${s.altura || 800}"></a>
+        <a href="${demo}" ${externo}><img src="../${s.imagem}" alt="${esc(s.alt)}" width="1200" height="${s.altura || 800}"></a>
         <figcaption>${esc(s.nomeDemo)} é um negócio fictício, criado para você testar.</figcaption>
       </figure>
     </section>
@@ -242,6 +245,23 @@ function gerarServico(s, d) {
 `);
 }
 
+// Título de busca, autoria e faixa com link nas demonstrações (modelos.js). Pode rodar quantas vezes quiser.
+function marcarModelo(pasta, m, d) {
+  const arq = `projetos/${pasta}/index.html`;
+  const url = `${RAIZ}projetos/${pasta}/`;
+  let html = readFileSync(arq, "utf8").replace(/\s*<!-- gerado:(modelo-\w+) -->[\s\S]*?<!-- \/gerado:\1 -->/g, "");
+  const trocar = (de, para) => { if (!de.test(html)) throw new Error(`${de} não encontrado em ${arq}`); html = html.replace(de, para); };
+  const descricao = html.match(/<meta name="description" content="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+  const ld = { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: m.titulo, description: descricao, inLanguage: "pt-BR", isPartOf: { "@id": `${RAIZ}#site` }, author: { "@type": "Person", "@id": `${RAIZ}#pessoa`, name: d.nome, url: RAIZ } };
+  trocar(/<title>[^<]*<\/title>/, () => `<title>${esc(m.titulo)}</title>`);
+  trocar(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(m.titulo));
+  // A faixa usa um arquivo de estilo do próprio site: a trava da página precisa aceitar 'self'.
+  trocar(/style-src [^;"]*/, (r) => r.includes("'self'") ? r : r.replace("style-src ", "style-src 'self' "));
+  trocar(/\s*<\/head>/, () => `\n<!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script><!-- /gerado:modelo-head -->\n</head>`);
+  trocar(/\s*<\/body>/, () => `\n<!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="../../${m.ver[0]}/" target="_top">${esc(m.ver[1])}</a> <a href="../../" target="_top">Ver portfólio</a></p><!-- /gerado:modelo-faixa -->\n</body>`);
+  writeFileSync(arq, html);
+}
+
 // Troca os códigos sha256 da CSP pelos dos scripts e estilos que estão na página agora.
 function atualizarCsp(arq) {
   const html = readFileSync(arq, "utf8");
@@ -254,10 +274,11 @@ function atualizarCsp(arq) {
 
 const gerados = IDIOMAS.map((i) => gerar(i.dados, i.html));
 SERVICOS.forEach((s) => gerarServico(s, gerados[0]));
+Object.entries(MODELOS).forEach(([pasta, m]) => marcarModelo(pasta, m, gerados[0]));
 ["", "en/", ...PUBLICOS.map((p) => `${p.pasta}/`), ...readdirSync("projetos", { withFileTypes: true }).filter((p) => p.isDirectory()).map((p) => `projetos/${p.name}/`)]
   .flatMap((p) => readdirSync(p || ".").filter((a) => a.endsWith(".html")).map((a) => p + a)).forEach(atualizarCsp);
 const hoje = new Date().toISOString().slice(0, 10);
-const paginas = [...IDIOMAS.map((i) => i.pasta), ...PUBLICOS.map((s) => `${s.pasta}/`)];
+const paginas = [...IDIOMAS.map((i) => i.pasta), ...PUBLICOS.map((s) => `${s.pasta}/`), ...Object.keys(MODELOS).map((m) => `projetos/${m}/`)];
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paginas.map((p) => `  <url><loc>${RAIZ}${p}</loc><lastmod>${hoje}</lastmod></url>`).join("\n")}

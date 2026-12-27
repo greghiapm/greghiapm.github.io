@@ -13,14 +13,14 @@ const PULAR = new Set([".git", "node_modules"]);
 const GERAIS = [
   "Strict-Transport-Security: max-age=63072000; includeSubDomains",
   "X-Content-Type-Options: nosniff",
-  "X-Frame-Options: DENY",
+  "X-Frame-Options: SAMEORIGIN",
   "Referrer-Policy: strict-origin-when-cross-origin",
   "Cross-Origin-Opener-Policy: same-origin",
   "Cross-Origin-Resource-Policy: same-site",
   "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), browsing-topics=()",
 ];
 
-const csp = (hashes, conexoes) => [
+const csp = (hashes, conexoes, moldura) => [
   "default-src 'self'",
   ["script-src 'self'", ...hashes.map((h) => `'sha256-${h}'`)].join(" "),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -28,7 +28,7 @@ const csp = (hashes, conexoes) => [
   "img-src 'self' data:",
   ["connect-src 'self'", ...conexoes].join(" "),
   "form-action 'self'",
-  "frame-ancestors 'none'",
+  `frame-ancestors ${moldura}`,
   "base-uri 'self'",
   "object-src 'none'",
   "upgrade-insecure-requests",
@@ -75,7 +75,9 @@ percorrer(".");
 
 const blocos = [["/*", GERAIS]];
 for (const [pasta, { hashes, conexoes }] of [...porPasta].sort()) {
-  const valor = "Content-Security-Policy: " + csp([...hashes].sort(), [...conexoes].sort());
+  const valor = "Content-Security-Policy: " + csp([...hashes].sort(), [...conexoes].sort(),
+    // A vitrine da página inicial abre as demonstrações em um quadro; as outras páginas ninguém pode embutir.
+    pasta.startsWith("projetos/") ? "'self'" : "'none'");
   if (pasta === "") {
     // Só as páginas da raiz: "/*" pegaria as subpastas também.
     for (const rota of ["/", "/index.html", "/index"]) blocos.push([rota, [valor]]);

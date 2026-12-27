@@ -2,15 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IhxrTfMMkIh+lO0RM1B5sITFTJNNhslU2XqWKGM55r0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IhxrTfMMkIh+lO0RM1B5sITFTJNNhslU2XqWKGM55r0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oficina Ladrilho restauro</title>
+<title>Modelo de site com galeria de antes e depois | Oficina Ladrilho</title>
 <meta name="description" content="Site demonstrativo de uma oficina fictícia de restauro, com comparador de antes e depois e galeria de obras.">
 <link rel="canonical" href="https://greghi.dev/projetos/ladrilho/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://greghi.dev/projetos/ladrilho/">
-<meta property="og:title" content="Oficina Ladrilho restauro">
+<meta property="og:title" content="Modelo de site com galeria de antes e depois | Oficina Ladrilho">
 <meta property="og:description" content="Site demonstrativo de uma oficina fictícia de restauro, com comparador de antes e depois e galeria de obras.">
 <meta property="og:image" content="https://greghi.dev/assets/previas/ladrilho.jpg">
 <meta property="og:image:width" content="1200">
@@ -88,6 +88,7 @@ footer small{font-size:14px;color:#cfc7be}
 @media(max-width:860px){header .top,.dl{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
 @media(prefers-reduced-motion:reduce){.gal svg{transition:none}}
 </style>
+<!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/ladrilho/","url":"https://greghi.dev/projetos/ladrilho/","name":"Modelo de site com galeria de antes e depois | Oficina Ladrilho","description":"Site demonstrativo de uma oficina fictícia de restauro, com comparador de antes e depois e galeria de obras.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
 <nav><div class="in">
@@ -222,5 +223,6 @@ const how=[
 $('how').innerHTML=how.map(h=>`<div><svg viewBox="0 0 64 64" aria-hidden="true">${h[2]}</svg><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
 }
 </script>
+<!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="../../criacao-de-sites/" target="_top">Criação de sites</a> <a href="../../" target="_top">Ver portfólio</a></p><!-- /gerado:modelo-faixa -->
 </body>
 </html>

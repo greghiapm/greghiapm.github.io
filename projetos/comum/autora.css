@@ -1,0 +1,5 @@
+/* Faixa no fim das demonstrações, igual em todas: diz que é um modelo e leva ao portfólio. */
+.autora-modelo { margin: 0; padding: 1rem 1.25rem 1.1rem; background: #1b1030; color: #fff; font: 500 1rem/1.5 system-ui, sans-serif; text-align: center; max-width: none; }
+.autora-modelo a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-left: .6rem; white-space: nowrap; }
+.autora-modelo a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media print { .autora-modelo { display: none; } }

@@ -12,6 +12,8 @@ Depois de editar, inclusive o script de uma demonstração, rode `node gerar.mjs
 executar JavaScript, e atualiza o `sitemap.xml`. O `index.html` é gerado: não edite os trechos entre `<!-- gerado -->`.
 Imagens (foto, prints dos projetos, currículo em PDF) vão na pasta `assets/`.
 As páginas por tipo de cliente (`site-para-pousada/`, `site-para-advogado/`, `agenda-para-bar/`) saem do **`servicos.js`**.
+As páginas por serviço (`criacao-de-sites/`, `sites-wix/`, `criacao-de-loja-virtual/`, `desenvolvedora-web-freelancer/`) também, com `geral: true`.
+O título de busca de cada demonstração e o link da faixa no fim dela saem do **`modelos.js`**.
 Os sites de demonstração ficam em `projetos/<nome>/index.html`; o card de cada um aponta para lá em `demo`.
 
 ## Ver no computador

@@ -2,15 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SQZCSWkYmBO8XstqFGx70vsjlbTZmU7sNJBUcesLAPo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yLdfdA/XPAb6tm1gTmh/cEGj1jlVpIz36f5ibXAe9uM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Micélio revista de cultivo</title>
+<title>Modelo de blog e revista online | Micélio</title>
 <meta name="description" content="Revista online fictícia sobre cultivo de cogumelos, com busca, filtro por assunto e lista para ler depois.">
 <link rel="canonical" href="https://greghi.dev/projetos/cogumelos/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://greghi.dev/projetos/cogumelos/">
-<meta property="og:title" content="Micélio revista de cultivo">
+<meta property="og:title" content="Modelo de blog e revista online | Micélio">
 <meta property="og:description" content="Revista online fictícia sobre cultivo de cogumelos, com busca, filtro por assunto e lista para ler depois.">
 <meta property="og:image" content="https://greghi.dev/assets/previas/cogumelos.jpg">
 <meta property="og:image:width" content="1200">
@@ -82,6 +82,7 @@ footer small{font-size:14px;color:#d6c6b4}
 [hidden]{display:none!important}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/cogumelos/","url":"https://greghi.dev/projetos/cogumelos/","name":"Modelo de blog e revista online | Micélio","description":"Revista online fictícia sobre cultivo de cogumelos, com busca, filtro por assunto e lista para ler depois.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
 <nav><div class="in">
@@ -199,11 +200,12 @@ const drawArt=a=>{
 const route=()=>{
   const a=A.find(x=>x.s===location.hash.slice(1));
   $('home').hidden=!!a;$('read').hidden=!a;
-  if(a){drawArt(a);document.title=a.t+' · Micélio';window.scrollTo(0,0);$('artTitle').focus({preventScroll:true})}else{document.title='Micélio revista de cultivo';drawList()}
+  if(a){drawArt(a);document.title=a.t+' · Micélio';window.scrollTo(0,0);$('artTitle').focus({preventScroll:true})}else{document.title='Modelo de blog e revista online | Micélio';drawList()}
 };
 addEventListener('hashchange',route);
 persist();drawTags();route();
 }
 </script>
+<!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="../../criacao-de-sites/" target="_top">Criação de sites</a> <a href="../../" target="_top">Ver portfólio</a></p><!-- /gerado:modelo-faixa -->
 </body>
 </html>
