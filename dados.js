@@ -354,6 +354,52 @@ const DADOS = {
     },
   ],
 
+  // Seção "Sites prontos por mensalidade" (só na versão em português).
+  // Valores com "TODO" aparecem como lacuna marcada até os preços serem definidos.
+  // Modelo com demo "TODO" aparece como "em preparação", sem link.
+  mensalidade: {
+    titulo: "Sites prontos por mensalidade",
+    intro:
+      "Escolha um modelo pronto e eu adapto ao seu negócio. Você não paga o valor de um site feito do zero: paga uma adesão e uma mensalidade, que já inclui hospedagem e pequenas alterações.",
+    adesao: "TODO",
+    niveis: [
+      { nome: "Essencial", texto: "O modelo com o seu nome, logotipo, cores, fotos, textos e WhatsApp.", preco: "TODO" },
+      { nome: "Ajustado", texto: "Tudo do Essencial, com seções trocadas ou acrescentadas e os serviços do seu jeito.", preco: "TODO" },
+      { nome: "Personalizado", texto: "Páginas novas e funções sob medida, como agenda com regras próprias ou área do cliente.", preco: "TODO" },
+    ],
+    inclui: [
+      "Hospedagem e cadeado de segurança no navegador",
+      "Cópias de segurança do site",
+      "Pequenas trocas de texto, foto e preço durante o mês",
+      "Atendimento pelo WhatsApp",
+      "Domínio próprio (.com.br), registrado no seu nome",
+    ],
+    passos: [
+      "Você escolhe o modelo e o nível.",
+      "Você me manda logotipo, fotos e textos.",
+      "Você vê o site num link de teste e pede os ajustes.",
+      "Com a sua aprovação, o site vai ao ar e a mensalidade começa.",
+    ],
+    modelos: [
+      {
+        nome: "Clínica e consultório",
+        texto: "O paciente marca o horário sozinho, e a equipe vê a agenda em um painel com acesso por profissional.",
+        demo: "https://greghiapm.github.io/clinica-psicologia/",
+        pagina: "psicologos/",
+        imagem: "assets/clinica-psicologia.jpg",
+        mensagem: "Olá, Ana Paula! Vi o site pronto de clínica por mensalidade e quero saber mais.",
+      },
+      {
+        nome: "Escritório de arquitetura",
+        texto: "Portfólio de obras com fotos grandes, etapas do projeto e pedido de orçamento pelo WhatsApp.",
+        demo: "TODO", // falta criar a demonstração
+        imagem: "",
+        mensagem: "Olá, Ana Paula! Vi o site pronto de arquitetura por mensalidade e quero saber mais.",
+      },
+    ],
+    mensagem: "Olá, Ana Paula! Quero saber dos sites prontos por mensalidade.",
+  },
+
   contato: {
     email: "greghiapm@gmail.com",
     telefone: "(14) 99804-3007", // vira botão de WhatsApp e link para ligar; vazio = não aparece

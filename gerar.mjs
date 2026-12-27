@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // Cada idioma tem o seu arquivo de dados e a sua página.
 // Partes que a página pode não ter (por exemplo, a seção de experiência foi tirada).
-const OPCIONAIS = ["listaExperiencia", "servicos"];
+const OPCIONAIS = ["listaExperiencia", "servicos", "mensalidade"];
 const SERVICOS = new Function(readFileSync("servicos.js", "utf8") + "\nreturn SERVICOS;")();
 // Páginas de público feitas à mão, com visual próprio: entram só nos links e no sitemap.
 const PUBLICOS = [...SERVICOS, { pasta: "psicologos", menu: "Psicólogo" }];
@@ -98,6 +98,27 @@ function gerar(arqDados, arqHtml) {
       ...Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3><ul class="itens">${l.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`),
       `<div class="tec"><h3>${esc(tec.titulo)}</h3>${tags(tec.principais)}<details><summary>${esc(tec.verTodas)} (${[tec.principais, ...Object.values(tec.grupos)].flat().length})</summary>${Object.entries(tec.grupos).map(([g, l]) => `<h4>${esc(g)}</h4>${tags(l)}`).join("")}</details></div>`,
     ].join("\n"),
+    mensalidade: (() => {
+      const m = d.mensalidade;
+      if (!m) return "";
+      const valor = (v, sufixo = "") => pendente(v) ? `<span class="lacuna">[valor a definir]</span>` : `${esc(v)}${sufixo}`;
+      const modelo = (x) => {
+        const pronto = !pendente(x.demo);
+        const img = x.imagem ? `<img class="card-img" src="${esc(x.imagem)}" alt="" loading="lazy">` : `<div class="card-img sem-img" aria-hidden="true">${esc(x.nome)}</div>`;
+        const links = pronto
+          ? `<div class="card-links"><a href="${esc(x.demo)}" ${externo}>${esc(r.verOnline)}</a>${x.pagina ? `<a href="${esc(x.pagina)}">Saiba mais</a>` : ""}</div>` +
+            (fone ? `<a class="btn btn-card" href="${esc(zap(x.mensagem))}" ${externo}>Quero este</a>` : "")
+          : `<p class="mn-breve">Modelo em preparação</p>`;
+        return `<article class="card">${img}<div class="card-corpo"><h3>${esc(x.nome)}</h3><p class="card-texto">${esc(x.texto)}</p>${links}</div></article>`;
+      };
+      return `<p class="mn-intro">${esc(m.intro)}</p>
+<div class="mn-niveis">${m.niveis.map((n) => `<div><h3>${esc(n.nome)}</h3><p>${esc(n.texto)}</p><p class="mn-preco">${valor(n.preco, "")}<small> por mês</small></p></div>`).join("")}</div>
+<p class="mn-adesao">Adesão, paga uma vez antes de começar: ${valor(m.adesao)}</p>
+<div class="mn-duas"><div><h3>O que a mensalidade inclui</h3><ul class="itens">${m.inclui.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div><div><h3>Como funciona</h3><ol class="mn-passos">${m.passos.map((i) => `<li>${esc(i)}</li>`).join("")}</ol></div></div>
+<h3 class="mn-sub">Modelos prontos</h3>
+<div class="projetos mn-modelos">${m.modelos.map(modelo).join("")}</div>
+${fone ? `<div class="acoes centro"><a class="btn" href="${esc(zap(m.mensagem))}" ${externo}>Pedir pelo WhatsApp</a></div>` : ""}`;
+    })(),
     listaProjetos: d.projetos.filter((p) => p.destaque).map(cartao).join("\n"),
     servicos: PUBLICOS.map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
     maisProjetos: `${esc(r.maisProjetos)} (${outros.length})`,

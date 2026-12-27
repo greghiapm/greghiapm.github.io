@@ -345,3 +345,27 @@ html:not(.js) .palco-controles button { display: none; }
 }
 .pagina-servico .contato { text-align: center; }
 .pagina-servico .rodape { justify-content: center; padding-inline: 4%; }
+
+/* ---------- sites prontos por mensalidade ---------- */
+.mn-intro { color: var(--suave); font-size: 1.15rem; max-width: 62ch; margin: -1.25rem 0 2rem; }
+.mn-niveis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.mn-niveis > div { border-radius: 24px; padding: 1.4rem; background: var(--superficie); border: 1px solid var(--borda); border-top: 4px solid var(--violeta); display: flex; flex-direction: column; gap: 0.6rem; }
+.mn-niveis > div:nth-child(2) { border-top-color: var(--rosa); }
+.mn-niveis > div:nth-child(3) { border-top-color: var(--ambar); }
+.mn-niveis h3, .mn-duas h3, .mn-sub { font-family: var(--titulos); font-size: 1.1rem; font-weight: 700; }
+.mn-niveis p { color: var(--suave); font-size: 0.98rem; }
+.mn-niveis .mn-preco { margin-top: auto; color: var(--texto); font-weight: 800; font-size: 1.3rem; }
+.mn-preco small { color: var(--suave); font-weight: 600; font-size: 0.9rem; }
+.mn-adesao { margin-top: 1rem; color: var(--suave); font-weight: 600; }
+.lacuna { color: var(--rosa); font-weight: 800; background: var(--brilho-2); border-radius: 6px; padding: 0 0.3rem; }
+.mn-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+.mn-duas > div { border-radius: 24px; padding: 1.4rem; background: var(--superficie); border: 1px solid var(--borda); }
+.mn-duas h3 { margin-bottom: 0.8rem; }
+.mn-passos { padding-left: 1.3rem; display: grid; gap: 0.45rem; color: var(--suave); font-size: 0.95rem; }
+.mn-sub { margin: 2.5rem 0 1.25rem; }
+.mn-modelos .card { grid-column: span 6; }
+.mn-breve { margin-top: auto; color: var(--suave); font-weight: 700; font-style: italic; }
+@media (max-width: 800px) {
+  .mn-niveis, .mn-duas { grid-template-columns: 1fr; }
+  .mn-modelos .card { grid-column: 1 / -1; }
+}
