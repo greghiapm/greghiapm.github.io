@@ -42,7 +42,7 @@ function gerar(arqDados, arqHtml) {
     url: b.endereco,
     address: { "@type": "PostalAddress", addressLocality: b.cidade, addressRegion: b.estado, addressCountry: "BR" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade Tecnológica Federal do Paraná (UTFPR)" },
-    knowsAbout: [Object.values(d.habilidades)[0], d.tecnologias.principais].flat(),
+    knowsAbout: [d.ofertas.itens.map((o) => o.tipo), d.tecnologias.principais].flat(),
     sameAs: [d.contato.github, d.contato.linkedin].filter((v) => !pendente(v)),
   };
   const ld = {
@@ -68,6 +68,13 @@ function gerar(arqDados, arqHtml) {
     return `<article class="card" id="${ancora(p.titulo)}">${img}<div class="card-corpo"><h3>${esc(nome)}</h3>${tipo && `<p class="card-tipo">${esc(tipo)}</p>`}<p class="card-texto">${esc(p.descricao)}</p>${tags(p.tecnologias.slice(0, 3))}${links && `<div class="card-links">${links}</div>`}${pedir}${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}</div></article>`;
   };
   const outros = d.projetos.filter((p) => !p.destaque);
+  const o = d.ofertas;
+  // Link para a demonstração citada pelo nome; para com erro se o nome não existir em "projetos" (igual ao script.js).
+  const modeloDaOferta = ([nome, texto]) => {
+    const p = d.projetos.find((x) => partesTitulo(x.titulo)[0] === nome);
+    if (!p || pendente(p.demo)) throw new Error(`Oferta cita o modelo "${nome}", que não tem demonstração em ${arqDados}`);
+    return `<a href="${esc(p.demo)}" ${externo}>${esc(texto)} ↗</a>`;
+  };
   const partes = {
     head: `
   <title>${esc(b.titulo)}</title>
@@ -98,6 +105,7 @@ function gerar(arqDados, arqHtml) {
       ...Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3><ul class="itens">${l.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`),
       `<div class="tec"><h3>${esc(tec.titulo)}</h3>${tags(tec.principais)}<details><summary>${esc(tec.verTodas)} (${[tec.principais, ...Object.values(tec.grupos)].flat().length})</summary>${Object.entries(tec.grupos).map(([g, l]) => `<h4>${esc(g)}</h4>${tags(l)}`).join("")}</details></div>`,
     ].join("\n"),
+    ofertas: `<h2 class="titulo">${esc(o.titulo)}</h2><p class="ofertas-intro">${esc(o.intro)}</p><ul class="ofertas">${o.itens.map((i) => `<li class="oferta"><div><h3>${esc(i.titulo)}</h3><p class="card-tipo">${esc(i.tipo)}</p></div><div><p>${esc(i.texto)}</p><p class="oferta-para"><strong>${esc(o.para)}:</strong> ${esc(i.para)}.</p></div><div class="oferta-modelos"><p>${esc(o.testar)}</p>${Object.entries(i.modelos).map(modeloDaOferta).join("")}</div></li>`).join("")}</ul><div class="oferta-outro"><p>${esc(o.outro)}</p>${fone ? `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>${esc(o.botao)}</a>` : ""}</div>`,
     listaProjetos: d.projetos.filter((p) => p.destaque).map(cartao).join("\n"),
     servicos: PUBLICOS.map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
     maisProjetos: `${esc(r.maisProjetos)} (${outros.length})`,
