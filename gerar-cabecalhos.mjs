@@ -20,13 +20,13 @@ const GERAIS = [
   "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), browsing-topics=()",
 ];
 
-const csp = (hashes) => [
+const csp = (hashes, conexoes) => [
   "default-src 'self'",
   ["script-src 'self'", ...hashes.map((h) => `'sha256-${h}'`)].join(" "),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data:",
-  "connect-src 'self'",
+  ["connect-src 'self'", ...conexoes].join(" "),
   "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -47,7 +47,15 @@ function scriptsEmbutidos(html) {
   return lista;
 }
 
-// pasta -> hashes de todas as páginas .html daquela pasta
+// Endereços https que a própria página libera no connect-src da CSP em <meta> (ex.: a consulta de senha
+// vazada das demos com login). O cabeçalho precisa liberar os mesmos, senão o navegador bloqueia.
+function conexoesDaPagina(html) {
+  const meta = (html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"/i) || [])[1] || "";
+  const regra = (meta.match(/(?:^|;)\s*connect-src\s+([^;]*)/i) || [])[1] || "";
+  return regra.split(/\s+/).filter((o) => /^https:\/\/[a-z0-9.-]+$/i.test(o));
+}
+
+// pasta -> hashes e conexões de todas as páginas .html daquela pasta
 const porPasta = new Map();
 function percorrer(pasta) {
   for (const nome of readdirSync(pasta)) {
@@ -56,16 +64,18 @@ function percorrer(pasta) {
     if (statSync(caminho).isDirectory()) { percorrer(caminho); continue; }
     if (!nome.endsWith(".html")) continue;
     const chave = pasta === "." ? "" : pasta.split("\\").join("/");
-    const conjunto = porPasta.get(chave) || new Set();
-    for (const h of scriptsEmbutidos(readFileSync(caminho, "utf8"))) conjunto.add(h);
+    const conjunto = porPasta.get(chave) || { hashes: new Set(), conexoes: new Set() };
+    const html = readFileSync(caminho, "utf8");
+    for (const h of scriptsEmbutidos(html)) conjunto.hashes.add(h);
+    for (const c of conexoesDaPagina(html)) conjunto.conexoes.add(c);
     porPasta.set(chave, conjunto);
   }
 }
 percorrer(".");
 
 const blocos = [["/*", GERAIS]];
-for (const [pasta, hashes] of [...porPasta].sort()) {
-  const valor = "Content-Security-Policy: " + csp([...hashes].sort());
+for (const [pasta, { hashes, conexoes }] of [...porPasta].sort()) {
+  const valor = "Content-Security-Policy: " + csp([...hashes].sort(), [...conexoes].sort());
   if (pasta === "") {
     // Só as páginas da raiz: "/*" pegaria as subpastas também.
     for (const rota of ["/", "/index.html", "/index"]) blocos.push([rota, [valor]]);
