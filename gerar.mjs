@@ -112,7 +112,7 @@ function gerar(arqDados, arqHtml) {
         return `<article class="card">${img}<div class="card-corpo"><h3>${esc(x.nome)}</h3><p class="card-texto">${esc(x.texto)}</p>${links}</div></article>`;
       };
       return `<p class="mn-intro">${esc(m.intro)}</p>
-<div class="mn-niveis">${m.niveis.map((n) => `<div><h3>${esc(n.nome)}</h3><p>${esc(n.texto)}</p><p class="mn-preco">${valor(n.preco, "")}<small> por mês</small></p></div>`).join("")}</div>
+<div class="mn-niveis">${m.niveis.map((n) => `<div><h3>${esc(n.nome)}</h3><p>${esc(n.texto)}</p><p class="mn-preco">${valor(n.preco, "")}<small> por mês</small>${m.proposta && !pendente(n.preco) ? ` <span class="lacuna">proposta</span>` : ""}</p></div>`).join("")}</div>
 <p class="mn-adesao">Adesão, paga uma vez antes de começar: ${valor(m.adesao)}</p>
 <div class="mn-duas"><div><h3>O que a mensalidade inclui</h3><ul class="itens">${m.inclui.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div><div><h3>Como funciona</h3><ol class="mn-passos">${m.passos.map((i) => `<li>${esc(i)}</li>`).join("")}</ol></div></div>
 <h3 class="mn-sub">Modelos prontos</h3>

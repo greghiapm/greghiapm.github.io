@@ -356,23 +356,25 @@ const DADOS = {
 
   // Seção "Sites prontos por mensalidade" (só na versão em português).
   // Valores com "TODO" aparecem como lacuna marcada até os preços serem definidos.
+  // "proposta: true" marca os preços como proposta ainda sem aprovação; tire antes de publicar.
   // Modelo com demo "TODO" aparece como "em preparação", sem link.
   mensalidade: {
     titulo: "Sites prontos por mensalidade",
     intro:
       "Escolha um modelo pronto e eu adapto ao seu negócio. Você não paga o valor de um site feito do zero: paga uma adesão e uma mensalidade, que já inclui hospedagem e pequenas alterações.",
+    proposta: true,
     adesao: "TODO",
     niveis: [
-      { nome: "Essencial", texto: "O modelo com o seu nome, logotipo, cores, fotos, textos e WhatsApp.", preco: "TODO" },
-      { nome: "Ajustado", texto: "Tudo do Essencial, com seções trocadas ou acrescentadas e os serviços do seu jeito.", preco: "TODO" },
-      { nome: "Personalizado", texto: "Páginas novas e funções sob medida, como agenda com regras próprias ou área do cliente.", preco: "TODO" },
+      { nome: "Básico", texto: "O modelo com o seu nome, logotipo, cores, fotos, textos e WhatsApp.", preco: "R$ 149" },
+      { nome: "Com ajustes", texto: "Tudo do Básico, com seções trocadas ou acrescentadas e os serviços do seu jeito.", preco: "R$ 249" },
+      { nome: "Customizado", texto: "Páginas novas e funções sob medida, como agenda com regras próprias ou área do cliente.", preco: "R$ 499" },
     ],
     inclui: [
       "Hospedagem e cadeado de segurança no navegador",
       "Cópias de segurança do site",
       "Pequenas trocas de texto, foto e preço durante o mês",
       "Atendimento pelo WhatsApp",
-      "Domínio próprio (.com.br), registrado no seu nome",
+      "Domínio próprio (.com.br) incluído",
     ],
     passos: [
       "Você escolhe o modelo e o nível.",
