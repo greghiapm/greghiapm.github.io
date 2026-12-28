@@ -260,7 +260,7 @@
       : '<rect x="24" y="56" width="62" height="40" rx="6" fill="#4a2a1a"/><path d="M24 62h62" stroke="#6b3d26" stroke-width="4"/><circle cx="78" cy="48" r="18" fill="#fff6dc"/><path d="M66 44c6 6 14 6 24 0" stroke="#4a2a1a" stroke-width="4" fill="none"/>'}</svg>`;
   }
   function arteHeroi() {
-    return `<svg viewBox="0 0 420 320" width="420" height="320" role="img" aria-label=""><defs><radialGradient id="hb" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><ellipse cx="210" cy="200" rx="200" ry="120" fill="url(#hb)" opacity=".5"/><path d="M110 280c-30-40-10-80 20-100-5 25 10 40 25 40-10-40 15-70 40-90 0 40 40 60 40 110z" fill="#ff7a1a"/><path d="M150 280c-12-24 0-44 18-56-2 16 8 24 16 24-4-24 8-40 22-52 0 26 22 38 22 84z" fill="#ffd36b"/><circle cx="270" cy="170" r="110" fill="#d9a05b"/><circle cx="270" cy="170" r="94" fill="#e2482d"/>${[[230, 130], [300, 120], [270, 170], [320, 190], [220, 200], [280, 230], [240, 165], [310, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#fff3d0"/>`).join('')}${[[255, 105], [335, 165], [205, 165], [300, 250]].map(([x, y]) => `<path d="M${x} ${y}c6-8 14-8 18 0-6 6-12 6-18 0z" fill="#3c9d4a"/>`).join('')}<path d="M270 170 380 170A110 110 0 0 1 348 248z" fill="#000" opacity=".08"/></svg>`;
+    return `<svg viewBox="0 0 420 320" width="420" height="320" role="img" aria-label=""><path d="M36 320V196a174 174 0 0 1 348 0v124z" fill="#231a14"/><path d="M36 320V196a174 174 0 0 1 348 0v124" fill="none" stroke="#b5532c" stroke-width="30" stroke-dasharray="38 5"/><g transform="translate(-6 40)"><path d="M110 280c-30-40-10-80 20-100-5 25 10 40 25 40-10-40 15-70 40-90 0 40 40 60 40 110z" fill="#ff7a1a"/><path d="M150 280c-12-24 0-44 18-56-2 16 8 24 16 24-4-24 8-40 22-52 0 26 22 38 22 84z" fill="#ffd36b"/></g><circle cx="270" cy="170" r="110" fill="#d9a05b"/><circle cx="270" cy="170" r="94" fill="#e2482d"/>${[[230, 130], [300, 120], [270, 170], [320, 190], [220, 200], [280, 230], [240, 165], [310, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#fff3d0"/>`).join('')}${[[255, 105], [335, 165], [205, 165], [300, 250]].map(([x, y]) => `<path d="M${x} ${y}c6-8 14-8 18 0-6 6-12 6-18 0z" fill="#3c9d4a"/>`).join('')}<path d="M270 170 380 170A110 110 0 0 1 348 248z" fill="#000" opacity=".08"/></svg>`;
   }
 
   /* ---------- views ---------- */
@@ -294,10 +294,10 @@
       pill.className = 'pill pausada'; pill.textContent = 'Pausada pelo restaurante';
       txtAviso = 'A loja está pausada no momento e não está recebendo pedidos. Você pode montar a sacola e finalizar quando reabrir.';
     } else if (st.aberto) {
-      pill.className = 'pill aberta'; pill.textContent = `Aberto agora · fecha às ${mm(st.fechaEm)}`;
+      pill.className = 'pill aberta'; pill.textContent = `Aberto agora, fecha às ${mm(st.fechaEm)}`;
     } else {
       pill.className = 'pill fechada';
-      pill.textContent = st.proxima ? `Fechado · abre ${quandoTexto(st.proxima.inicio)}` : 'Fechado';
+      pill.textContent = st.proxima ? `Fechado, abre ${quandoTexto(st.proxima.inicio)}` : 'Fechado';
       txtAviso = st.proxima ? `Estamos fechados agora. Você pode agendar seu pedido para ${quandoTexto(st.proxima.inicio)} em diante.` : 'Estamos fechados.';
     }
     if (aviso.textContent !== txtAviso) aviso.textContent = txtAviso;
@@ -376,7 +376,7 @@
         <select id="itMetade" name="metade"><option value="">Pizza inteira de ${esc(item.nome)}</option>${outras.map((o) => `<option value="${o.id}">½ ${esc(o.nome)}</option>`).join('')}</select></fieldset>`);
     }
     for (const g of item.grupos) {
-      const tag = g.obrigatorio ? '<span class="tag obrig">Obrigatório</span>' : `<span class="tag">Opcional${g.max ? ` · até ${g.max}` : ''}</span>`;
+      const tag = g.obrigatorio ? '<span class="tag obrig">Obrigatório</span>' : `<span class="tag">Opcional${g.max ? `, até ${g.max}` : ''}</span>`;
       const tipo = g.tipo === 'multi' ? 'checkbox' : 'radio';
       partes.push(`<fieldset class="grupo" data-grupo="${g.id}" data-max="${g.max || ''}"><legend>${g.nome} ${tag}</legend>
         ${g.tipo === 'unico' && !g.obrigatorio ? `<label class="opc"><input type="radio" name="g-${g.id}" value="" checked> <span>Sem ${g.nome.toLowerCase()}</span></label>` : ''}
@@ -411,7 +411,7 @@
     }
     const c = calcular(itemAtual, escAtual);
     const btn = $('#itemAdicionar');
-    btn.textContent = `Adicionar · ${fmt(c.total)}`;
+    btn.textContent = `Adicionar por ${fmt(c.total)}`;
     btn.classList.toggle('pendente', c.erros.length > 0);
     btn.setAttribute('aria-describedby', 'itemErro');
     return c;
@@ -714,7 +714,7 @@
       ? `${p.entrega.tipo === 'retirada' ? 'Retirado' : 'Entregue'} às ${quando('entregue')}.`
       : `Previsão: entre ${hora(new Date(p.previsaoMin))} e ${hora(new Date(p.previsaoMax))}${ag ? ` (agendado para ${DIAS[ag.getDay()]}, ${dataCurta(ag)} às ${hora(ag)})` : ''}.`;
     box.innerHTML = `<div class="acomp-cab">
-        <div><p class="sobre">Pedido ${esc(p.id)} · ${dataCurta(new Date(p.criadoEm))} às ${hora(new Date(p.criadoEm))}</p>
+        <div><p class="sobre">Pedido ${esc(p.id)}, ${dataCurta(new Date(p.criadoEm))} às ${hora(new Date(p.criadoEm))}</p>
         <p class="acomp-status" id="acompStatus" aria-live="polite">${esc(statusNome(p.status, p.entrega.tipo))}</p>
         <p id="acompPrev">${prev}</p></div>
         <div class="acomp-acoes">${p.meu ? '<button type="button" class="btn sec" data-ligar="painel" hidden>Abrir o painel em outro aparelho</button>' : ''}<button type="button" class="btn" data-repetir="${esc(p.id)}">Pedir de novo</button></div></div>
