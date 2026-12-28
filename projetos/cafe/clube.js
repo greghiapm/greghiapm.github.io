@@ -30,7 +30,7 @@
       <div><h1>Um microlote novo na sua porta, todo mês.</h1>
       <p class="lead">250 g do café do mês, escolhido pela nossa curadoria, com guia de degustação, receitas e preço de membro em toda a loja.</p>
       ${a ? `<div class="acoes"><a class="btn claro" href="#/clube/area">Entrar na área do assinante</a><a class="btn contorno" href="#/clube/gerenciar">Gerenciar assinatura</a></div>` : '<div class="acoes"><button class="btn claro" type="button" data-rolar="planos">Ver os planos</button></div>'}</div>
-      <svg viewBox="0 0 360 260" role="img" aria-label="Caixa do clube aberta com um pacote de café"><rect x="40" y="110" width="280" height="130" rx="10" fill="#c2672f"/><path d="M40 110l40-50h200l40 50z" fill="#e8a33d"/><rect x="130" y="40" width="100" height="130" rx="8" fill="#f3e3cc"/><rect x="146" y="84" width="68" height="60" rx="6" fill="#2f5d50"/>${G.estrela(180, 108, 14, '#f3e3cc')}<rect x="40" y="150" width="280" height="14" fill="#3b2418" opacity=".25"/></svg>
+      <img class="hero-foto" src="fotos/clube.webp" width="1024" height="759" alt="Grãos torrados sendo servidos com uma concha">
     </div></section>
     <section class="band" id="planos" aria-labelledby="pl-t"><div class="in"><h2 id="pl-t">Escolha seu plano</h2><p class="dica">Todos com frete incluso, pausa quando quiser e cancelamento sem multa.</p>
       <ul class="planos">${Object.values(D.planos).map((p) => `<li class="plano"><h3>${p.nome}</h3>
@@ -62,7 +62,7 @@
       <p class="sobre">Assinante do plano ${pl.nome.toLowerCase()}${a.status === 'pausada' ? ' (pausado)' : ''}</p>
       <h1>Olá, ${esc(u.nome.split(' ')[0])}. Este é o café do mês.</h1>
       ${a.status === 'pausada' ? `<p class="aviso-inline">Sua assinatura está pausada até ${G.dataLonga(a.proximaEntrega)}. Os benefícios continuam valendo.</p>` : ''}
-      <div class="guia"><div class="pic">${G.svgProduto({ tipo: 'cafe', cor: '#3f6e8c', nome: c.nome }, 'Pacote do café do mês ' + c.nome)}</div>
+      <div class="guia"><div class="pic">${G.fotoProduto({ foto: 'geada', nome: c.nome }, 'Frutos de café amadurecendo no pé')}</div>
         <article><h2>${esc(c.nome)}</h2><p class="dica">${esc(c.produtor)}, ${esc(c.origem)}, ${esc(c.altitude)}</p>
         <ul class="chips" aria-label="Notas">${c.notas.map((n) => `<li>${esc(n)}</li>`).join('')}</ul><p>${esc(c.texto)}</p><p><b>Receita sugerida:</b> ${esc(c.receita)}</p>
         <p>Próxima entrega: <b id="area-entrega">${G.dataLonga(a.proximaEntrega)}</b> · moagem: ${G.rotMoagem(a.moagem)}</p></article></div>

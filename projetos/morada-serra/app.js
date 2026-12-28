@@ -393,7 +393,7 @@
       </div>
       <div class="im-grid">
         <div>
-          <div class="galeria" id="galeria" tabindex="0" role="region" aria-roledescription="galeria" aria-label="Fotos ilustradas do imóvel. Use as setas do teclado para navegar.">
+          <div class="galeria" id="galeria" tabindex="0" role="region" aria-roledescription="galeria" aria-label="Fotos do imóvel. Use as setas do teclado para navegar.">
             <div class="palco" id="palco">${F.foto(im, 0, true)}</div>
             <p class="contador" id="gal-cont" aria-live="polite">1 / ${nomes.length} · ${nomes[0]}</p>
             <button type="button" class="gal-seta ant" id="gal-ant" aria-label="Foto anterior">‹</button>

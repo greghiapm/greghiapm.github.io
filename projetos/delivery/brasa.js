@@ -108,21 +108,21 @@
   const ACOMP = { id: 'acomp', nome: 'Acompanhamento', tipo: 'unico', obrigatorio: false, itens: [op('fritas', 'Porção pequena de fritas', 9), op('aneis', 'Porção pequena de anéis de cebola', 10)] };
   const ADIC_BURGER = { id: 'adic', nome: 'Adicionais', tipo: 'multi', obrigatorio: false, max: 4, itens: [op('bacon', 'Bacon', 6), op('cheddar', 'Cheddar extra', 5), op('ovo', 'Ovo', 3), op('cebolacar', 'Cebola caramelizada', 4), op('picles', 'Picles', 2), op('blend', 'Blend extra 120 g', 11)] };
   const MOLHOS = { id: 'molhos', nome: 'Molhos', tipo: 'multi', obrigatorio: false, max: 2, itens: [op('cheddar', 'Cheddar cremoso', 5), op('barbecue', 'Barbecue da casa', 3), op('maionese', 'Maionese temperada', 3)] };
-  const pizza = (id, cat, nome, desc, precos, selos = [], arte = {}) => ({ id, cat, nome, desc, precos, selos, tipo: 'pizza', familia: cat === 'doces' ? 'doce' : 'salgada', grupos: [cat === 'doces' ? BORDA_DOCE : BORDA_SALGADA, cat === 'doces' ? ADIC_DOCE : ADIC_PIZZA], arte });
+  const pizza = (id, cat, nome, desc, precos, selos = []) => ({ id, cat, nome, desc, precos, selos, tipo: 'pizza', familia: cat === 'doces' ? 'doce' : 'salgada', grupos: [cat === 'doces' ? BORDA_DOCE : BORDA_SALGADA, cat === 'doces' ? ADIC_DOCE : ADIC_PIZZA] });
   const prod = (id, cat, nome, desc, preco, selos = [], grupos = [], tipo = cat) => ({ id, cat, nome, desc, preco, selos, grupos, tipo });
 
   const MENU = [
-    pizza('margherita', 'tradicionais', 'Margherita', 'Molho de tomate italiano, muçarela, tomate fresco e manjericão.', { broto: 39.9, media: 54.9, grande: 69.9 }, ['veg'], { cor: '#e74c3c', top: '#3c9d4a' }),
-    pizza('calabresa', 'tradicionais', 'Calabresa acebolada', 'Calabresa fatiada, cebola roxa, azeitona e orégano.', { broto: 37.9, media: 52.9, grande: 66.9 }, ['top'], { cor: '#c0392b', top: '#8e2b1f' }),
-    pizza('portuguesa', 'tradicionais', 'Portuguesa', 'Presunto, ovo, cebola, ervilha, azeitona e muçarela.', { broto: 41.9, media: 57.9, grande: 72.9 }, [], { cor: '#e67e22', top: '#f4d03f' }),
-    pizza('quatroqueijos', 'tradicionais', 'Quatro queijos', 'Muçarela, gorgonzola, parmesão e requeijão cremoso.', { broto: 44.9, media: 61.9, grande: 78.9 }, ['veg'], { cor: '#f5cd5b', top: '#fff2c4' }),
-    pizza('frango', 'tradicionais', 'Frango com requeijão', 'Frango desfiado temperado, requeijão cremoso e milho.', { broto: 42.9, media: 58.9, grande: 74.9 }, ['top'], { cor: '#f0b44c', top: '#fffbe9' }),
-    pizza('diavola', 'especiais', 'Diavola', 'Salame picante, pimenta calabresa, muçarela e fio de mel.', { broto: 49.9, media: 67.9, grande: 86.9 }, ['picante'], { cor: '#b83227', top: '#6d1a12' }),
-    pizza('costela', 'especiais', 'Costela na brasa', 'Costela desfiada no forno a lenha, cebola roxa e barbecue da casa.', { broto: 52.9, media: 71.9, grande: 92.9 }, ['top'], { cor: '#8e4a2a', top: '#5a2c17' }),
-    pizza('abobrinha', 'especiais', 'Abobrinha e ricota', 'Abobrinha grelhada, ricota temperada, hortelã e raspas de limão.', { broto: 46.9, media: 63.9, grande: 81.9 }, ['veg'], { cor: '#f3e3b0', top: '#5f9e3c' }),
-    pizza('sertaneja', 'especiais', 'Sertaneja', 'Carne seca, queijo coalho, cebola e pimenta biquinho.', { broto: 51.9, media: 69.9, grande: 89.9 }, ['picante'], { cor: '#c96b2c', top: '#e4572e' }),
-    pizza('chocomorango', 'doces', 'Chocolate com morango', 'Chocolate ao leite, morangos frescos e açúcar de confeiteiro.', { broto: 38.9, media: 52.9, grande: 66.9 }, ['veg'], { cor: '#5b3423', top: '#e84a5f' }),
-    pizza('romeu', 'doces', 'Romeu e Julieta', 'Goiabada cascão derretida com muçarela de búfala.', { broto: 36.9, media: 50.9, grande: 63.9 }, ['veg'], { cor: '#f2d7a0', top: '#b5313d' }),
+    pizza('margherita', 'tradicionais', 'Margherita', 'Molho de tomate italiano, muçarela, tomate fresco e manjericão.', { broto: 39.9, media: 54.9, grande: 69.9 }, ['veg']),
+    pizza('calabresa', 'tradicionais', 'Calabresa acebolada', 'Calabresa fatiada, cebola roxa, azeitona e orégano.', { broto: 37.9, media: 52.9, grande: 66.9 }, ['top']),
+    pizza('portuguesa', 'tradicionais', 'Portuguesa', 'Presunto, ovo, cebola, ervilha, azeitona e muçarela.', { broto: 41.9, media: 57.9, grande: 72.9 }, []),
+    pizza('quatroqueijos', 'tradicionais', 'Quatro queijos', 'Muçarela, gorgonzola, parmesão e requeijão cremoso.', { broto: 44.9, media: 61.9, grande: 78.9 }, ['veg']),
+    pizza('frango', 'tradicionais', 'Frango com requeijão', 'Frango desfiado temperado, requeijão cremoso e milho.', { broto: 42.9, media: 58.9, grande: 74.9 }, ['top']),
+    pizza('diavola', 'especiais', 'Diavola', 'Salame picante, pimenta calabresa, muçarela e fio de mel.', { broto: 49.9, media: 67.9, grande: 86.9 }, ['picante']),
+    pizza('costela', 'especiais', 'Costela na brasa', 'Costela desfiada no forno a lenha, cebola roxa e barbecue da casa.', { broto: 52.9, media: 71.9, grande: 92.9 }, ['top']),
+    pizza('abobrinha', 'especiais', 'Abobrinha e ricota', 'Abobrinha grelhada, ricota temperada, hortelã e raspas de limão.', { broto: 46.9, media: 63.9, grande: 81.9 }, ['veg']),
+    pizza('sertaneja', 'especiais', 'Sertaneja', 'Carne seca, queijo coalho, cebola e pimenta biquinho.', { broto: 51.9, media: 69.9, grande: 89.9 }, ['picante']),
+    pizza('chocomorango', 'doces', 'Chocolate com morango', 'Chocolate ao leite, morangos frescos e açúcar de confeiteiro.', { broto: 38.9, media: 52.9, grande: 66.9 }, ['veg']),
+    pizza('romeu', 'doces', 'Romeu e Julieta', 'Goiabada cascão derretida com muçarela de búfala.', { broto: 36.9, media: 50.9, grande: 63.9 }, ['veg']),
     prod('classico', 'burgers', 'Clássico da Brasa', 'Blend bovino 160 g, queijo prato, alface, tomate e maionese da casa no pão brioche.', 32.9, ['top'], [PONTO, ACOMP, ADIC_BURGER], 'burger'),
     prod('baconduplo', 'burgers', 'Bacon duplo', 'Dois blends de 120 g, cheddar, bacon crocante e cebola caramelizada.', 41.9, [], [PONTO, ACOMP, ADIC_BURGER], 'burger'),
     prod('fogo', 'burgers', 'Fogo no Pão', 'Blend 160 g, queijo, jalapeño, cebola crispy e maionese de pimenta defumada.', 36.9, ['picante'], [PONTO, ACOMP, ADIC_BURGER], 'burger'),
@@ -230,37 +230,9 @@
     return { calc, subtotal, desconto, taxa, total, tempo, bairro, cupomOk, cupom: cupomOk ? cupomCod : '', freteGratis, cupomMsg, falta, minimoOk: falta === 0 };
   }
 
-  /* ---------- ilustrações SVG ---------- */
-  function arte(item, tam = 120) {
-    const t = item.tipo;
-    const a = item.arte || {};
-    if (t === 'pizza') {
-      const dots = [[42, 40], [70, 34], [58, 58], [80, 60], [38, 66], [64, 80], [86, 44]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${a.top}"/>`).join('');
-      return `<svg viewBox="0 0 120 120" width="${tam}" height="${tam}" aria-hidden="true"><circle cx="62" cy="62" r="50" fill="#d9a05b"/><circle cx="62" cy="62" r="42" fill="${a.cor}"/><circle cx="62" cy="62" r="42" fill="#fff" opacity=".12"/>${dots}<path d="M62 62 112 62A50 50 0 0 1 98 97z" fill="#000" opacity=".08"/></svg>`;
-    }
-    if (t === 'burger') {
-      const queijo = item.id === 'fogo' ? '#ff9f1c' : '#f6c343';
-      return `<svg viewBox="0 0 120 120" width="${tam}" height="${tam}" aria-hidden="true"><path d="M20 56c0-24 18-34 40-34s40 10 40 34z" fill="#d98a3a"/><g fill="#fff4d6"><ellipse cx="44" cy="38" rx="3" ry="1.6"/><ellipse cx="62" cy="32" rx="3" ry="1.6"/><ellipse cx="78" cy="40" rx="3" ry="1.6"/></g><path d="M16 60h88l-6 8H22z" fill="${item.id === 'grao' ? '#7fb24a' : '#56a94b'}"/><path d="M18 68h84l-12 10H30z" fill="${queijo}"/><rect x="18" y="74" width="84" height="14" rx="7" fill="${item.id === 'grao' ? '#b58b4c' : '#6b3420'}"/><path d="M20 92h80c0 10-10 14-40 14S20 102 20 92z" fill="#d98a3a"/></svg>`;
-    }
-    if (t === 'porcao') {
-      const cor = item.id === 'asinhas' ? '#c4512b' : item.id === 'aneis' ? '#e2ad5a' : '#f4c75a';
-      const pecas = item.id === 'aneis' ? '<g fill="none" stroke="#e2ad5a" stroke-width="7"><circle cx="46" cy="40" r="12"/><circle cx="72" cy="34" r="12"/><circle cx="60" cy="52" r="11"/></g>'
-        : item.id === 'asinhas' ? '<g fill="#c4512b"><ellipse cx="44" cy="44" rx="12" ry="8" transform="rotate(-30 44 44)"/><ellipse cx="66" cy="38" rx="12" ry="8" transform="rotate(20 66 38)"/><ellipse cx="80" cy="50" rx="11" ry="7"/></g>'
-          : '<g fill="#f4c75a">' + [30, 40, 50, 60, 70, 80].map((x, i) => `<rect x="${x}" y="${20 + (i % 3) * 6}" width="8" height="44" rx="3"/>`).join('') + '</g>';
-      return `<svg viewBox="0 0 120 120" width="${tam}" height="${tam}" aria-hidden="true">${pecas}<path d="M24 54h72l-8 50H32z" fill="${cor === '#c4512b' ? '#3d3a39' : '#c0392b'}"/><path d="M24 54h72l-2 10H26z" fill="#fff" opacity=".25"/></svg>`;
-    }
-    if (t === 'bebida') {
-      const cor = item.id === 'suco' ? '#f39c12' : item.id === 'agua' ? '#7fc8f8' : '#b03a2e';
-      if (item.id === 'refri') return `<svg viewBox="0 0 120 120" width="${tam}" height="${tam}" aria-hidden="true"><rect x="38" y="16" width="44" height="90" rx="10" fill="${cor}"/><rect x="42" y="12" width="36" height="8" rx="4" fill="#bbb"/><path d="M38 50h44v22H38z" fill="#fff" opacity=".85"/><path d="M48 61h24" stroke="${cor}" stroke-width="5" stroke-linecap="round"/></svg>`;
-      return `<svg viewBox="0 0 120 120" width="${tam}" height="${tam}" aria-hidden="true"><path d="M34 22h52l-8 84H42z" fill="${cor}" opacity=".9"/><path d="M34 22h52l-2 16H36z" fill="#fff" opacity=".45"/><path d="M70 8l-6 40" stroke="#2c3e50" stroke-width="4" stroke-linecap="round"/></svg>`;
-    }
-    const pudim = item.id === 'pudim';
-    return `<svg viewBox="0 0 120 120" width="${tam}" height="${tam}" aria-hidden="true">${pudim
-      ? '<path d="M30 92 40 40h40l10 52z" fill="#f2c46d"/><path d="M40 40h40l2 12c-14 6-30 6-44 0z" fill="#8a4b14"/><ellipse cx="60" cy="96" rx="40" ry="8" fill="#e9e1d4"/>'
-      : '<rect x="24" y="56" width="62" height="40" rx="6" fill="#4a2a1a"/><path d="M24 62h62" stroke="#6b3d26" stroke-width="4"/><circle cx="78" cy="48" r="18" fill="#fff6dc"/><path d="M66 44c6 6 14 6 24 0" stroke="#4a2a1a" stroke-width="4" fill="none"/>'}</svg>`;
-  }
-  function arteHeroi() {
-    return `<svg viewBox="0 0 420 320" width="420" height="320" role="img" aria-label=""><path d="M36 320V196a174 174 0 0 1 348 0v124z" fill="#231a14"/><path d="M36 320V196a174 174 0 0 1 348 0v124" fill="none" stroke="#b5532c" stroke-width="30" stroke-dasharray="38 5"/><g transform="translate(-6 40)"><path d="M110 280c-30-40-10-80 20-100-5 25 10 40 25 40-10-40 15-70 40-90 0 40 40 60 40 110z" fill="#ff7a1a"/><path d="M150 280c-12-24 0-44 18-56-2 16 8 24 16 24-4-24 8-40 22-52 0 26 22 38 22 84z" fill="#ffd36b"/></g><circle cx="270" cy="170" r="110" fill="#d9a05b"/><circle cx="270" cy="170" r="94" fill="#e2482d"/>${[[230, 130], [300, 120], [270, 170], [320, 190], [220, 200], [280, 230], [240, 165], [310, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#fff3d0"/>`).join('')}${[[255, 105], [335, 165], [205, 165], [300, 250]].map(([x, y]) => `<path d="M${x} ${y}c6-8 14-8 18 0-6 6-12 6-18 0z" fill="#3c9d4a"/>`).join('')}<path d="M270 170 380 170A110 110 0 0 1 348 248z" fill="#000" opacity=".08"/></svg>`;
+  /* ---------- fotos (créditos em ../comum/creditos.html) ---------- */
+  function foto(item) {
+    return `<img src="fotos/${item.id}.webp" width="420" height="420" loading="lazy" decoding="async" alt="">`;
   }
 
   /* ---------- views ---------- */
@@ -334,7 +306,7 @@
     const esg = esgotado(i.id);
     const selos = i.selos.map((s) => `<span class="selo selo-${s}">${SELOS[s]}</span>`).join('');
     return `<li class="item${esg ? ' esgotado' : ''}" data-id="${i.id}">
-      <div class="item-arte">${arte(i, 96)}</div>
+      <div class="item-arte">${foto(i)}</div>
       <div class="item-info">
         <h3>${esc(i.nome)}</h3>
         <p>${esc(i.desc)}</p>
@@ -365,7 +337,7 @@
     itemAtual = item;
     escAtual = { tam: '', metade: '', sel: {}, obs: '', qtd: 1 };
     $('#itemTitulo').textContent = item.precos ? `Pizza ${item.nome}` : item.nome;
-    const partes = [`<div class="item-topo">${arte(item, 88)}<p>${esc(item.desc)}</p></div>`];
+    const partes = [`<div class="item-topo">${foto(item)}<p>${esc(item.desc)}</p></div>`];
     if (item.precos) {
       partes.push(`<fieldset class="grupo" data-grupo="tam"><legend>Tamanho <span class="tag obrig">Obrigatório</span></legend>
         ${TAMANHOS.map((t) => `<label class="opc"><input type="radio" name="tam" value="${t.id}"> <span>${t.nome} <small>${t.info}</small></span> <b>${fmt(item.precos[t.id])}</b></label>`).join('')}</fieldset>`);
@@ -1009,7 +981,6 @@
   function iniciar() {
     lerAgoraInjetada();
     aplicarTema(ler('tema', null));
-    $('#heroiArte').innerHTML = arteHeroi();
     semear();
     ligar();
     renderStatus();

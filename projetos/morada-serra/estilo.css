@@ -45,11 +45,12 @@ main:focus{outline:none}
 .tema,.menu-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
 .menu-btn{display:none;width:auto;border-radius:var(--r);padding:0 16px;margin-left:auto;font-weight:700}
 /* hero */
-.hero{background:var(--mata);color:#fff;padding-bottom:0}
-.hero .in>div{padding-bottom:clamp(28px,5vw,56px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
-.hero .lead{color:#e4f0e8}
-.hero-ilu{width:100%;max-height:280px;display:block}
+.hero{background:var(--mata) url(fotos/serra.webp) center 62%/cover no-repeat;min-height:min(58vh,520px);display:grid;align-items:end}
+.hero{padding-inline:max(5vw,16px)}
+.hero .in{width:100%}
+.hero .in>div{background:var(--bg);color:var(--ink);max-width:620px;padding:clamp(20px,3vw,32px) clamp(20px,3vw,36px) 6px 0;position:relative}
+.hero .in>div::before{content:"";position:absolute;inset:0 100% 0 auto;width:100vw;background:var(--bg)}
+.hero .lead{color:var(--soft)}
 /* filtros */
 .busca-band{padding-top:20px}
 .filtros{border-bottom:1px solid var(--line);padding-bottom:18px;display:grid;gap:14px}
@@ -95,7 +96,7 @@ textarea{padding:10px 12px;resize:vertical}
 #lista .fav{top:20px;right:0}#lista .card:first-child .fav{top:0}
 #lista .preco{font-size:26px}
 .card .foto{aspect-ratio:400/260;display:block;background:var(--line)}
-.card .foto svg{width:100%;height:100%;display:block}
+.card .foto img{width:100%;height:100%;display:block;object-fit:cover}
 .card .tag{font-size:14px;font-weight:600;color:var(--telha-esc)}
 .fav{position:absolute;top:8px;right:8px;width:42px;height:42px;border-radius:50%;border:0;background:var(--card);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
 .fav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
@@ -128,14 +129,14 @@ textarea{padding:10px 12px;resize:vertical}
 .galeria{position:relative;border-radius:var(--r);overflow:hidden;background:var(--line)}
 .galeria:focus-visible{outline:3px solid var(--foco)}
 .palco{aspect-ratio:400/260}
-.palco svg{width:100%;height:100%;display:block}
+.palco img{width:100%;height:100%;display:block;object-fit:cover}
 .gal-seta{position:absolute;top:calc(50% - 40px);width:48px;height:48px;border-radius:50%;border:0;background:var(--card);cursor:pointer;font-size:22px;font-weight:800;color:var(--ink)}
 .gal-seta.ant{left:12px}.gal-seta.prox{right:12px}
 .contador{position:absolute;left:0;top:0;margin:0;background:#0f2a1f;color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:var(--r)}
 .thumbs{display:flex;gap:6px;padding:8px;background:var(--card);overflow-x:auto}
 .thumbs button{flex:0 0 76px;aspect-ratio:400/260;padding:0;border:2px solid transparent;border-radius:var(--r);overflow:hidden;cursor:pointer;background:none}
 .thumbs button[aria-current=true]{border-color:var(--telha)}
-.thumbs svg{width:100%;height:100%;display:block}
+.thumbs img{width:100%;height:100%;display:block;object-fit:cover}
 .cartao{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,24px);margin-bottom:20px}
 .cartao h2{font-size:24px}
 .ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 18px;margin:0}
@@ -177,7 +178,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .cmp-tab td.melhor::after{content:" melhor";font-size:13px;color:var(--ok)}
 .cmp-tab thead th{color:var(--ink);font-size:15px;min-width:180px}
 .cmp-tab .mini{border-radius:var(--r);overflow:hidden;display:block;aspect-ratio:400/260;margin-bottom:6px}
-.cmp-tab .mini svg{width:100%;height:100%;display:block}
+.cmp-tab .mini img{width:100%;height:100%;display:block;object-fit:cover}
 /* visitas, alertas, leads */
 .itens{display:grid;border-bottom:1px solid var(--line)}
 .item{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:16px 0}
@@ -223,12 +224,13 @@ dialog::backdrop{background:#0b1a1299}
   .mapa-wrap{position:static}
 }
 @media (max-width:760px){
+  .hero{overflow:clip}.hero .in>div{max-width:none;margin-right:0;isolation:isolate}.hero .in>div::before{inset:0 -50vw;width:auto;z-index:-1}
   .menu-btn{display:inline-flex;align-items:center}
   #nav{display:none;width:100%;order:3;margin:0}
   #nav.aberto{display:flex}
   #nav a{flex:1 1 40%}
-  .hero .in{grid-template-columns:minmax(0,1fr)}
-  .hero-ilu{display:none}
+  .hero{min-height:0;padding-top:52vw}
+  .hero .in>div{max-width:none;margin-right:8px}
   .par,.par3{grid-template-columns:minmax(0,1fr)}
   .campos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .lista{grid-template-columns:minmax(0,1fr)}
