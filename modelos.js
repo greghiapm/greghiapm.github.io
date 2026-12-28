@@ -5,6 +5,7 @@ const LOJA = ["criacao-de-loja-virtual", "Criação de loja virtual"], SITE = ["
 const MODELOS = {
   "advocacia": { titulo: "Modelo de site para advogado e escritório de advocacia | Queiroga & Amarante", ver: ["site-para-advogado", "Site para advogado"] },
   "agenda": { titulo: "Modelo de site para bar com agenda da semana | Jatobá Bar e Quintal", ver: ["agenda-para-bar", "Site para bar"] },
+  "arquitetura": { titulo: "Modelo de site para escritório de arquitetura com portfólio de obras | Vão Livre", ver: SITE },
   "cafe": { titulo: "Modelo de loja virtual com clube de assinatura | Grão Norte", ver: LOJA },
   "cogumelos": { titulo: "Modelo de blog e revista online | Micélio", ver: SITE },
   "curso": { titulo: "Modelo de página de venda de curso online com área de membros | Trilha Aquarela", ver: SITE },

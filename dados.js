@@ -71,7 +71,7 @@ const DADOS = {
         tipo: "Site para empresas e profissionais",
         texto: "Quem procura você entende o que faz, vê exemplos do seu serviço e chama no WhatsApp com um toque.",
         para: "advocacia, contabilidade, arquitetura, construção, imobiliária, prestadores de serviço",
-        modelos: ["Morada Serra", "Queiroga & Amarante", "Jatobá Bar e Quintal", "Oficina Ladrilho", "Tribuna", "Micélio"],
+        modelos: ["Morada Serra", "Queiroga & Amarante", "Vão Livre", "Jatobá Bar e Quintal", "Oficina Ladrilho", "Tribuna", "Micélio"],
       },
       {
         titulo: "Divulgar um curso, um evento ou uma oferta",
@@ -202,6 +202,16 @@ const DADOS = {
       demo: "projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
       imagem: "assets/modelos/energia-solar.jpg",
+    },
+    {
+      titulo: "Vão Livre · Site de escritório de arquitetura",
+      modelo: "site de escritório de arquitetura",
+      descricao:
+        "Os projetos aparecem com o pedido do cliente e o que foi feito, e quem visita monta o pedido de orçamento para o WhatsApp. Escritório fictício.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
+      demo: "projetos/arquitetura/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/arquitetura",
+      imagem: "assets/modelos/arquitetura.jpg",
     },
     {
       titulo: "Queiroga & Amarante · Site de escritório de advocacia",
