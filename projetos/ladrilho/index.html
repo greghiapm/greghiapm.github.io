@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IhxrTfMMkIh+lO0RM1B5sITFTJNNhslU2XqWKGM55r0=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-KQ+SQxLATLnWH1PfC70Pzko4vF9BMj9HJu4MJZxbkB8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site com galeria de antes e depois | Oficina Ladrilho</title>
 <meta name="description" content="Site demonstrativo de uma oficina fictícia de restauro, com comparador de antes e depois e galeria de obras.">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--r:2px;--autora-fundo:#5d130d;
 --bg:light-dark(#ffffff,#161210);--ink:light-dark(#1d1d1b,#f3efe9);--soft:light-dark(#5f5a55,#b9b1a8);
 --oxi:light-dark(#a3261d,#6e1912);--ocre:#e0a526;--card:light-dark(#f5f1ec,#221c19);--line:light-dark(#e4ddd4,#3a302b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -39,17 +39,15 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:var(--oxi);color:#fff;padding:10px max(5vw,16px)}
 nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .logo{font:800 28px "Big Shoulders Display",Impact,sans-serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
-nav a:not(.logo){text-decoration:none;font-weight:600;padding:10px 2px}
-nav a:not(.logo):hover{text-decoration:underline}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 0}
+nav .links a:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:2px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--ocre);color:#1d1d1b}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
 header{background:var(--oxi);color:#fff}
 header .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);align-items:center}
 header .lead{color:#f4d3cf}
-.nums{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
-.nums b{display:block;font:800 44px "Big Shoulders Display",Impact,sans-serif;color:var(--ocre)}
-.nums span{font-size:15px;color:#f4d3cf}
-.cmp{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;--x:50%;user-select:none;touch-action:pan-y;box-shadow:12px 12px 0 #1d1d1b}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;--x:50%;user-select:none;touch-action:pan-y}
 .cmp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cmp .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .cmp .handle{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
@@ -62,22 +60,23 @@ header .lead{color:#f4d3cf}
 .filters button{min-height:44px;padding:0 18px;border-radius:2px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.gal button{all:unset;cursor:pointer;display:grid;gap:10px;border-radius:2px}
+.gal button{all:unset;cursor:pointer;display:grid;gap:4px;align-content:start}
 .gal button:focus-visible{outline:3px solid var(--ocre);outline-offset:4px}
-.gal svg{width:100%;aspect-ratio:1;display:block;border-radius:2px;transition:transform .2s}
-.gal button:hover svg{transform:translateY(-4px)}
+.gal svg{width:100%;aspect-ratio:1;display:block;margin-bottom:6px}
+.gal button:hover b{text-decoration:underline}
 .gal span{color:var(--soft);font-size:15px}
 .gal b{font-size:18px}
 #count{color:var(--soft);font-size:15px}
 .alt{background:var(--card)}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;margin-top:28px;border-top:3px solid var(--ink)}
-.how div{padding:20px 20px 20px 0;display:grid;gap:8px;align-content:start}
-.how svg{width:64px;height:64px}
-.how p{margin:0;color:var(--soft)}
-dialog{border:0;padding:0;max-width:min(980px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);border-radius:4px}
+.fab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,6vw,96px);align-items:start}
+.how{list-style:none;margin:0;padding:0}
+.how li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 24px;align-items:center;padding-bottom:28px}
+.how svg{width:112px;height:112px;background:var(--bg);padding:14px;grid-row:1/3}
+.how h3{font-size:30px;align-self:end}
+.how p{margin:0;color:var(--soft);align-self:start}
+dialog{border:0;padding:0;max-width:min(980px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);border-radius:var(--r)}
 dialog::backdrop{background:#000b}
 .dl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:24px;align-items:start}
-.dl .cmp{box-shadow:none}
 .dl dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16px 0}
 .dl dt{color:var(--soft)}.dl dd{margin:0;font-weight:600}
 .x{min-height:44px;padding:0 18px;border-radius:2px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
@@ -85,8 +84,15 @@ dialog::backdrop{background:#000b}
 footer{background:#1d1d1b;color:#fff}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer small{font-size:14px;color:#cfc7be}
-@media(max-width:860px){header .top,.dl{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
-@media(prefers-reduced-motion:reduce){.gal svg{transition:none}}
+@media(max-width:480px){.logo{font-size:23px}nav .in{gap:10px;flex-wrap:nowrap}nav .btn{padding:0 14px;font-size:15px}}
+@media(max-width:860px){header .top,.dl,.fab{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(min-width:1000px){
+.gal.todas{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal.todas button{grid-template-rows:minmax(0,1fr) auto auto}
+.gal.todas button:nth-child(1){grid-area:span 2/span 2}
+.gal.todas button:nth-child(1) svg{aspect-ratio:auto;height:100%}
+.gal.todas button:nth-child(7){grid-column:span 2}
+.gal.todas button:nth-child(7) svg{aspect-ratio:auto;height:0;min-height:100%}}
 </style>
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/ladrilho/","url":"https://greghi.dev/projetos/ladrilho/","name":"Modelo de site com galeria de antes e depois | Oficina Ladrilho","description":"Site demonstrativo de uma oficina fictícia de restauro, com comparador de antes e depois e galeria de obras.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
@@ -101,7 +107,6 @@ footer small{font-size:14px;color:#cfc7be}
   <div>
     <h1>Pisos de ladrilho hidráulico devolvidos ao desenho original</h1>
     <p class="lead">Restauramos pisos antigos peça por peça e fabricamos réplicas para completar o que se perdeu. Arraste a linha sobre a foto para comparar.</p>
-    <div class="nums"><div><b>140</b><span>desenhos em molde de latão</span></div><div><b>1 a 1</b><span>peças moldadas uma de cada vez</span></div></div>
   </div>
   <div class="cmp" id="hero" style="--x:55%"></div>
 </div></header>
@@ -114,16 +119,18 @@ footer small{font-size:14px;color:#cfc7be}
   <div class="gal" id="gal"></div>
 </div></section>
 
-<section id="fabrica" class="band alt"><div class="in">
+<section id="fabrica" class="band alt"><div class="in fab"><div>
   <h2>Ladrilho hidráulico não vai ao forno</h2>
   <p class="lead">É cimento e pigmento prensados, e a cura é feita na água. Por isso cada peça leva semanas entre o molde e o piso.</p>
-  <div class="how" id="how"></div>
+  <p class="lead">Nosso acervo tem 140 desenhos em molde de latão, e cada peça é moldada sozinha, uma de cada vez.</p>
+  </div>
+  <ol class="how" id="how"></ol>
 </div></section>
 
 <section id="contato" class="band"><div class="in">
   <h2>Visita técnica</h2>
   <p class="lead">Avaliamos o piso no local, levantamos quantas peças precisam ser refeitas e se o desenho já existe no nosso acervo de moldes. A visita custa R$ 250 em São Paulo e é abatida do orçamento se a obra for fechada.</p>
-  <p class="lead">(11) 5555-0170 · contato@oficinaladrilho.exemplo</p>
+  <p class="lead">(11) 5555-0170 ou contato@oficinaladrilho.exemplo</p>
 </div></section>
 
 <footer class="band"><div class="in">
@@ -197,7 +204,7 @@ const drawFil=()=>{$('filters').innerHTML=tipos.map(t=>`<button type="button" ar
 const drawGal=()=>{
   vis=obras.filter(o=>fil==='Todas'||o.ti===fil);
   $('count').textContent=`${vis.length} ${vis.length===1?'obra':'obras'}`;
-  $('gal').innerHTML=vis.map((o,i)=>`<button type="button" data-i="${i}">${floor(o.t,o.p,4,false).replace('viewBox="0 0 400 300"','viewBox="0 0 300 300"')}<b>${o.n}</b><span>${o.ti} · ${o.l} · ${o.m} m²</span></button>`).join('');
+  $('gal').classList.toggle('todas',vis.length===8);$('gal').innerHTML=vis.map((o,i)=>`<button type="button" data-i="${i}">${floor(o.t,o.p,4,false).replace('viewBox="0 0 400 300"','viewBox="0 0 300 300"')}<b>${o.n}</b><span>${o.ti}, ${o.m} m². ${o.l}</span></button>`).join('');
 };
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fil=b.textContent;drawFil();drawGal();$('filters').querySelector('[aria-pressed=true]').focus()});
 const dlg=$('dlg');
@@ -220,7 +227,7 @@ const how=[
   ['Prensa hidráulica','A peça é prensada com a camada de base por baixo, de onde vem o nome.','<rect x="12" y="6" width="40" height="12" fill="currentColor"/><rect x="28" y="18" width="8" height="18" fill="currentColor"/><rect x="10" y="40" width="44" height="10" fill="#a3261d"/><rect x="6" y="52" width="52" height="6" fill="currentColor"/>'],
   ['Cura na água','Semanas de cura úmida até o cimento ganhar resistência para o piso.','<path d="M6 40q13-8 26 0t26 0V58H6Z" fill="#2f5f8a"/><rect x="18" y="20" width="28" height="22" fill="#e0a526"/>'],
 ];
-$('how').innerHTML=how.map(h=>`<div><svg viewBox="0 0 64 64" aria-hidden="true">${h[2]}</svg><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
+$('how').innerHTML=how.map(h=>`<li><svg viewBox="0 0 64 64" aria-hidden="true">${h[2]}</svg><h3>${h[0]}</h3><p>${h[1]}</p></li>`).join('');
 }
 </script>
 <!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="../../criacao-de-sites/" target="_top">Criação de sites</a> <a href="../../#projetos" target="_top">Ver todos os modelos</a></p><!-- /gerado:modelo-faixa -->
