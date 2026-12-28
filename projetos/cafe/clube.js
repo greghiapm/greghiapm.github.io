@@ -27,20 +27,21 @@
   G.rota(/^\/clube$/, (app) => {
     const u = G.usuario(); const a = u && G.assinaturaDe(u.id);
     app.innerHTML = `<section class="hero clube band"><div class="in">
-      <div><p class="sobre">Clube Grão Norte</p><h1>Um microlote novo na sua porta, todo mês.</h1>
+      <div><h1>Um microlote novo na sua porta, todo mês.</h1>
       <p class="lead">250 g do café do mês, escolhido pela nossa curadoria, com guia de degustação, receitas e preço de membro em toda a loja.</p>
       ${a ? `<div class="acoes"><a class="btn claro" href="#/clube/area">Entrar na área do assinante</a><a class="btn contorno" href="#/clube/gerenciar">Gerenciar assinatura</a></div>` : '<div class="acoes"><button class="btn claro" type="button" data-rolar="planos">Ver os planos</button></div>'}</div>
-      <svg viewBox="0 0 360 260" role="img" aria-label="Caixa do clube aberta com um pacote de café e uma estrela"><rect x="40" y="110" width="280" height="130" rx="10" fill="#c2672f"/><path d="M40 110l40-50h200l40 50z" fill="#e8a33d"/><rect x="130" y="40" width="100" height="130" rx="8" fill="#f3e3cc"/><rect x="146" y="84" width="68" height="60" rx="6" fill="#2f5d50"/>${G.estrela(180, 108, 14, '#f3e3cc')}<rect x="40" y="150" width="280" height="14" fill="#3b2418" opacity=".25"/>${G.estrela(300, 50, 16, '#e8a33d')}${G.estrela(60, 60, 10, '#f3e3cc')}</svg>
+      <svg viewBox="0 0 360 260" role="img" aria-label="Caixa do clube aberta com um pacote de café"><rect x="40" y="110" width="280" height="130" rx="10" fill="#c2672f"/><path d="M40 110l40-50h200l40 50z" fill="#e8a33d"/><rect x="130" y="40" width="100" height="130" rx="8" fill="#f3e3cc"/><rect x="146" y="84" width="68" height="60" rx="6" fill="#2f5d50"/>${G.estrela(180, 108, 14, '#f3e3cc')}<rect x="40" y="150" width="280" height="14" fill="#3b2418" opacity=".25"/></svg>
     </div></section>
     <section class="band" id="planos" aria-labelledby="pl-t"><div class="in"><h2 id="pl-t">Escolha seu plano</h2><p class="dica">Todos com frete incluso, pausa quando quiser e cancelamento sem multa.</p>
-      <ul class="planos">${Object.values(D.planos).map((p) => `<li class="plano${p.id === 'trimestral' ? ' destaque' : ''}">${p.id === 'trimestral' ? '<span class="tag">Mais escolhido</span>' : ''}<h3>${p.nome}</h3>
-        <p class="preco-plano"><b>${G.dinheiro(p.mensal)}</b>/mês</p><p class="dica">${p.meses > 1 ? `${G.dinheiro(G.valorPeriodo(p.id))} a cada ${p.meses} meses` : 'cobrado todo mês'}${p.desconto ? ` · economia de ${p.desconto}%` : ''}</p>
+      <ul class="planos">${Object.values(D.planos).map((p) => `<li class="plano"><h3>${p.nome}</h3>
+        <p class="preco-plano"><b>${G.dinheiro(p.mensal)}</b>/mês</p><p class="dica">${p.meses > 1 ? `${G.dinheiro(G.valorPeriodo(p.id))} a cada ${p.meses} meses` : 'cobrado todo mês'}${p.desconto ? `, economia de ${p.desconto}%` : ''}</p>
         <p>${p.resumo}</p>
         ${a ? (a.plano === p.id ? '<p class="selo-membro">Seu plano atual</p>' : `<a class="btn ghost" href="#/clube/gerenciar">Trocar para ${p.nome}</a>`) : `<button class="btn" type="button" data-assinar="${p.id}">Assinar ${p.nome}</button>`}</li>`).join('')}</ul></div></section>
-    <section class="band faixa-info"><div class="in tres">
-      <div><h3>Guia do café do mês</h3><p>Quem plantou, como foi processado e o que esperar na xícara.</p></div>
-      <div><h3>Receitas de método</h3><p>Proporções testadas para coador, prensa, moka e cold brew.</p></div>
-      <div><h3>15% na loja</h3><p>Cupom exclusivo de assinante e preço de membro em todos os cafés.</p></div>
+    <section class="band faixa-info"><div class="in rotina">
+      <h2>O que vem junto com o pacote</h2>
+      <dl class="recebe"><div><dt>Guia do café do mês</dt><dd>Quem plantou, como foi processado e o que esperar na xícara.</dd></div>
+      <div><dt>Receitas de método</dt><dd>Proporções testadas para coador, prensa, moka e cold brew.</dd></div>
+      <div><dt>15% na loja</dt><dd>Cupom exclusivo de assinante e preço de membro em todos os cafés.</dd></div></dl>
     </div></section>`;
     $$('[data-assinar]', app).forEach((b) => b.addEventListener('click', () => G.ir('/checkout?plano=' + b.dataset.assinar)));
   });
@@ -58,11 +59,11 @@
     }
     const c = D.cafeDoMes; const pl = D.planos[a.plano];
     app.innerHTML = `<section class="band"><div class="in" id="area-assinante">
-      <p class="sobre">Área do assinante · plano ${pl.nome}${a.status === 'pausada' ? ' · pausada' : ''}</p>
+      <p class="sobre">Assinante do plano ${pl.nome.toLowerCase()}${a.status === 'pausada' ? ' (pausado)' : ''}</p>
       <h1>Olá, ${esc(u.nome.split(' ')[0])}. Este é o café do mês.</h1>
       ${a.status === 'pausada' ? `<p class="aviso-inline">Sua assinatura está pausada até ${G.dataLonga(a.proximaEntrega)}. Os benefícios continuam valendo.</p>` : ''}
       <div class="guia"><div class="pic">${G.svgProduto({ tipo: 'cafe', cor: '#3f6e8c', nome: c.nome }, 'Pacote do café do mês ' + c.nome)}</div>
-        <article><h2>${esc(c.nome)}</h2><p class="dica">${esc(c.origem)} · ${esc(c.produtor)} · ${esc(c.altitude)}</p>
+        <article><h2>${esc(c.nome)}</h2><p class="dica">${esc(c.produtor)}, ${esc(c.origem)}, ${esc(c.altitude)}</p>
         <ul class="chips" aria-label="Notas">${c.notas.map((n) => `<li>${esc(n)}</li>`).join('')}</ul><p>${esc(c.texto)}</p><p><b>Receita sugerida:</b> ${esc(c.receita)}</p>
         <p>Próxima entrega: <b id="area-entrega">${G.dataLonga(a.proximaEntrega)}</b> · moagem: ${G.rotMoagem(a.moagem)}</p></article></div>
       <section class="cupom-exclusivo" aria-labelledby="cx-t"><h2 id="cx-t">Seu cupom exclusivo</h2><p class="codigo" id="cupom-assinante">ASSINANTE15</p><p>15% de desconto em qualquer compra da loja, sem valor mínimo. Funciona só enquanto sua assinatura estiver ativa. Além disso, você já vê o <b>preço de membro (−10%)</b> em todos os cafés da vitrine.</p>

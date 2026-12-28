@@ -57,7 +57,7 @@
     if (filtro.regioes.length) l = l.filter((p) => filtro.regioes.includes(p.regiao));
     if (filtro.disponiveis) l = l.filter((p) => G.estoqueTotal(p) > 0);
     const menor = (p) => Math.min(...p.variantes.map((v) => v.preco));
-    const ord = { menor: (a, b) => menor(a) - menor(b), maior: (a, b) => menor(b) - menor(a), avaliacao: (a, b) => G.media(b) - G.media(a), nome: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') }[filtro.ordem];
+    const ord = { menor: (a, b) => menor(a) - menor(b), maior: (a, b) => menor(b) - menor(a), pontos: (a, b) => (b.pontos || 0) - (a.pontos || 0), nome: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') }[filtro.ordem];
     if (ord) l = l.slice().sort(ord);
     return l;
   };
@@ -66,9 +66,9 @@
     const membro = G.ehMembro();
     app.innerHTML = `
     <section class="hero band"><div class="in">
-      <div><p class="sobre">Torrefação de cafés especiais · desde 2019</p><h1>Café de origem, torrado toda segunda.</h1>
+      <div><h1>Café de origem, torrado toda segunda.</h1>
       <p class="lead">Microlotes de produtores brasileiros, torrados em pequenas levas e enviados em até 48 horas. Escolha o peso, a moagem e receba fresco.</p>
-      <div class="acoes"><button class="btn claro" type="button" data-rolar="vitrine">Ver os cafés</button><a class="btn contorno" href="#/clube">Conhecer o clube</a></div></div>
+      <div class="acoes"><button class="btn claro" type="button" data-rolar="vitrine">Ver os cafés</button><a href="#/clube">Receber todo mês pelo clube</a></div></div>
       ${heroSvg()}
     </div></section>
     <section class="band" id="vitrine" aria-labelledby="vt"><div class="in">
@@ -85,16 +85,15 @@
         <div>
           <div class="barra"><p id="contagem" aria-live="polite"></p>
             <div class="campo inline"><label for="ordem">Ordenar por</label><select id="ordem">
-              ${[['relevancia', 'Destaques'], ['menor', 'Menor preço'], ['maior', 'Maior preço'], ['avaliacao', 'Mais bem avaliados'], ['nome', 'Nome (A–Z)']].map(([v, t]) => `<option value="${v}" ${filtro.ordem === v ? 'selected' : ''}>${t}</option>`).join('')}
+              ${[['relevancia', 'Destaques'], ['menor', 'Menor preço'], ['maior', 'Maior preço'], ['pontos', 'Pontuação SCA'], ['nome', 'Nome (A–Z)']].map(([v, t]) => `<option value="${v}" ${filtro.ordem === v ? 'selected' : ''}>${t}</option>`).join('')}
             </select></div></div>
           <ul class="grade" id="grade"></ul>
         </div>
       </div>
     </div></section>
-    <section class="band faixa-info"><div class="in tres">
-      <div><h3>Torra semanal</h3><p>Torramos às segundas e despachamos até quarta. A data de torra vai impressa no pacote.</p></div>
-      <div><h3>Direto do produtor</h3><p>Pagamos acima do mercado e contamos quem plantou cada lote.</p></div>
-      <div><h3>Moído na hora</h3><p>Escolha a moagem para o seu método ou leve em grão para moer em casa.</p></div>
+    <section class="band faixa-info"><div class="in rotina">
+      <h2>Torramos às segundas e despachamos até quarta.</h2>
+      <div><p>A data de torra vai impressa no pacote. Pagamos acima do mercado e contamos quem plantou cada lote.</p><p>Escolha a moagem para o seu método ou leve em grão para moer em casa.</p></div>
     </div></section>`;
     const f = $('#filtros');
     $('#filtros').addEventListener('submit', (e) => e.preventDefault());
@@ -111,16 +110,14 @@
   function cartao(p, membro) {
     const menor = Math.min(...p.variantes.map((v) => v.preco));
     const esg = G.estoqueTotal(p) === 0;
-    const m = G.media(p);
     const precoLinha = p.tipo === 'cafe' && membro
       ? `<span class="pr"><s>${G.dinheiro(menor)}</s> ${G.dinheiro(G.precoMembro(menor))}</span><small class="membro">preço de membro</small>`
       : `<span class="pr">${p.variantes.length > 1 ? '<small>a partir de</small> ' : ''}${G.dinheiro(menor)}</span>${p.tipo === 'cafe' ? `<small class="membro-dica">${G.dinheiro(G.precoMembro(menor))} para assinantes</small>` : ''}`;
     return `<li class="card${esg ? ' esgotado' : ''}" data-id="${p.id}"><a href="#/produto/${p.id}" class="card-link">
       <div class="pic">${G.svgProduto(p, '')}${esg ? '<span class="tag">Esgotado</span>' : ''}</div>
-      <span class="meta">${p.tipo === 'cafe' ? esc(p.origem) + ' · ' + TORRA[p.torra] : esc(p.categoria)}</span>
+      <span class="meta">${p.tipo === 'cafe' ? esc(p.origem) + ', ' + TORRA[p.torra].toLowerCase() : esc(p.categoria)}</span>
       <b class="nome">${esc(p.nome)}</b>
-      ${p.notas ? `<span class="notas">${p.notas.map(esc).join(' · ')}</span>` : ''}
-      <span class="aval">${G.estrelas(m)} <small>(${p.avaliacoes.length})</small></span>
+      ${p.notas ? `<span class="notas">${p.notas.map(esc).join(', ')}</span>` : ''}
       ${precoLinha}</a></li>`;
   }
   function grade() {
@@ -130,10 +127,8 @@
     $('#grade').innerHTML = l.length ? l.map((p) => cartao(p, membro)).join('') : `<li class="vazio-li"><p><b>Nenhum produto com esses filtros.</b></p><p>Tente outra palavra ou limpe os filtros.</p><button type="button" class="btn ghost peq" data-acao="limpar-filtros">Limpar filtros</button></li>`;
   }
   function heroSvg() {
-    let graos = '';
-    const pos = [[70, 300, 20], [420, 60, -30], [470, 330, 40], [40, 80, 60], [380, 250, -10], [130, 40, 15]];
-    pos.forEach(([x, y, r]) => { graos += `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="18" ry="25" fill="#6b4029"/><path d="M-3 -21q11 21 0 42" stroke="#2a170e" stroke-width="3.5" fill="none"/></g>`; });
-    return `<svg viewBox="0 0 520 380" role="img" aria-label="Xícara de café fumegante com grãos espalhados e uma estrela"><circle cx="260" cy="190" r="150" fill="#f3e3cc" opacity=".14"/>${graos}<path d="M210 70q-18 24 0 48t0 48M260 60q-18 24 0 48t0 48M310 70q-18 24 0 48t0 48" stroke="#f3e3cc" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="260" cy="316" rx="150" ry="22" fill="#2a170e" opacity=".35"/><ellipse cx="260" cy="306" rx="140" ry="20" fill="#f3e3cc"/><path d="M150 190h220l-22 104q-88 26-176 0z" fill="#fbf6ee"/><path d="M370 214c46 0 46 64 0 64" fill="none" stroke="#fbf6ee" stroke-width="16"/><ellipse cx="260" cy="190" rx="110" ry="18" fill="#3b2418"/><ellipse cx="260" cy="190" rx="96" ry="12" fill="#6b4029"/><path d="M180 240h160" stroke="#c2672f" stroke-width="10"/>${G.estrela(450, 150, 26, '#e8a33d')}</svg>`;
+    const pacote = (id, x, y, w) => G.svgProduto(G.produto(id), ' ').replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${w * 1.2}" `).replace(/role="img" aria-label="[^"]*"/, '');
+    return `<svg viewBox="0 0 520 380" role="img" aria-label="Dois pacotes de café da casa e uma xícara servida">${pacote('caparao', 18, 34, 230)}${pacote('alvorada', 150, 4, 260)}<path d="M0 330h520" stroke="#6b4029" stroke-width="3"/><ellipse cx="380" cy="322" rx="122" ry="15" fill="#f3e3cc"/><path d="M288 224h178l-18 82q-71 21-142 0z" fill="#fbf6ee"/><path d="M462 244c40 0 40 50-6 50" fill="none" stroke="#fbf6ee" stroke-width="13"/><ellipse cx="377" cy="224" rx="89" ry="14" fill="#2a170e"/><ellipse cx="377" cy="225" rx="78" ry="9" fill="#6b4029"/><path d="M302 262h150" stroke="#c2672f" stroke-width="9"/></svg>`;
   }
   G.rota(/^\/$/, vitrine);
   G.rota(/^\/loja$/, vitrine);
@@ -151,9 +146,9 @@
       <div class="produto">
         <div class="pic grande">${G.svgProduto(p)}</div>
         <div class="info">
-          <p class="sobre">${p.tipo === 'cafe' ? esc(p.origem) + ' · ' + esc(p.processo) : esc(p.categoria)}</p>
+          <p class="sobre">${p.tipo === 'cafe' ? esc(p.origem) + ', processo ' + esc(p.processo).toLowerCase() : esc(p.categoria)}</p>
           <h1>${esc(p.nome)}</h1>
-          <p class="aval">${G.estrelas(med)} <button type="button" class="lnk" data-rolar="avaliacoes">${p.avaliacoes.length} avaliações</button></p>
+          <p class="aval">${G.estrelas(med)} <button type="button" class="lnk" data-rolar="avaliacoes">${p.avaliacoes.length} avaliações de exemplo</button></p>
           ${p.notas ? `<ul class="chips" aria-label="Notas sensoriais">${p.notas.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
           <p>${esc(p.descricao)}</p>
           <form id="form-produto" class="compra" novalidate>
@@ -173,7 +168,7 @@
           ${p.tipo === 'cafe' ? `<dl class="ficha"><div><dt>Variedade</dt><dd>${esc(p.variedade)}</dd></div><div><dt>Altitude</dt><dd>${esc(p.altitude)}</dd></div><div><dt>Torra</dt><dd>${TORRA[p.torra]}</dd></div><div><dt>Pontuação SCA</dt><dd>${p.pontos} pontos</dd></div></dl>` : ''}
         </div>
       </div>
-      <section id="avaliacoes" class="avaliacoes" aria-labelledby="av-t"><h2 id="av-t">Avaliações <small>${String(med.toFixed(1)).replace('.', ',')} de 5</small></h2>
+      <section id="avaliacoes" class="avaliacoes" aria-labelledby="av-t"><h2 id="av-t">Avaliações de exemplo <small>${String(med.toFixed(1)).replace('.', ',')} de 5</small></h2>
         <ul>${p.avaliacoes.map((a) => `<li><p>${G.estrelas(a.nota)} <b>${esc(a.autor)}</b> <small>${G.data(a.data)}</small></p><p>${esc(a.texto)}</p></li>`).join('')}</ul></section>
     </div></section>`;
     const form = $('#form-produto');
@@ -225,7 +220,7 @@
     const r = G.calcular(c);
     const corpo = $('#carrinho-corpo');
     if (!r.linhas.length) {
-      corpo.innerHTML = `<div class="vazio"><p><b>Seu carrinho está vazio.</b></p><p>Que tal começar pelo café mais pedido da casa?</p><button class="btn" type="button" data-acao="ver-loja">Ver os cafés</button></div>`;
+      corpo.innerHTML = `<div class="vazio"><p><b>Seu carrinho está vazio.</b></p><p>Os cafés desta semana estão na vitrine.</p><button class="btn" type="button" data-acao="ver-loja">Ver os cafés</button></div>`;
       return;
     }
     const pct = Math.min(100, Math.round(((G.FRETE_GRATIS - r.falta) / G.FRETE_GRATIS) * 100));

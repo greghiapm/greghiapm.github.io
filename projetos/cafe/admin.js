@@ -6,7 +6,7 @@
 
   function moldura(app, aba, corpo) {
     app.innerHTML = `<section class="band admin"><div class="in">
-      <div class="admin-topo"><div><p class="sobre">Painel de vendas</p><h1>${ABAS.find((a) => a[0] === aba)[1]}</h1></div><p class="dica">Dados de demonstração gerados na primeira carga.</p></div>
+      <div class="admin-topo"><div><h1>${ABAS.find((a) => a[0] === aba)[1]}</h1></div><p class="dica">Dados de demonstração gerados na primeira carga.</p></div>
       <nav class="abas" aria-label="Seções do painel">${ABAS.map(([id, t]) => `<a href="#/admin${id ? '/' + id : ''}" ${id === aba ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
       ${corpo}</div></section>`;
   }
