@@ -1,162 +1,7 @@
-// Monta a página a partir de DADOS (dados.js). Não precisa editar este arquivo.
+// Interações da página inicial: tema, menu, vitrine da abertura e filtro dos modelos.
+// O conteúdo já vem pronto no HTML, gravado pelo gerar.mjs a partir do dados.js.
 
 const $ = (id) => document.getElementById(id);
-
-function el(tag, props = {}, filhos = []) {
-  const e = document.createElement(tag);
-  Object.assign(e, props);
-  for (const f of [].concat(filhos)) if (f != null) e.append(f);
-  return e;
-}
-
-const pendente = (v) => !v || String(v).startsWith("TODO");
-
-function iniciais(nome) {
-  return nome.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
-}
-
-// "Nome · tipo de projeto": o nome vira o título do card e o tipo, a linha de baixo (igual ao gerar.mjs).
-function partesTitulo(t) {
-  const i = t.indexOf(" · ");
-  return i < 0 ? [t, ""] : [t.slice(0, i), t.slice(i + 3)];
-}
-
-function ancora(t) {
-  return "p-" + t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
-function montar(d) {
-  const r = Object.assign({ verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de" }, d.rotulos);
-  // O HTML já vem pronto do gerar.mjs; aqui ele é refeito para refletir o dados.js atual.
-  ["logo", "avatar", "palcoAbas", "palcoTela", "sobreTexto", "habilidades", "ofertas", "listaProjetos", "listaOutros", "listaExperiencia", "listaContato"]
-    .forEach((id) => $(id) && $(id).replaceChildren());
-  $("logo").append(iniciais(d.nome), el("span", { textContent: "." }));
-  $("nome").textContent = d.nome;
-  $("cargo").textContent = d.oferta;
-  $("chamada").textContent = d.chamada;
-  $("resumo").textContent = d.resumo;
-  $("nomeRodape").textContent = d.nome;
-  $("ano").textContent = new Date().getFullYear();
-
-  if (d.foto) $("avatar").append(el("img", { src: d.foto, alt: `${r.fotoDe} ${d.nome}` }));
-  else $("avatar").textContent = iniciais(d.nome);
-
-  if (d.curriculo) { $("cv").href = d.curriculo; $("cv").hidden = false; }
-
-  // sobre
-  d.sobre.forEach((t) => $("sobreTexto").append(el("p", { textContent: t })));
-  for (const [grupo, itens] of Object.entries(d.habilidades)) {
-    $("habilidades").append(
-      el("div", {}, [
-        el("h3", { textContent: grupo }),
-        el("ul", { className: "itens" }, itens.map((i) => el("li", { textContent: i }))),
-      ])
-    );
-  }
-  const t = d.tecnologias, etiquetas = (l) => el("ul", { className: "tags" }, l.map((i) => el("li", { textContent: i })));
-  const total = [t.principais, ...Object.values(t.grupos)].flat().length;
-  $("habilidades").append(el("div", { className: "tec" }, [
-    el("h3", { textContent: t.titulo }),
-    etiquetas(t.principais),
-    el("details", {}, [
-      el("summary", { textContent: `${t.verTodas} (${total})` }),
-      ...Object.entries(t.grupos).flatMap(([g, l]) => [el("h4", { textContent: g }), etiquetas(l)]),
-    ]),
-  ]));
-
-  // palco: as cinco primeiras demonstrações que rodam dentro do próprio site
-  const noPalco = d.projetos.filter((p) => !pendente(p.demo) && !/^https?:/.test(p.demo)).slice(0, 5);
-  noPalco.forEach((p, i) => {
-    const aba = el("a", { href: p.demo, textContent: partesTitulo(p.titulo)[0] });
-    aba.dataset.img = p.imagem || "";
-    if (!i) aba.setAttribute("aria-current", "true");
-    $("palcoAbas").append(aba);
-  });
-  if (noPalco[0]) {
-    if (noPalco[0].imagem) $("palcoTela").append(el("img", { src: noPalco[0].imagem, alt: "" }));
-    $("palcoAbrir").href = noPalco[0].demo;
-  } else $("palco").hidden = true;
-
-  const fone = (d.contato.telefone || "").replace(/\D/g, ""); // só dígitos, com DDD
-  const zap = (texto) => `https://wa.me/55${fone}?text=${encodeURIComponent(texto)}`;
-
-  // o que eu faço
-  const o = d.ofertas;
-  $("ofertas").append(
-    el("h2", { className: "titulo", textContent: o.titulo }),
-    el("p", { className: "ofertas-intro", textContent: o.intro }),
-    el("ul", { className: "ofertas" }, o.itens.map((i) => el("li", { className: "oferta" }, [
-      el("div", {}, [el("h3", { textContent: i.titulo }), el("p", { className: "card-tipo", textContent: i.tipo })]),
-      el("div", {}, [
-        el("p", { textContent: i.texto }),
-        el("p", { className: "oferta-para" }, [el("strong", { textContent: o.para + ":" }), ` ${i.para}.`]),
-      ]),
-      el("div", { className: "oferta-modelos" }, [
-        el("p", { textContent: o.testar }),
-        ...Object.entries(i.modelos).map(([nome, texto]) => {
-          const p = d.projetos.find((x) => partesTitulo(x.titulo)[0] === nome);
-          return p && !pendente(p.demo) ? el("a", { href: p.demo, target: "_blank", rel: "noopener", textContent: texto + " ↗" }) : null;
-        }),
-      ]),
-    ]))),
-    el("div", { className: "oferta-outro" }, [
-      el("p", { textContent: o.outro }),
-      fone ? el("a", { className: "btn", href: zap(d.mensagens.geral), target: "_blank", rel: "noopener", textContent: o.botao }) : null,
-    ])
-  );
-
-  // projetos
-  d.projetos.forEach((p) => {
-    const [nome, tipo] = partesTitulo(p.titulo);
-    const imagem = p.imagem
-      ? el("img", { className: "card-img", src: p.imagem, alt: "", loading: "lazy" })
-      : el("div", { className: "card-img sem-img", textContent: nome, ariaHidden: "true" });
-    const links = [];
-    if (!pendente(p.demo)) links.push(el("a", { href: p.demo, target: "_blank", rel: "noopener", textContent: r.verOnline }));
-    // nos destaques, só a demonstração: código e API ficam nos demais cards
-    if (!p.destaque && !pendente(p.codigo)) links.push(el("a", { href: p.codigo, target: "_blank", rel: "noopener", textContent: r.codigo }));
-    if (!p.destaque) (p.links || []).forEach((l) => links.push(el("a", { href: l.url, target: "_blank", rel: "noopener", textContent: l.texto })));
-    const card = el("article", { className: "card", id: ancora(p.titulo) }, [
-      imagem,
-      el("div", { className: "card-corpo" }, [
-        el("h3", { textContent: nome }),
-        tipo ? el("p", { className: "card-tipo", textContent: tipo }) : null,
-        el("p", { className: "card-texto", textContent: p.descricao }),
-        el("ul", { className: "tags" }, p.tecnologias.slice(0, 3).map((t) => el("li", { textContent: t }))),
-        links.length ? el("div", { className: "card-links" }, links) : null,
-        fone && p.modelo ? el("a", {
-          className: "btn btn-card", href: zap(d.mensagens.modelo.replace("{modelo}", p.modelo)), target: "_blank", rel: "noopener",
-          textContent: r.queroUm, ariaLabel: `${r.queroUm}: ${p.titulo}`,
-        }) : null,
-        p.aviso ? el("small", { className: "card-aviso", textContent: p.aviso }) : null,
-      ]),
-    ]);
-    $(p.destaque ? "listaProjetos" : "listaOutros").append(card);
-  });
-  $("maisProjetos").textContent = `${r.maisProjetos} (${d.projetos.filter((p) => !p.destaque).length})`;
-
-  // experiência
-  if ($("listaExperiencia")) d.experiencia.forEach((x) => {
-    $("listaExperiencia").append(
-      el("li", {}, [
-        el("span", { className: "periodo", textContent: x.periodo }),
-        el("h3", {}, [x.cargo, x.empresa ? el("span", { className: "empresa", textContent: " · " + x.empresa }) : null]),
-        el("p", { textContent: x.descricao }),
-      ])
-    );
-  });
-
-  // contato
-  const c = d.contato;
-  const contatos = [
-    fone && el("a", { className: "btn", href: zap(d.mensagens.geral), target: "_blank", rel: "noopener", textContent: "WhatsApp" }),
-    fone && el("a", { className: "btn btn-sec", href: "tel:+55" + fone, textContent: c.telefone }),
-    !pendente(c.email) && el("a", { className: "btn btn-sec", href: "mailto:" + c.email, textContent: "E-mail" }),
-    !pendente(c.github) && el("a", { className: "btn btn-sec", href: c.github, target: "_blank", rel: "noopener", textContent: "GitHub" }),
-    !pendente(c.linkedin) && el("a", { className: "btn btn-sec", href: c.linkedin, target: "_blank", rel: "noopener", textContent: "LinkedIn" }),
-  ].filter(Boolean);
-  $("listaContato").append(...contatos);
-}
 
 function interacoes() {
   // tema
@@ -187,13 +32,42 @@ function interacoes() {
   });
 
   palco();
+  filtro();
+}
+
+// Botões de tipo: mostram só os modelos daquele tipo; clicar de novo volta para todos.
+// Sem filtro, aparecem os 9 primeiros (style.css) até a pessoa pedir todos.
+function filtro() {
+  const lista = $("listaProjetos"), botoes = [...$("tipos").children], textos = [...$("tipoTextos").children];
+  const filtrar = (tipo) => {
+    lista.classList.toggle("filtrada", tipo !== null);
+    [...lista.children].forEach((c) => c.classList.toggle("fora", tipo !== null && c.dataset.tipo !== tipo));
+    botoes.forEach((b) => b.setAttribute("aria-pressed", b.dataset.tipo === tipo));
+    textos.forEach((t) => t.classList.toggle("ativo", (t.dataset.tipo ?? null) === tipo));
+    $("verTodos").hidden = tipo === null && lista.classList.contains("todos");
+  };
+  $("tipos").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) filtrar(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.tipo);
+  });
+  $("verTodos").addEventListener("click", () => {
+    const antes = [...lista.children].filter((c) => c.offsetParent);
+    lista.classList.add("todos");
+    filtrar(null);
+    // o botão some: o foco vai para o primeiro modelo que acabou de aparecer
+    const novo = [...lista.children].find((c) => !antes.includes(c));
+    if (novo) novo.querySelector("a").focus({ preventScroll: true });
+  });
+  // Link direto para um modelo que está recolhido (ex.: greghi.dev/#p-ponteiro-area-do-cliente).
+  const alvo = location.hash.startsWith("#p-") && $(location.hash.slice(1));
+  if (alvo) { lista.classList.add("todos"); filtrar(null); alvo.scrollIntoView(); }
 }
 
 // Palco da abertura: carrega a demonstração de verdade num quadro, em tamanho de computador ou de celular.
 function palco() {
   const tela = $("palcoTela"), abas = $("palcoAbas");
-  if (!abas.children.length) return;
-  const quadro = el("iframe", { title: tela.dataset.titulo || "Demo" });
+  const quadro = document.createElement("iframe");
+  quadro.title = tela.dataset.titulo;
   quadro.addEventListener("load", () => { if (quadro.getAttribute("src")) quadro.classList.add("pronto"); });
   tela.append(quadro);
 
@@ -223,6 +97,7 @@ function palco() {
     const capa = tela.querySelector("img");
     if (capa && aba.dataset.img) capa.src = aba.dataset.img;
     $("palcoAbrir").href = aba.href;
+    $("palcoPedir").href = aba.dataset.pedir;
     quadro.classList.remove("pronto");
     quadro.src = aba.href;
   };
@@ -238,5 +113,4 @@ function palco() {
   if (document.readyState === "complete") iniciar(); else addEventListener("load", iniciar);
 }
 
-montar(DADOS);
 interacoes();

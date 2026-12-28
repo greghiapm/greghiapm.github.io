@@ -1,16 +1,16 @@
-# Portfólio
+# greghi.dev: loja de sites
 
-Site pessoal estático (HTML + CSS + JavaScript puro, sem build), publicado no GitHub Pages.
+Vitrine de modelos de sites à venda, estática (HTML + CSS + JavaScript puro, sem build), publicado no GitHub Pages.
 
 **Ver online:** https://greghi.dev
 
 ## Editar o conteúdo
-Tudo fica em **`dados.js`** (português) e **`en/dados.js`** (inglês): nome, textos, habilidades, projetos, experiência e contatos.
+Tudo fica em **`dados.js`** (português) e **`en/dados.js`** (inglês): textos, tipos de site, modelos, dúvidas e contatos.
+Só aparece na loja o projeto que tem `modelo`, e ele precisa estar em um tipo de `ofertas`; o `gerar.mjs` avisa se faltar.
 Ao mudar um, mude o outro também. A versão em inglês fica em `/en/` e as duas páginas têm o botão PT/EN no menu.
-Itens com `TODO` ainda precisam ser preenchidos. Links vazios não aparecem na página.
 Depois de editar, inclusive o script de uma demonstração, rode `node gerar.mjs`. Ele grava o conteúdo dentro do `index.html`, para o Google e as IAs lerem sem
 executar JavaScript, e atualiza o `sitemap.xml`. O `index.html` é gerado: não edite os trechos entre `<!-- gerado -->`.
-Imagens (foto, prints dos projetos, currículo em PDF) vão na pasta `assets/`.
+Imagens (prints dos projetos) vão na pasta `assets/`.
 As páginas por tipo de cliente (`site-para-pousada/`, `site-para-advogado/`, `agenda-para-bar/`) saem do **`servicos.js`**.
 As páginas por serviço (`criacao-de-sites/`, `sites-wix/`, `criacao-de-loja-virtual/`, `desenvolvedora-web-freelancer/`) também, com `geral: true`.
 O título de busca de cada demonstração e o link da faixa no fim dela saem do **`modelos.js`**.

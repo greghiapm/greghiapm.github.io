@@ -1,18 +1,19 @@
 // =====================================================================
-//  EDITE AQUI — todo o conteúdo do portfólio vem deste arquivo.
-//  Itens marcados com "TODO" precisam ser trocados pelos seus dados.
+//  EDITE AQUI — todo o conteúdo da página inicial vem deste arquivo.
+//  Depois de editar, rode "node gerar.mjs".
 // =====================================================================
 
 const DADOS = {
   idioma: "pt-BR",
-  // Textos fixos usados pelo script.js e pelo gerar.mjs.
-  rotulos: { verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de", maisProjetos: "Ver mais projetos", queroUm: "Quero um assim" },
-  nome: "Ana Paula Mourão Greghi",
-  cargo: "Desenvolvedora web",
-  oferta: "Engenheira de software · Piraju (SP)", // linha ao lado da foto
-  chamada: "Criação de sites, lojas virtuais e sistemas web para pequenos negócios",
+  // Textos fixos usados pelo gerar.mjs.
+  rotulos: { testar: "Testar modelo", pedir: "Peça um orçamento", similar: "Pedir um parecido", modeloNome: "Modelo", verTodos: "Ver todos os {total} modelos", telaCheia: "Abrir em tela cheia ↗" },
+  nome: "Ana Paula Mourão Greghi", // rodapé e dados para o Google
+  cargo: "Desenvolvedora web", // só nos dados para o Google
+  chamada: "Seu negócio merece um site à altura da sua marca",
+  // {total} é trocado pela quantidade de modelos à venda.
   resumo:
-    "Escolha um modelo parecido com o seu negócio e eu adapto à sua marca, aos seus produtos e ao jeito como você atende. Sou desenvolvedora web freelancer, engenheira de software formada pela UTFPR, e atendo de Piraju (SP), de forma remota.",
+    "Teste {total} modelos funcionando. Eles são o ponto de partida: eu adapto um deles ao seu negócio ou crio o seu site do zero.",
+  selo: "Projeto único ou mensal, sempre com proposta por escrito", // linha curta abaixo dos botões da abertura
 
   // Mensagens que já vão escritas no WhatsApp. {modelo} é trocado pelo "modelo" de cada projeto.
   mensagens: {
@@ -23,134 +24,153 @@ const DADOS = {
   // O que aparece no Google, nas respostas de IA e ao compartilhar o link.
   busca: {
     endereco: "https://greghi.dev/",
-    titulo: "Criação de sites e lojas virtuais | Ana Paula Greghi, desenvolvedora web",
+    titulo: "Criação de sites e lojas virtuais: teste os modelos | greghi.dev",
     descricao:
       "Criação de sites, lojas virtuais, sites Wix e sistemas web para pequenos negócios. Teste os modelos funcionando e peça o seu pelo WhatsApp. Atendimento remoto.",
     cidade: "Piraju",
     estado: "SP",
   },
 
-  foto: "assets/foto.jpg", // opcional: "assets/foto.jpg" (quadrada, ~400x400). Vazio = mostra as iniciais.
-  curriculo: "", // opcional: "assets/curriculo.pdf"
-
-  sobre: [
-    "Eu faço sites, lojas virtuais e sistemas para quem cuida do próprio negócio e não quer depender de termos técnicos para ter um bom site.",
-    "Você me conta pelo WhatsApp como atende hoje. Eu mando uma proposta por escrito, com o que está incluído, o prazo e o valor. Depois, você acompanha tudo em um link de teste, pede os ajustes, e o site só vai ao ar com a sua aprovação.",
-    "Você fala direto comigo do começo ao fim. Sou formada em Engenharia de Software pela UTFPR (2023) e cuido tanto da parte que o seu cliente vê quanto da que funciona por trás, como pedidos, agendamentos e painéis.",
-  ],
-
-  // Seção "O que eu faço": cada item parte do que o cliente quer resolver. "modelos" liga o nome do projeto (antes do " · ") ao texto do link.
+  // Tipos de site da loja: os botões que filtram os modelos. "modelos" usa o nome do projeto (antes do " · ");
+  // todo projeto com "modelo" precisa estar em um tipo, e em um só.
   ofertas: {
-    titulo: "O que eu faço",
-    intro: "Comece pelo que você quer resolver no seu negócio. Cada item tem um modelo funcionando, de um negócio fictício, para você testar agora.",
+    titulo: "O que o seu site precisa resolver?",
+    intro: "Escolha um tipo para ver só os modelos dele. Os negócios são fictícios, criados para você testar.",
     para: "Para",
-    testar: "Teste um modelo",
+    escolha: "Escolha o seu modelo",
+
     itens: [
       {
         titulo: "Vender pela internet",
-        tipo: "Loja virtual",
+        icone: "sacola",
+        tipo: "Loja virtual e catálogo",
         texto: "Seus produtos com foto, preço, carrinho e pagamento, em uma loja que você atualiza sem depender de programador.",
         para: "moda, cosméticos, alimentos, artesanato, produtos por assinatura",
-        modelos: { "Grão Norte": "Loja de cafés", "Novelo": "Loja de fios" },
+        modelos: ["Grão Norte", "Novelo", "Restinga", "Guaraipo", "Caixa Certa", "Folha Alta", "Ateliê Cedro", "Prensa"],
       },
       {
         titulo: "Receber pedidos prontos no WhatsApp",
+        icone: "conversa",
         tipo: "Cardápio digital e delivery",
         texto: "O cliente escolhe os itens, vê a taxa de entrega e envia o pedido completo. Você não precisa anotar nada.",
         para: "restaurante, pizzaria, lanchonete, confeitaria, marmitaria",
-        modelos: { "Brasa & Massa": "Pizzaria" },
+        modelos: ["Brasa & Massa"],
       },
       {
         titulo: "Marcar horários e reservas",
+        icone: "calendario",
         tipo: "Agendamento online",
         texto: "O cliente vê os horários ou as datas livres, sabe o preço e faz o pedido a qualquer hora, sem esperar a sua resposta.",
         para: "clínica, salão, barbearia, estúdio, aulas particulares, pousada",
-        modelos: { "Lá 440": "Afinador de pianos", "Pousada Remanso": "Pousada" },
+        modelos: ["Acolher", "Pousada Remanso", "Lá 440"],
       },
       {
         titulo: "Apresentar o seu trabalho",
+        icone: "vitrine",
         tipo: "Site para empresas e profissionais",
         texto: "Quem procura você entende o que faz, vê exemplos do seu serviço e chama no WhatsApp com um toque.",
         para: "advocacia, contabilidade, arquitetura, construção, imobiliária, prestadores de serviço",
-        modelos: { "Queiroga & Amarante": "Escritório de advocacia", "Oficina Ladrilho": "Oficina de restauro", "Morada Serra": "Imobiliária" },
+        modelos: ["Morada Serra", "Queiroga & Amarante", "Jatobá Bar e Quintal", "Oficina Ladrilho", "Tribuna", "Micélio"],
       },
       {
         titulo: "Divulgar um curso, um evento ou uma oferta",
+        icone: "megafone",
         tipo: "Página de venda",
         texto: "Uma página só, com o que a pessoa precisa saber para se inscrever, comprar o ingresso ou pedir um orçamento.",
         para: "cursos, professores, festivais, lançamentos, energia solar",
-        modelos: { "Trilha Aquarela": "Curso de aquarela", "Ponteio": "Festival de música", "Telhado Claro": "Energia solar" },
+        modelos: ["Trilha Aquarela", "Telhado Claro", "Ponteio"],
       },
       {
         titulo: "Tirar o atendimento do papel",
+        icone: "prancheta",
         tipo: "Sistema web sob medida",
         texto: "O cliente acompanha o serviço e aprova o orçamento pelo site, sem precisar ligar para saber se já ficou pronto.",
         para: "assistência técnica, oficina, ateliê, escola, serviços com várias etapas",
-        modelos: { "Ponteiro": "Relojoaria" },
+        modelos: ["Ponteiro"],
       },
     ],
-    outro: "Não achou o seu caso? Me conte como você atende hoje, e eu digo o que dá para fazer.",
+    outro: "Não achou o seu tipo de negócio? O seu site pode ser criado do zero. Me conte como você atende hoje.",
     botao: "Contar pelo WhatsApp",
   },
 
-  habilidades: {
-    "O que você recebe": ["Site que funciona no celular", "Contato direto pelo WhatsApp", "Visual com a sua marca"],
-    "Como eu trabalho": ["Proposta por escrito", "Link de teste para acompanhar", "Só publico com a sua aprovação"],
+  comoFunciona: {
+    titulo: "Da escolha ao site no ar",
+    passos: [
+      ["Escolha", "Você testa os modelos e me diz pelo WhatsApp de qual gostou."],
+      ["Proposta", "Eu mando por escrito o que está incluído, o prazo e o valor."],
+      ["Ajustes", "Você acompanha o site em um link de teste e pede as mudanças."],
+      ["No ar", "O site é publicado depois da sua aprovação."],
+    ],
+    tituloInclui: "O que você recebe",
+    inclui: ["Site que funciona no celular", "Contato direto pelo WhatsApp", "Visual com a sua marca"],
   },
 
-  // "principais" fica sempre à vista; "grupos" abre no botão. Em "já usei", só o que aparece em algum projeto publicado.
-  tecnologias: {
-    titulo: "Tecnologias",
-    principais: ["HTML", "CSS", "JavaScript", "C#", ".NET", "PHP", "Laravel", "Wix"],
-    verTodas: "Ver todas",
-    grupos: {
-      "Já usei em projetos": ["TypeScript", "Node.js", "Fastify", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "SQLite", "WordPress", "WooCommerce", "Rust", "Typst", "SVG", "OpenAPI", "Docker", "Git", "GitHub Actions", "Render"],
-      "Também posso usar no seu projeto": ["React", "Next.js", "Vue", "Astro", "Tailwind CSS", "Bootstrap", "Python", "MySQL", "Supabase", "Firebase", "Shopify", "Vercel"],
-    },
+  formatos: {
+    titulo: "Dois jeitos de contratar",
+    itens: [
+      ["Projeto único", "Você contrata o site ou o sistema inteiro. A proposta diz o que está incluído, o prazo e o valor."],
+      ["Mensal", "Você paga por mês. O que entra em cada mês é combinado antes e fica escrito na proposta."],
+    ],
   },
 
-  // "destaque: true" aparece primeiro; os outros ficam em "Ver mais projetos". "links" e "aviso" são opcionais.
-  // "modelo" liga o botão "Quero um assim"; sem ele, o card não tem o botão.
+  duvidas: {
+    titulo: "Dúvidas comuns",
+    itens: [
+      ["Quanto custa?", "Depende do que o site precisa fazer. Uma página de apresentação dá menos trabalho do que uma loja com pagamento ou uma agenda com painel. Você me conta o que precisa e recebe a proposta por escrito, com o que está incluído, o prazo e o valor."],
+      ["O meu site fica igual ao modelo?", "Não. O modelo é o ponto de partida, e o site também pode ser criado do zero. No seu site entram a sua marca, as suas fotos, os seus produtos e as regras do seu atendimento."],
+      ["O site funciona no celular?", "Sim. Você pode abrir os modelos no celular agora, e o seu site é feito para funcionar nele também."],
+      ["Wix ou site feito em código?", "O Wix ajuda quem quer mudar textos e fotos em um painel visual. O site em código dá mais liberdade para funções próprias. Eu trabalho com os dois e digo qual combina com o seu caso."],
+    ],
+  },
+
+  rodape: { negocios: "Sites por negócio", servicos: "Serviços", contato: "Contato" },
+
+  pedido: {
+    titulo: "Seu próximo site começa com uma boa escolha",
+    texto: "Diga qual modelo você testou e o que mudaria nele. O atendimento é com Ana Paula Greghi, de forma remota.",
+  },
+
+  // "modelo" é o nome à venda no card e no pedido pelo WhatsApp; projeto sem "modelo" não aparece na loja.
+  // "vitrine" põe o modelo nas abas da abertura. Os 9 primeiros aparecem antes de "Ver todos".
   projetos: [
     {
-      destaque: true,
       titulo: "Grão Norte · E-commerce completo com clube de assinatura",
       modelo: "loja virtual com assinatura",
       descricao:
-        "Venda pela internet e receba todo mês de quem assina. O cliente compra ou assina sozinho, e você acompanha pedidos e vendas em um painel. Loja de cafés fictícia.",
+        "Venda pela internet e receba todo mês de quem assina. Loja de cafés fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "Hash routing"],
       demo: "projetos/cafe/index.html",
+      vitrine: "Loja virtual",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/cafe",
-      imagem: "assets/cafe.svg",
+      imagem: "assets/modelos/cafe.jpg",
     },
     {
-      destaque: true,
       titulo: "Morada Serra · Site de imobiliária",
       modelo: "site de imobiliária",
       descricao:
-        "O cliente acha o imóvel pelo mapa e pelos filtros, simula o financiamento e marca a visita. Os contatos chegam organizados para o corretor. Imobiliária fictícia.",
+        "O cliente acha o imóvel pelo mapa e pelos filtros, simula o financiamento e marca a visita. Imobiliária fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG"],
       demo: "projetos/morada-serra/index.html",
+      vitrine: "Imobiliária",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/morada-serra",
-      imagem: "assets/morada-serra.svg",
+      imagem: "assets/modelos/morada-serra.jpg",
     },
     {
-      destaque: true,
       titulo: "Brasa & Massa · Cardápio digital e delivery",
       modelo: "cardápio digital com delivery",
       descricao:
-        "Receba o pedido pronto no WhatsApp, com taxa de entrega e troco calculados, sem anotar item por item. A cozinha acompanha tudo em um painel. Pizzaria fictícia.",
+        "Receba o pedido pronto no WhatsApp, com taxa de entrega e troco calculados, sem anotar item por item. Pizzaria fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
       demo: "projetos/delivery/index.html",
+      vitrine: "Pizzaria",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/delivery",
-      imagem: "assets/delivery.svg",
+      imagem: "assets/modelos/delivery.jpg",
     },
     {
-      destaque: true,
       titulo: "Acolher · Clínica com agendamento online",
       modelo: "site de clínica com agendamento",
       descricao:
-        "O paciente marca o horário sozinho e dois não caem na mesma vaga. A equipe vê a agenda em um painel com acesso por profissional. Clínica fictícia.",
+        "O paciente marca o horário sozinho e dois não caem na mesma vaga. Clínica fictícia.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
       demo: "https://greghiapm.github.io/clinica-psicologia/",
       codigo: "https://github.com/greghiapm/clinica-psicologia",
@@ -158,30 +178,29 @@ const DADOS = {
         { texto: "Documentação da API ↗", url: "https://acolher-api-t0ta.onrender.com/docs" },
         { texto: "Código da API ↗", url: "https://github.com/greghiapm/clinica-api" },
       ],
-      aviso: "Hospedagem gratuita: a API pode levar cerca de 1 minuto para responder na primeira visita.",
-      imagem: "assets/clinica-psicologia.jpg",
+      aviso: "Hospedagem gratuita: a agenda pode levar cerca de 1 minuto para responder na primeira visita.",
+      imagem: "assets/modelos/acolher.jpg",
     },
     {
-      destaque: true,
       titulo: "Trilha Aquarela · Landing page de curso e área de membros",
       modelo: "página de curso com área de alunos",
       descricao:
         "Uma página para vender o seu curso e uma área para o aluno assistir, acompanhar o progresso e emitir o certificado. Curso e pagamento de demonstração.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "PDF"],
       demo: "projetos/curso/index.html",
+      vitrine: "Curso online",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/curso",
-      imagem: "assets/curso.svg",
+      imagem: "assets/modelos/curso.jpg",
     },
     {
-      destaque: true,
       titulo: "Telhado Claro · Landing page de energia solar",
       modelo: "página de captação de clientes",
       descricao:
-        "O visitante faz a conta com os próprios números e já deixa o contato. Você recebe um pedido com as informações de que precisa para responder. Empresa de energia solar fictícia.",
+        "O visitante faz a conta com os próprios números e já deixa o contato. Empresa de energia solar fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
-      imagem: "assets/energia-solar.jpg",
+      imagem: "assets/modelos/energia-solar.jpg",
     },
     {
       titulo: "Queiroga & Amarante · Site de escritório de advocacia",
@@ -190,8 +209,9 @@ const DADOS = {
         "O cliente chega à primeira conversa sabendo quais documentos levar e já com dia e horário escolhidos. Escritório fictício.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Content Security Policy"],
       demo: "projetos/advocacia/index.html",
+      vitrine: "Advocacia",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/advocacia",
-      imagem: "assets/advocacia.jpg",
+      imagem: "assets/modelos/advocacia.jpg",
     },
     {
       titulo: "Pousada Remanso · Diárias e pedido de reserva",
@@ -200,18 +220,19 @@ const DADOS = {
         "O hóspede vê as datas livres, sabe quanto vai pagar e manda o pedido de reserva pronto no WhatsApp. Pousada fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
       demo: "projetos/pousada/index.html",
+      vitrine: "Pousada",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/pousada",
-      imagem: "assets/pousada.jpg",
+      imagem: "assets/modelos/pousada.jpg",
     },
     {
       titulo: "Jatobá Bar e Quintal · Agenda da semana",
       modelo: "agenda da semana para bar",
       descricao:
-        "Quem abre o site vê o que tem hoje. Você muda a programação pelo celular e já sai com o texto pronto para o WhatsApp. Bar fictício.",
+        "Quem abre o site vê o que tem hoje. Você muda a programação pelo celular. Bar fictício.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Content Security Policy"],
       demo: "projetos/agenda/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/agenda",
-      imagem: "assets/agenda.jpg",
+      imagem: "assets/modelos/agenda.jpg",
     },
     {
       titulo: "Carteira digital · API de transferências",
@@ -239,7 +260,7 @@ const DADOS = {
       demo: "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/greghiapm/loja-restinga/main/blueprint.json",
       codigo: "https://github.com/greghiapm/loja-restinga",
       aviso: "A loja é montada no seu navegador: a primeira abertura leva cerca de 1 minuto.",
-      imagem: "assets/restinga.jpg",
+      imagem: "assets/modelos/restinga.jpg",
     },
     {
       titulo: "Tribuna · Busca de palestrantes em Wix",
@@ -249,17 +270,17 @@ const DADOS = {
       tecnologias: ["Wix Headless", "Wix CMS", "JavaScript", "HTML", "CSS"],
       demo: "https://headless-kthfjzqcqji-greghiapm-1409.wix-site-host.com",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tribuna",
-      imagem: "assets/tribuna.jpg",
+      imagem: "assets/modelos/tribuna.jpg",
     },
     {
       titulo: "Caixa Certa · Catálogo B2B com planilha",
       modelo: "catálogo de produtos",
       descricao:
-        "O cliente informa a medida, encontra o produto certo e monta o orçamento sozinho. Você atualiza o catálogo por planilha. Empresa de embalagens fictícia.",
+        "O cliente informa a medida, encontra o produto certo e monta o orçamento sozinho. Empresa de embalagens fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
       demo: "projetos/embalagens/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/embalagens",
-      imagem: "assets/embalagens.jpg",
+      imagem: "assets/modelos/embalagens.jpg",
     },
     {
       titulo: "Balancete · Painel financeiro",
@@ -277,7 +298,7 @@ const DADOS = {
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/plantas/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/plantas",
-      imagem: "assets/plantas.jpg",
+      imagem: "assets/modelos/plantas.jpg",
     },
     {
       titulo: "Novelo · E-commerce de fios",
@@ -287,7 +308,7 @@ const DADOS = {
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "<dialog>", "SVG"],
       demo: "projetos/loja/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/loja",
-      imagem: "assets/loja.jpg",
+      imagem: "assets/modelos/loja.jpg",
     },
     {
       titulo: "Oficina Ladrilho · Galeria de antes e depois",
@@ -297,7 +318,7 @@ const DADOS = {
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "clip-path"],
       demo: "projetos/ladrilho/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/ladrilho",
-      imagem: "assets/ladrilho.jpg",
+      imagem: "assets/modelos/ladrilho.jpg",
     },
     {
       titulo: "Ateliê Cedro · Configurador de violão",
@@ -307,7 +328,7 @@ const DADOS = {
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/luthier/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/luthier",
-      imagem: "assets/luthier.jpg",
+      imagem: "assets/modelos/luthier.jpg",
     },
     {
       titulo: "Prensa · Personalizador de impressão",
@@ -317,7 +338,7 @@ const DADOS = {
       tecnologias: ["HTML", "CSS", "JavaScript", "Container queries"],
       demo: "projetos/tipografia/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tipografia",
-      imagem: "assets/tipografia.jpg",
+      imagem: "assets/modelos/tipografia.jpg",
     },
     {
       titulo: "Guaraipo · Loja de mel nativo",
@@ -327,7 +348,7 @@ const DADOS = {
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "<dialog>"],
       demo: "projetos/meliponario/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/meliponario",
-      imagem: "assets/meliponario.jpg",
+      imagem: "assets/modelos/meliponario.jpg",
     },
     {
       titulo: "Lá 440 · Agendamento de afinador",
@@ -337,7 +358,7 @@ const DADOS = {
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Audio API"],
       demo: "projetos/piano/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/piano",
-      imagem: "assets/piano.jpg",
+      imagem: "assets/modelos/piano.jpg",
     },
     {
       titulo: "Micélio · Revista de cultivo",
@@ -347,7 +368,7 @@ const DADOS = {
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Hash routing"],
       demo: "projetos/cogumelos/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/cogumelos",
-      imagem: "assets/cogumelos.jpg",
+      imagem: "assets/modelos/cogumelos.jpg",
     },
     {
       titulo: "Ponteio · Site de festival",
@@ -357,7 +378,7 @@ const DADOS = {
       tecnologias: ["HTML", "CSS Grid", "JavaScript", "localStorage", "SVG"],
       demo: "projetos/festival/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/festival",
-      imagem: "assets/festival.jpg",
+      imagem: "assets/modelos/festival.jpg",
     },
     {
       titulo: "Ponteiro · Área do cliente",
@@ -367,7 +388,7 @@ const DADOS = {
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/relojoaria/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/relojoaria",
-      imagem: "assets/relojoaria.jpg",
+      imagem: "assets/modelos/relojoaria.jpg",
     },
     {
       titulo: "OWASP Top 10 em C#",
@@ -387,30 +408,9 @@ const DADOS = {
     },
   ],
 
-  // Experiência profissional e formação, da mais recente para a mais antiga.
-  experiencia: [
-    {
-      periodo: "Concluído em 2023",
-      cargo: "Bacharelado em Engenharia de Software",
-      empresa: "UTFPR",
-      descricao:
-        "TCC: aplicação web para a UTFPR em PHP/Laravel, explorando Realidade Virtual e Inteligência " +
-        "Artificial. Liderança em diretórios estudantis durante a graduação.",
-    },
-    {
-      periodo: "2019 — 2020",
-      cargo: "Desenvolvedora Full Stack",
-      empresa: "", // vazio = não mostra a empresa
-      descricao:
-        "Design e implementação de APIs para integrar front-end e back-end. Desenvolvimento de " +
-        "interfaces responsivas com C#, HTML, CSS e JavaScript.",
-    },
-  ],
-
   contato: {
     email: "greghiapm@gmail.com",
     telefone: "(14) 99804-3007", // vira botão de WhatsApp e link para ligar; vazio = não aparece
-    github: "https://github.com/greghiapm",
-    linkedin: "", // TODO: https://www.linkedin.com/in/SEU-PERFIL
+    github: "https://github.com/greghiapm", // só nos dados para o Google
   },
 };

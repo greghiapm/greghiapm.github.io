@@ -6,8 +6,8 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // Cada idioma tem o seu arquivo de dados e a sua página.
-// Partes que a página pode não ter (por exemplo, a seção de experiência foi tirada).
-const OPCIONAIS = ["listaExperiencia", "servicos", "servicosGerais"];
+// Partes que a página pode não ter (a versão em inglês não tem os links das páginas de serviço).
+const OPCIONAIS = ["servicos", "servicosGerais"];
 const SERVICOS = new Function(readFileSync("servicos.js", "utf8") + "\nreturn SERVICOS;")();
 // Páginas de público feitas à mão, com visual próprio: entram só nos links e no sitemap.
 const PUBLICOS = [...SERVICOS, { pasta: "psicologos", menu: "Psicólogo" }];
@@ -19,40 +19,63 @@ const IDIOMAS = [
   { idioma: "en", dados: "en/dados.js", html: "en/index.html", pasta: "en/" },
 ];
 
+// Ícones dos tipos de site (campo "icone" em "ofertas"): traço único, 24 x 24.
+const ICONES = {
+  sacola: "M5 8h14l1 12H4L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8",
+  conversa: "M4 5h16v11H10l-5 4v-4H4V5Zm4 4h8M8 12h5",
+  calendario: "M4 6h16v14H4V6Zm0 4.5h16M8 3.5V7m8-3.5V7m-7 8 2 2 4-4",
+  vitrine: "M4 5h16v14H4V5Zm0 4h16M7.5 12.5h4v3.5h-4v-3.5Zm7 0h2.5m-2.5 3.5h2.5",
+  megafone: "M4 10v4h3l9 4.5v-13L7 10H4Zm3 4 1.5 5.5H11L9.8 15.400M19 9.500a3.500 3.500 0 0 1 0 5",
+  prancheta: "M6 5h12v15H6V5Zm3 0V3.500h6V5m-6.500 7 1.500 1.500 2.500-2.500m1.500.500h2M9 16.500h6",
+};
+const icone = (nome) => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[nome]}"/></svg>`;
+
 function gerar(arqDados, arqHtml) {
   const d = new Function(readFileSync(arqDados, "utf8") + "\nreturn DADOS;")();
   const b = d.busca;
-  const r = Object.assign({ verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de" }, d.rotulos);
+  const r = d.rotulos;
   const alternativas = IDIOMAS.map((i) => `<link rel="alternate" hreflang="${i.idioma}" href="${RAIZ}${i.pasta}">`).join("\n  ") +
     `\n  <link rel="alternate" hreflang="x-default" href="${RAIZ}">`;
-  const pendente = (v) => !v || String(v).startsWith("TODO");
-  const iniciais = d.nome.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
-  const tags = (l) => `<ul class="tags">${l.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
   const externo = 'target="_blank" rel="noopener"';
-  // "Nome · tipo de projeto": o nome vira o título do card e o tipo, a linha de baixo (igual ao script.js).
-  const partesTitulo = (t) => { const i = t.indexOf(" · "); return i < 0 ? [t, ""] : [t.slice(0, i), t.slice(i + 3)]; };
+  // "Nome · tipo de projeto": no card, o título é o "modelo" (o que está à venda) e o nome vai na linha de baixo.
+  const nomeDe = (p) => p.titulo.split(" · ")[0];
+  const maiuscula = (t) => t[0].toUpperCase() + t.slice(1);
   const ancora = (t) => "p-" + t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  // Demonstrações que rodam dentro do próprio site: as cinco primeiras vão para o palco da abertura.
-  const noPalco = d.projetos.filter((p) => !pendente(p.demo) && !/^https?:/.test(p.demo)).slice(0, 5);
+  // À venda: todo projeto com "modelo". Cada um precisa de demonstração e de um tipo, e de um só.
+  const modelos = d.projetos.filter((p) => p.modelo);
+  const comTotal = (t) => t.replace("{total}", modelos.length);
+  const tipoDe = (p) => {
+    const tipos = d.ofertas.itens.flatMap((o, i) => (o.modelos.includes(nomeDe(p)) ? [i] : []));
+    if (tipos.length !== 1 || !p.demo) throw new Error(`"${nomeDe(p)}" precisa de demonstração e de um tipo só em "ofertas" (${arqDados})`);
+    return tipos[0];
+  };
+  d.ofertas.itens.flatMap((o) => o.modelos).forEach((nome) => {
+    if (!modelos.some((p) => nomeDe(p) === nome)) throw new Error(`"ofertas" cita "${nome}", que não está à venda em ${arqDados}`);
+  });
+  // Abas da abertura: modelos com "vitrine", que precisam rodar dentro do próprio site.
+  const vitrine = modelos.filter((p) => p.vitrine);
 
-  const tec = d.tecnologias;
   const pessoa = {
     "@type": "Person",
     "@id": b.endereco + "#pessoa",
     name: d.nome,
     jobTitle: d.cargo,
-    description: d.resumo,
+    description: b.descricao,
     url: b.endereco,
     address: { "@type": "PostalAddress", addressLocality: b.cidade, addressRegion: b.estado, addressCountry: "BR" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade Tecnológica Federal do Paraná (UTFPR)" },
-    knowsAbout: [d.ofertas.itens.map((o) => o.tipo), d.tecnologias.principais].flat(),
-    sameAs: [d.contato.github, d.contato.linkedin].filter((v) => !pendente(v)),
+    knowsAbout: d.ofertas.itens.map((o) => o.tipo),
+    sameAs: [d.contato.github],
   };
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", "@id": b.endereco + "#site", url: b.endereco, name: d.nome, inLanguage: d.idioma },
-      { "@type": "ProfilePage", "@id": b.endereco + "#pagina", url: b.endereco, name: b.titulo, inLanguage: d.idioma, mainEntity: { "@id": pessoa["@id"] } },
+      { "@type": "WebSite", "@id": b.endereco + "#site", url: b.endereco, name: "greghi.dev", inLanguage: d.idioma },
+      {
+        "@type": "CollectionPage", "@id": b.endereco + "#pagina", url: b.endereco, name: b.titulo, description: b.descricao, inLanguage: d.idioma,
+        isPartOf: { "@id": b.endereco + "#site" }, author: { "@id": pessoa["@id"] },
+        mainEntity: { "@type": "ItemList", numberOfItems: modelos.length, itemListElement: modelos.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `${maiuscula(p.modelo)}: ${nomeDe(p)}`, url: new URL(p.demo.replace(/index\.html$/, ""), b.endereco).href })) },
+      },
       pessoa,
     ],
   };
@@ -60,30 +83,19 @@ function gerar(arqDados, arqHtml) {
   const fone = (d.contato.telefone || "").replace(/\D/g, "");
   const c = d.contato;
   const zap = (texto) => `https://wa.me/55${fone}?text=${encodeURIComponent(texto)}`;
+  const pedir = (p) => esc(zap(d.mensagens.modelo.replace("{modelo}", p.modelo)));
   const cartao = (p) => {
-    const pedir = fone && p.modelo ? `<a class="btn btn-card" href="${esc(zap(d.mensagens.modelo.replace("{modelo}", p.modelo)))}" ${externo} aria-label="${esc(`${r.queroUm}: ${p.titulo}`)}">${esc(r.queroUm)}</a>` : "";
-    const [nome, tipo] = partesTitulo(p.titulo);
-    const link = (texto, url) => !pendente(url) && `<a href="${esc(url)}" ${externo}>${esc(texto)}</a>`;
-    // nos destaques, só a demonstração: código e API ficam nos demais cards
-    const extras = p.destaque ? [] : [link(r.codigo, p.codigo), ...(p.links || []).map((l) => link(l.texto, l.url))];
-    const links = [link(r.verOnline, p.demo), ...extras].filter(Boolean).join("");
-    const img = p.imagem ? `<img class="card-img" src="${esc(p.imagem)}" alt="" loading="lazy">` : `<div class="card-img sem-img" aria-hidden="true">${esc(nome)}</div>`;
-    return `<article class="card" id="${ancora(p.titulo)}">${img}<div class="card-corpo"><h3>${esc(nome)}</h3>${tipo && `<p class="card-tipo">${esc(tipo)}</p>`}<p class="card-texto">${esc(p.descricao)}</p>${tags(p.tecnologias.slice(0, 3))}${links && `<div class="card-links">${links}</div>`}${pedir}${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}</div></article>`;
+    const nome = `${maiuscula(p.modelo)}, ${r.modeloNome.toLowerCase()} ${nomeDe(p)}`;
+    return `<article class="card" id="${ancora(p.titulo)}" data-tipo="${tipoDe(p)}"><a class="card-tela" href="${esc(p.demo)}" ${externo} tabindex="-1" aria-hidden="true"><img src="${esc(p.imagem)}" alt="" loading="lazy" width="1280" height="800"></a><div class="card-corpo"><h3>${esc(maiuscula(p.modelo))}</h3><p class="card-tipo">${esc(`${r.modeloNome} ${nomeDe(p)}`)}</p><p class="card-texto">${esc(p.descricao)}</p>${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}<div class="card-acoes"><a class="btn btn-sec" href="${esc(p.demo)}" ${externo} aria-label="${esc(`${r.testar}: ${nome}`)}">${esc(r.testar)}</a><a class="card-pedir" href="${pedir(p)}" ${externo} aria-label="${esc(`${r.similar}: ${nome}`)}">${esc(r.similar)}</a></div></div></article>`;
   };
-  const outros = d.projetos.filter((p) => !p.destaque);
   const o = d.ofertas;
-  // Link para a demonstração citada pelo nome; para com erro se o nome não existir em "projetos" (igual ao script.js).
-  const modeloDaOferta = ([nome, texto]) => {
-    const p = d.projetos.find((x) => partesTitulo(x.titulo)[0] === nome);
-    if (!p || pendente(p.demo)) throw new Error(`Oferta cita o modelo "${nome}", que não tem demonstração em ${arqDados}`);
-    return `<a href="${esc(p.demo)}" ${externo}>${esc(texto)} ↗</a>`;
-  };
+  const linksServico = (quais) => PUBLICOS.filter(quais).map((s) => `<li><a href="${s.pasta}/">${esc(s.menu)}</a></li>`).join("");
   const partes = {
     head: `
   <title>${esc(b.titulo)}</title>
   <meta name="description" content="${esc(b.descricao)}">
   <link rel="canonical" href="${b.endereco}">
-  <meta property="og:type" content="profile">
+  <meta property="og:type" content="website">
   <meta property="og:locale" content="${d.idioma === "en" ? "en_US" : "pt_BR"}">
   ${alternativas}
   <meta property="og:url" content="${b.endereco}">
@@ -93,35 +105,25 @@ function gerar(arqDados, arqHtml) {
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   `,
-    logo: `${iniciais}<span>.</span>`,
-    nome: esc(d.nome),
-    cargo: esc(d.oferta),
     chamada: esc(d.chamada),
-    palcoAbas: noPalco.map((p, i) => `<a href="${esc(p.demo)}" data-img="${esc(p.imagem || "")}"${i ? "" : ' aria-current="true"'}>${esc(partesTitulo(p.titulo)[0])}</a>`).join(""),
-    palcoPoster: noPalco[0] && noPalco[0].imagem ? `<img src="${esc(noPalco[0].imagem)}" alt="">` : "",
-    palcoLink: `<a id="palcoAbrir" ${externo} href="${noPalco[0] ? esc(noPalco[0].demo) : "#projetos"}">${d.idioma === "en" ? "Open full screen ↗" : "Abrir em tela cheia ↗"}</a>`,
-    zapTopo: fone ? `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>${d.idioma === "en" ? "Message me on WhatsApp" : "Falar no WhatsApp"}</a>` : "",
-    resumo: esc(d.resumo),
-    avatar: d.foto ? `<img src="${esc(d.foto)}" alt="${esc(r.fotoDe)} ${esc(d.nome)}">` : iniciais,
-    sobreTexto: d.sobre.map((t) => `<p>${esc(t)}</p>`).join("\n"),
-    habilidades: [
-      ...Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3><ul class="itens">${l.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`),
-      `<div class="tec"><h3>${esc(tec.titulo)}</h3>${tags(tec.principais)}<details><summary>${esc(tec.verTodas)} (${[tec.principais, ...Object.values(tec.grupos)].flat().length})</summary>${Object.entries(tec.grupos).map(([g, l]) => `<h4>${esc(g)}</h4>${tags(l)}`).join("")}</details></div>`,
-    ].join("\n"),
-    ofertas: `<h2 class="titulo">${esc(o.titulo)}</h2><p class="ofertas-intro">${esc(o.intro)}</p><ul class="ofertas">${o.itens.map((i) => `<li class="oferta"><div><h3>${esc(i.titulo)}</h3><p class="card-tipo">${esc(i.tipo)}</p></div><div><p>${esc(i.texto)}</p><p class="oferta-para"><strong>${esc(o.para)}:</strong> ${esc(i.para)}.</p></div><div class="oferta-modelos"><p>${esc(o.testar)}</p>${Object.entries(i.modelos).map(modeloDaOferta).join("")}</div></li>`).join("")}</ul><div class="oferta-outro"><p>${esc(o.outro)}</p>${fone ? `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>${esc(o.botao)}</a>` : ""}</div>`,
-    listaProjetos: d.projetos.filter((p) => p.destaque).map(cartao).join("\n"),
-    servicosGerais: PUBLICOS.filter((s) => s.geral).map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
-    servicos: PUBLICOS.filter((s) => !s.geral).map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
-    maisProjetos: `${esc(r.maisProjetos)} (${outros.length})`,
-    listaOutros: outros.map(cartao).join("\n"),
-    listaExperiencia: d.experiencia.map((x) => `<li class="revelar"><span class="periodo">${esc(x.periodo)}</span><h3>${esc(x.cargo)}${x.empresa ? ` <span class="empresa">· ${esc(x.empresa)}</span>` : ""}</h3><p>${esc(x.descricao)}</p></li>`).join("\n"),
+    resumo: esc(comTotal(d.resumo)),
+    selo: esc(d.selo),
+    palcoAbas: vitrine.map((p, i) => `<a href="${esc(p.demo)}" data-img="${esc(p.imagem)}" data-pedir="${pedir(p)}"${i ? "" : ' aria-current="true"'}>${esc(p.vitrine)}</a>`).join(""),
+    palcoPoster: `<img src="${esc(vitrine[0].imagem)}" alt="">`,
+    palcoLink: `<a id="palcoAbrir" ${externo} href="${esc(vitrine[0].demo)}">${esc(r.telaCheia)}</a><a id="palcoPedir" ${externo} href="${pedir(vitrine[0])}">${esc(r.pedir)}</a>`,
+    tipos: `<h2 class="titulo">${esc(o.titulo)}</h2><p class="tipos-intro">${esc(o.intro)}</p><div class="tipos" id="tipos">${o.itens.map((t, i) => `<button type="button" class="tipo" data-tipo="${i}" aria-pressed="false" aria-controls="listaProjetos">${icone(t.icone)}<strong>${esc(t.titulo)}</strong><span class="tipo-nome">${esc(t.tipo)} (${t.modelos.length})</span><span class="tipo-para">${esc(o.para)}: ${esc(t.para)}.</span></button>`).join("")}</div><div class="tipo-textos" id="tipoTextos" aria-live="polite"><div class="ativo"><h2 class="titulo">${esc(o.escolha)}</h2></div>${o.itens.map((t, i) => `<div data-tipo="${i}"><h2 class="titulo">${esc(t.tipo)}</h2><p>${esc(t.texto)}</p></div>`).join("")}</div>`,
+    listaProjetos: modelos.map(cartao).join("\n"),
+    verTodos: `<button type="button" class="btn btn-sec ver-todos" id="verTodos">${esc(comTotal(r.verTodos))}</button><div class="oferta-outro"><p>${esc(o.outro)}</p><a class="btn btn-sec" href="${esc(zap(d.mensagens.geral))}" ${externo}>${esc(o.botao)}</a></div>`,
+    comoFunciona: `<h2 class="titulo">${esc(d.comoFunciona.titulo)}</h2><div class="como"><ol class="etapas">${d.comoFunciona.passos.map(([t, x]) => `<li><h3>${esc(t)}</h3><p>${esc(x)}</p></li>`).join("")}</ol><div class="recebe"><h3>${esc(d.comoFunciona.tituloInclui)}</h3><ul class="itens">${d.comoFunciona.inclui.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div><div class="formatos"><h2 class="titulo">${esc(d.formatos.titulo)}</h2>${d.formatos.itens.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div>`,
+    duvidas: `<h2 class="titulo">${esc(d.duvidas.titulo)}</h2><div class="sv-perguntas">${d.duvidas.itens.map(([a, z], i) => `<details${i < 2 ? " open" : ""}><summary>${esc(a)}</summary><p>${esc(z)}</p></details>`).join("")}</div>`,
+    pedido: `<h2 class="titulo">${esc(d.pedido.titulo)}</h2><p>${esc(d.pedido.texto)}</p>`,
+    servicos: `<h2>${esc(d.rodape.negocios)}</h2><ul>${linksServico((s) => !s.geral)}</ul>`,
+    servicosGerais: `<h2>${esc(d.rodape.servicos)}</h2><ul>${linksServico((s) => s.geral)}</ul>`,
+    rodapeContato: `<h2>${esc(d.rodape.contato)}</h2><ul><li><a href="${esc(zap(d.mensagens.geral))}" ${externo}>WhatsApp</a></li><li><a href="tel:+55${fone}">${esc(c.telefone)}</a></li><li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li></ul>`,
     listaContato: [
-      fone && `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>WhatsApp</a>`,
-      fone && `<a class="btn btn-sec" href="tel:+55${fone}">${esc(c.telefone)}</a>`,
-      !pendente(c.email) && `<a class="btn btn-sec" href="mailto:${esc(c.email)}">E-mail</a>`,
-      !pendente(c.github) && `<a class="btn btn-sec" href="${esc(c.github)}" ${externo}>GitHub</a>`,
-      !pendente(c.linkedin) && `<a class="btn btn-sec" href="${esc(c.linkedin)}" ${externo}>LinkedIn</a>`,
-    ].filter(Boolean).join("\n"),
+      `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>WhatsApp</a>`,
+      `<a class="btn btn-sec" href="mailto:${esc(c.email)}">E-mail</a>`,
+    ].join("\n"),
     ano: new Date().getFullYear(),
     nomeRodape: esc(d.nome),
   };
@@ -137,7 +139,7 @@ function gerar(arqDados, arqHtml) {
   return d;
 }
 
-// Página por tipo de cliente: mesmo visual do portfólio, sem depender do script.js.
+// Página por tipo de cliente: mesmo visual da página inicial, sem depender do script.js.
 function gerarServico(s, d) {
   const url = `${RAIZ}${s.pasta}/`;
   const demo = /^https?:/.test(s.demo) ? s.demo : `../${s.demo}`;
@@ -172,7 +174,7 @@ function gerarServico(s, d) {
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@500..800&display=swap">
   <link rel="stylesheet" href="../style.css">
   <script>
     (function () {
@@ -185,7 +187,7 @@ function gerarServico(s, d) {
 <body class="pagina-servico">
   <header class="topo">
     <nav class="container nav" aria-label="Principal">
-      <a href="../" class="logo-nome">Ana Paula Greghi</a>
+      <a href="../" class="logo">greghi.dev</a>
       <a href="../#projetos" class="volta">Todos os modelos</a>
     </nav>
   </header>
@@ -258,7 +260,7 @@ function marcarModelo(pasta, m, d) {
   // A faixa usa um arquivo de estilo do próprio site: a trava da página precisa aceitar 'self'.
   trocar(/style-src [^;"]*/, (r) => r.includes("'self'") ? r : r.replace("style-src ", "style-src 'self' "));
   trocar(/\s*<\/head>/, () => `\n<!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script><!-- /gerado:modelo-head -->\n</head>`);
-  trocar(/\s*<\/body>/, () => `\n<!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="../../${m.ver[0]}/" target="_top">${esc(m.ver[1])}</a> <a href="../../" target="_top">Ver portfólio</a></p><!-- /gerado:modelo-faixa -->\n</body>`);
+  trocar(/\s*<\/body>/, () => `\n<!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="../../${m.ver[0]}/" target="_top">${esc(m.ver[1])}</a> <a href="../../#projetos" target="_top">Ver todos os modelos</a></p><!-- /gerado:modelo-faixa -->\n</body>`);
   writeFileSync(arq, html);
 }
 
@@ -284,4 +286,4 @@ writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${paginas.map((p) => `  <url><loc>${RAIZ}${p}</loc><lastmod>${hoje}</lastmod></url>`).join("\n")}
 </urlset>
 `);
-console.log(`index.html e sitemap.xml atualizados (${gerados[0].projetos.length} projetos, ${paginas.length} página(s)).`);
+console.log(`index.html e sitemap.xml atualizados (${gerados[0].projetos.filter((p) => p.modelo).length} modelos, ${paginas.length} página(s)).`);
