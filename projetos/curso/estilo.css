@@ -63,6 +63,7 @@ input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{b
 .player>svg{display:block;width:100%;height:auto;cursor:pointer}
 .pl-tit{font:700 22px "Fraunces",serif;fill:var(--tinta)}
 .pl-big circle{fill:var(--indigo);opacity:.92}.pl-big path{fill:var(--papel)}
+.player.comecou .pl-capa,.player.tocando .pl-capa{display:none}
 .player.tocando .pl-big{opacity:0;transition:opacity .3s}
 .pl-ctrl{display:flex;align-items:center;gap:12px;padding:10px 14px}
 .pl-pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--indigo);cursor:pointer;display:grid;place-items:center;flex:none}

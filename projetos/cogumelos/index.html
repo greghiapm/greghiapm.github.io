@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-qBMpTxnHafbrKtcwwtDVkcZ0ovsy/evFzJ9RI4OYI3M=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Z14kIO5hl2EXtHo+ib6neAIsqtR4FnB1l6nq//tk5yk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de blog e revista online | Micélio</title>
 <meta name="description" content="Revista online fictícia sobre cultivo de cogumelos, com busca, filtro por assunto e lista para ler depois.">
@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Revista online sobre cultivo caseiro de cogumelos, como hiratake e shiitake. Tem artigo em destaque com ilustração, busca, filtro por assunto, lista de leitura salva no navegador e página de leitura de cada artigo com tempo estimado e próximo texto. Visual editorial marrom de solo de floresta com laranja. Blog, revista digital, site editorial, projeto de portfólio.">
+<meta name="claude:search" content="Revista online sobre cultivo caseiro de cogumelos, como hiratake e shiitake. Tem artigo em destaque com foto, busca, filtro por assunto, lista de leitura salva no navegador e página de leitura de cada artigo com tempo estimado e próximo texto. Visual editorial marrom de solo de floresta com laranja. Blog, revista digital, site editorial, projeto de portfólio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,8 +45,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--r);font:700 16px "Public Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--lar);color:#21170f}
 .hero{background:var(--solo);color:var(--on)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero.band{padding:0}
+.hero .in{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0}
+.hero .in>div{padding:clamp(36px,5vw,72px) clamp(24px,4vw,64px) clamp(36px,5vw,72px) max(5vw,calc((100vw - 1240px)/2))}
 .hero .lead{color:#d6c6b4}
-.hero svg{width:100%;display:block}
+.hero .foto{width:100%;height:100%;min-height:min(78vh,620px);object-fit:cover;display:block}
 .meta{font-size:14px;color:var(--soft);display:flex;gap:6px 14px;flex-wrap:wrap}
 .hero .meta{color:#d6c6b4;margin:14px 0 22px}
 .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0 10px}
@@ -57,9 +60,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .chips button[aria-pressed=true]{color:var(--ink);border-color:var(--lar)}
 #n{color:var(--soft);font-size:15px;margin:12px 0 20px}
 .list{border-top:2px solid var(--ink)}
-.card{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 40px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
-.card .pic{grid-column:2;grid-row:1;background:var(--card);display:grid;place-items:center;height:140px}
-.card .pic svg{height:104px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:8px 48px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.card .pic{grid-column:2;grid-row:1;display:block}
+.card .pic img,article .foto{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+article .foto{margin-bottom:28px}
 .card .tx{display:grid;gap:8px;align-content:start;grid-column:1;grid-row:1;max-width:44rem}
 .card h3{font-size:clamp(25px,2.8vw,34px)}
 .card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
@@ -81,8 +85,8 @@ footer{background:var(--solo);color:var(--on)}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer small{font-size:14px;color:#d6c6b4}
 [hidden]{display:none!important}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.card{grid-template-columns:minmax(0,1fr) 92px;gap:8px 16px;align-items:start}.card .pic{height:92px}.card .pic svg{height:66px}}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .in>div{padding:28px max(5vw,16px) 40px}.hero .foto{order:-1;min-height:0;aspect-ratio:5/4}}
+@media(max-width:620px){.card{grid-template-columns:minmax(0,1fr);gap:14px;padding:24px 0 28px}.card .pic,.card .tx{grid-column:1;grid-row:auto}}
 </style>
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/cogumelos/","url":"https://greghi.dev/projetos/cogumelos/","name":"Modelo de blog e revista online | Micélio","description":"Revista online fictícia sobre cultivo de cogumelos, com busca, filtro por assunto e lista para ler depois.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
@@ -110,7 +114,7 @@ footer small{font-size:14px;color:#d6c6b4}
 
 <footer class="band"><div class="in">
   <span class="logo">Micélio</span>
-  <small>Revista fictícia, criada como projeto de portfólio. Os textos são introdutórios; procure um micólogo antes de colher cogumelos silvestres. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
+  <small>Revista fictícia, criada como projeto de portfólio. Os textos são introdutórios; procure um micólogo antes de colher cogumelos silvestres. <a href="../../index.html#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#cogumelos">Créditos das fotos</a></small>
 </div></footer>
 
 <script>
@@ -141,14 +145,11 @@ const A=[
   'O erro oposto também acontece: água parada sobre o chapéu favorece manchas bacterianas, amarelas ou marrons e meladas. Borrife em névoa fina nas paredes da câmara e deixe o ar circular depois.',
   'Um higrômetro barato dentro da câmara tira a dúvida e mostra o efeito de cada mudança.'],n:'Regue o ambiente, não o cogumelo.'},
 ];
-const ill={
-  caixa:'<rect x="20" y="40" width="120" height="70" rx="6" fill="#ffffff40" stroke="#d6c6b4" stroke-width="3"/><rect x="24" y="90" width="112" height="16" fill="#e6e1d8"/><g fill="#c9b7a0"><path d="M50 90c0-14 14-20 24-12-4 8-14 12-24 12z"/><path d="M80 90c2-16 20-18 26-8-6 6-16 8-26 8z"/></g>',
-  xicara:'<path d="M40 60h70v20a35 35 0 0 1-70 0z" fill="#f07c2a"/><path d="M110 68a12 12 0 0 1 0 24" stroke="#f07c2a" stroke-width="7" fill="none"/><path d="M50 60c0-14 18-18 24-8-6 6-14 8-24 8zM76 60c2-16 22-16 26-6-6 5-16 6-26 6z" fill="#e8ddd0"/>',
-  tora:'<rect x="15" y="62" width="130" height="40" rx="20" fill="#7a5638"/><ellipse cx="145" cy="82" rx="12" ry="20" fill="#c49a6c"/><g fill="#8a4a24"><path d="M40 62c0-14 22-16 26-4z"/><path d="M80 62c0-12 20-14 24-3z"/><path d="M60 102c0 12 18 14 22 3z"/></g>',
-  alerta:'<path d="M30 70c0-30 30-46 50-46s50 16 50 46z" fill="#c8331f"/><g fill="#fff"><circle cx="60" cy="48" r="6"/><circle cx="88" cy="40" r="5"/><circle cx="106" cy="56" r="6"/><circle cx="74" cy="62" r="4"/></g><rect x="70" y="70" width="20" height="40" rx="8" fill="#efe6da"/>',
-  cacho:'<g fill="#e8ddd0"><ellipse cx="60" cy="50" rx="24" ry="12"/><ellipse cx="96" cy="44" rx="26" ry="13"/><ellipse cx="80" cy="66" rx="22" ry="11"/></g><g fill="#f2a28a"><ellipse cx="120" cy="70" rx="18" ry="9"/></g><path d="M60 56l12 50M96 50l-12 56M80 72v34" stroke="#cbbba7" stroke-width="7" stroke-linecap="round"/>',
-  gota:'<path d="M80 20c18 26 30 40 30 56a30 30 0 0 1-60 0c0-16 12-30 30-56z" fill="#6fa3c4"/><path d="M68 70a12 12 0 0 0 10 14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+const foto={
+  caixa:'Cogumelos brancos crescendo num tronco',xicara:'Montinho de café moído num prato azul',tora:'Cogumelos shiitake na casca de uma tora',
+  alerta:'Chapéu vermelho de Amanita com pintas brancas, visto de cima',cacho:'Cacho de cogumelos do gênero Pleurotus, visto de cima',gota:'Chapéu de cogumelo com a superfície rachada em escamas',
 };
+const pic=a=>`<img class="foto" src="fotos/${a.i}.webp" width="800" height="533" alt="${foto[a.i]}"`;
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})};
@@ -161,17 +162,7 @@ const tags=['Tudo',...new Set(A.flatMap(a=>a.g))];
 
 const f=A[0];
 $('feat').innerHTML=`<div><h1>${f.t}</h1><div class="meta"><span>${dt(f.d)}</span><span>${min(f)} min de leitura</span></div><p class="lead">${f.x}</p><a class="btn" href="#${f.s}">Ler o artigo</a></div>
-<svg viewBox="0 0 560 380" role="img" aria-label="Cogumelos hiratake crescendo de um bloco de substrato, com cogumelos shiitake numa tora ao fundo">
-<defs><linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe5d6"/><stop offset="1" stop-color="#bfae98"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5a2c"/><stop offset="1" stop-color="#5e331a"/></linearGradient></defs>
-<ellipse cx="300" cy="350" rx="260" ry="22" fill="#000" opacity=".3"/>
-<rect x="290" y="200" width="250" height="90" rx="45" fill="#5a3f2a"/><ellipse cx="540" cy="245" rx="22" ry="45" fill="#a07a52"/><ellipse cx="540" cy="245" rx="12" ry="28" fill="none" stroke="#7a5638" stroke-width="3"/>
-<path d="M320 210c10-30 50-36 60-10z" fill="url(#sh)"/><path d="M400 206c8-26 46-30 54-8z" fill="url(#sh)"/><path d="M470 214c6-20 36-22 42-6z" fill="url(#sh)"/>
-<path d="M330 206c10-14 30-16 40-6" stroke="#c48a58" stroke-width="3" fill="none"/>
-<rect x="80" y="170" width="170" height="175" rx="18" fill="#e7dccb"/><rect x="80" y="170" width="170" height="175" rx="18" fill="none" stroke="#c9b9a2" stroke-width="3"/>
-<g fill="#cdbca5" opacity=".7"><circle cx="110" cy="290" r="5"/><circle cx="150" cy="310" r="4"/><circle cx="210" cy="300" r="6"/><circle cx="180" cy="270" r="4"/></g>
-<path d="M120 240c-30-8-70-4-90 16 30 6 64 2 90-16z" fill="url(#cap)"/><path d="M150 210c-24-30-64-44-98-36 22 24 60 36 98 36z" fill="url(#cap)"/><path d="M190 200c4-38 34-64 70-70-8 30-34 56-70 70z" fill="url(#cap)"/><path d="M210 236c30-20 70-26 100-10-28 14-66 18-100 10z" fill="url(#cap)"/><path d="M160 196c-6-34 6-70 30-88 10 30 2 64-30 88z" fill="url(#cap)"/>
-<g stroke="#a8977f" stroke-width="2" fill="none" opacity=".8"><path d="M118 238c-24-6-50-4-70 8"/><path d="M148 208c-20-18-46-28-70-28"/><path d="M192 198c8-22 26-42 50-54"/></g>
-</svg>`;
+<img class="foto" src="fotos/hero.webp" width="921" height="768" alt="Cogumelos de chapéu castanho crescendo em cacho, com as lâminas à mostra">`;
 
 const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const hl=(s,q)=>{q=norm(q);if(!q)return esc(s);const ch=[...s],n=ch.map(norm);let out='',i=0;
@@ -183,7 +174,7 @@ const drawList=()=>{
   const q=norm(st.q.trim());
   const r=A.filter(a=>(st.tag==='Tudo'||a.g.includes(st.tag))&&(!st.onlySaved||saved.includes(a.s))&&(!q||norm(a.t+' '+a.x+' '+a.b.join(' ')).includes(q)));
   $('n').textContent=(st.onlySaved?'Na sua lista de leitura: ':'')+`${r.length} ${r.length===1?'artigo':'artigos'}`;
-  $('list').innerHTML=r.length?r.map(a=>`<div class="card"><div class="pic"><svg viewBox="0 0 160 120" aria-hidden="true">${ill[a.i]}</svg></div><div class="tx"><div class="meta"><span>${a.g.join(', ')}</span><span>${min(a)} min de leitura</span></div><h3><a href="#${a.s}">${hl(a.t,st.q.trim())}</a></h3><p>${hl(a.x,st.q.trim())}</p><button class="save" type="button" data-s="${a.s}" aria-pressed="${saved.includes(a.s)}">${saved.includes(a.s)?'Na lista':'Ler depois'}</button></div></div>`).join(''):`<div class="empty">Nenhum artigo encontrado. Tente outra palavra${st.onlySaved?' ou saia da lista de leitura':''}.</div>`;
+  $('list').innerHTML=r.length?r.map(a=>`<div class="card"><div class="pic">${pic(a)} loading="lazy"></div><div class="tx"><div class="meta"><span>${a.g.join(', ')}</span><span>${min(a)} min de leitura</span></div><h3><a href="#${a.s}">${hl(a.t,st.q.trim())}</a></h3><p>${hl(a.x,st.q.trim())}</p><button class="save" type="button" data-s="${a.s}" aria-pressed="${saved.includes(a.s)}">${saved.includes(a.s)?'Na lista':'Ler depois'}</button></div></div>`).join(''):`<div class="empty">Nenhum artigo encontrado. Tente outra palavra${st.onlySaved?' ou saia da lista de leitura':''}.</div>`;
 };
 const toggle=s=>{saved=saved.includes(s)?saved.filter(x=>x!==s):[...saved,s];persist()};
 $('q').addEventListener('input',e=>{st.q=e.target.value;drawList()});
@@ -193,7 +184,7 @@ $('savedBtn').addEventListener('click',()=>{st.onlySaved=!st.onlySaved;persist()
 
 const drawArt=a=>{
   const i=A.indexOf(a),nx=A[(i+1)%A.length];
-  $('art').innerHTML=`<a class="back" href="#">‹ Todos os artigos</a><div class="head"><div class="meta"><span>${a.g.join(', ')}</span><span>${dt(a.d)}</span><span>${min(a)} min de leitura</span></div><h1 id="artTitle" tabindex="-1">${a.t}</h1><p class="lead" style="font:20px/1.5 Newsreader,Georgia,serif">${a.x}</p><button class="save" type="button" id="sv" aria-pressed="${saved.includes(a.s)}">${saved.includes(a.s)?'Na sua lista de leitura':'Ler depois'}</button></div>
+  $('art').innerHTML=`<a class="back" href="#">‹ Todos os artigos</a><div class="head"><div class="meta"><span>${a.g.join(', ')}</span><span>${dt(a.d)}</span><span>${min(a)} min de leitura</span></div><h1 id="artTitle" tabindex="-1">${a.t}</h1><p class="lead" style="font:20px/1.5 Newsreader,Georgia,serif">${a.x}</p><button class="save" type="button" id="sv" aria-pressed="${saved.includes(a.s)}">${saved.includes(a.s)?'Na sua lista de leitura':'Ler depois'}</button></div>${pic(a)}>
   ${a.b.map(p=>`<p>${p}</p>`).join('')}<div class="box">${a.n}</div>
   <a class="next" href="#${nx.s}"><span>Próximo artigo</span><b>${nx.t}</b></a>`;
   $('sv').addEventListener('click',()=>{toggle(a.s);drawArt(a);$('sv').focus()});

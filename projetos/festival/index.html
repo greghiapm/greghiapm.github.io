@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2AlB7AQo9IgvleEfIPJtt5dOHi7UN9qA4gy+P3esmAE=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5UT7rkSw56z8JbSpI27sjVUKAl/2p1thFLQ7wr66sWs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para festival e evento com ingressos | Ponteio</title>
 <meta name="description" content="Site demonstrativo de um festival fictício de viola caipira: programação por palco, agenda pessoal e venda de ingressos.">
@@ -48,7 +48,12 @@ nav .btn{background:#fff;color:var(--red)}
 button:focus-visible,a:focus-visible{outline:3px solid #1a1f24;outline-offset:3px}
 header{position:relative;background:var(--sky);overflow:hidden;padding-bottom:0}
 header .in{position:relative;z-index:1}
-header svg{display:block;width:calc(100% + 2 * max(5vw,16px));max-width:none;height:auto;margin-top:-40px;margin-left:calc(max(5vw,16px) * -1)}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+header .foto{display:block;width:100%;height:auto;border-radius:var(--r)}
+header.band{padding-top:clamp(84px,9vw,128px)}
+#varal{position:absolute;top:0;left:0;width:100%;height:clamp(76px,8vw,116px);z-index:2;pointer-events:none}
+.chegar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.chegar .foto{display:block;width:100%;height:auto;border-radius:var(--r)}
 .when{font-weight:800;font-size:20px;margin:12px 0 18px}
 .cd{font:clamp(22px,2.6vw,30px)/1.2 "Lilita One",Impact,sans-serif;color:light-dark(#a3152a,#ffd54a)}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0}
@@ -83,7 +88,7 @@ header svg{display:block;width:calc(100% + 2 * max(5vw,16px));max-width:none;hei
 .cart .btn:disabled{opacity:.5}
 #msg{font-size:15px;min-height:1.6em;margin:0}
 .alt{background:var(--card)}
-.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,6vw,96px);margin-top:28px;max-width:980px}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,3vw,44px)}
 .info p{margin:4px 0 0;color:var(--soft)}
 footer{background:var(--red);color:#fff}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -93,7 +98,7 @@ footer small{font-size:14px}
   .sched{grid-template-columns:minmax(0,1fr)}.hrs{display:none}
   .col{height:auto;background:none;display:grid;gap:10px}
   .show{position:relative;top:auto!important;left:auto;right:auto;min-height:0!important}
-  header svg{margin-top:0}
+  header .in,.chegar{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/festival/","url":"https://greghi.dev/projetos/festival/","name":"Modelo de site para festival e evento com ingressos | Ponteio","description":"Site demonstrativo de um festival fictício de viola caipira: programação por palco, agenda pessoal e venda de ingressos.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
@@ -106,26 +111,14 @@ footer small{font-size:14px}
 </div></nav>
 
 <header id="topo" class="band"><div class="in">
-  <h1>Festival Ponteio de viola caipira</h1>
+  <div><h1>Festival Ponteio de viola caipira</h1>
   <p class="when">12 e 13 de junho de 2027, Sítio Ribeirão, Cunha (SP)</p>
-  <div class="cd" id="cd" aria-live="polite"></div>
+  <div class="cd" id="cd" aria-live="polite"></div></div>
+  <img class="foto" src="fotos/violeiro.webp" width="1024" height="853" alt="Violeiro de chapéu tocando viola, sentado ao pé de uma árvore">
 </div>
-<svg viewBox="0 0 1400 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Palco de lona vermelha entre morros, com varais de bandeirinhas e uma viola no telão">
-  <circle cx="1180" cy="150" r="70" fill="#ffd54a"/>
-  <path d="M0 260Q200 170 420 230T880 200T1400 220V430H0Z" fill="#a9d3a3"/>
-  <path d="M0 300Q260 230 520 290T1000 260T1400 300V430H0Z" fill="#6fb36b"/>
-  <path d="M0 350Q300 300 700 340T1400 330V430H0Z" fill="#3f8f4d"/>
-  <g transform="translate(560 150)">
-    <path d="M-20 200L140 20L300 200Z" fill="#b51d31"/><path d="M140 20L300 200H220Z" fill="#8f1626"/>
-    <path d="M-10 200h300v-6H-10z" fill="#fff"/>
-    <rect x="10" y="200" width="260" height="70" fill="#5b3a22"/><rect x="10" y="200" width="260" height="8" fill="#7d5233"/>
-    <rect x="70" y="105" width="140" height="80" rx="6" fill="#1a1f24"/>
-    <g transform="translate(140 145) rotate(-30)"><path d="M-14 -10c-10 0-14 6-14 12s5 8 5 10-8 4-8 12 8 12 17 12 17-4 17-12-8-10-8-12 5-4 5-10-4-12-14-12z" fill="#e88a1a"/><rect x="-3" y="-50" width="6" height="42" fill="#c86f10"/><circle cx="0" cy="8" r="4" fill="#1a1f24"/></g>
-  </g>
-  <path d="M0 120Q350 200 700 150" stroke="#1a1f24" stroke-width="2" fill="none"/>
-  <path d="M700 150Q1050 200 1400 110" stroke="#1a1f24" stroke-width="2" fill="none"/>
+<svg id="varal" viewBox="0 0 1400 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <path d="M0 8Q350 88 700 38Q1050 88 1400 -2" stroke="#1a1f24" stroke-width="2" fill="none"/>
   <g id="flags"></g>
-  <g fill="#1a1f24"><circle cx="420" cy="380" r="14"/><rect x="408" y="392" width="24" height="40" rx="10"/><circle cx="470" cy="372" r="13"/><rect x="459" y="384" width="22" height="46" rx="10"/><circle cx="900" cy="378" r="14"/><rect x="888" y="390" width="24" height="40" rx="10"/><circle cx="950" cy="384" r="12"/><rect x="940" y="395" width="20" height="36" rx="9"/><circle cx="1020" cy="374" r="13"/><rect x="1009" y="386" width="22" height="44" rx="10"/></g>
 </svg>
 </header>
 
@@ -153,17 +146,18 @@ footer small{font-size:14px}
 
 <section id="info" class="band"><div class="in">
   <h2>Como chegar e o que levar</h2>
+  <div class="chegar"><img class="foto" src="fotos/tenda.webp" width="1024" height="731" alt="Palco coberto por uma tenda branca num gramado, com público chegando" loading="lazy">
   <div class="info">
     <div><h3>De carro</h3><p>Pela SP-171, sentido Cunha. Estacionamento no sítio, R$ 30 por dia.</p></div>
     <div><h3>De van</h3><p>Saídas da rodoviária de Guaratinguetá às 12h e às 13h30, com volta à meia-noite.</p></div>
     <div><h3>Frio de serra</h3><p>À noite a temperatura cai bastante em junho. Leve agasalho e cobertor para o gramado.</p></div>
     <div><h3>Crianças</h3><p>Até 12 anos não pagam, acompanhadas. O Coreto tem oficinas de viola para elas.</p></div>
-  </div>
+  </div></div>
 </div></section>
 
 <footer class="band"><div class="in">
   <span class="logo">Ponteio</span>
-  <small>Festival fictício, criado como projeto de portfólio. Artistas, local, horários e preços são inventados. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
+  <small>Festival fictício, criado como projeto de portfólio. Artistas, local, horários e preços são inventados. <a href="../../index.html#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#festival">Créditos das fotos</a></small>
 </div></footer>
 
 <script>
@@ -172,7 +166,7 @@ const $=id=>document.getElementById(id);
 const cores=['#d7263d','#ffd54a','#2f7d4a','#2f6fb3','#e88a1a','#fff'];
 let fl='';
 const qb=(p0,p1,p2,t)=>(1-t)**2*p0+2*(1-t)*t*p1+t**2*p2;
-[[0,120,350,200,700,150],[700,150,1050,200,1400,110]].forEach((c,k)=>{for(let i=1;i<17;i++){const t=i/17,x=qb(c[0],c[2],c[4],t),y=qb(c[1],c[3],c[5],t);fl+=`<path class="flag" d="M${x-12} ${y}h24l-12 26z" fill="${cores[(i+k*3)%6]}"/>`}});
+[[0,8,350,88,700,38],[700,38,1050,88,1400,-2]].forEach((c,k)=>{for(let i=1;i<17;i++){const t=i/17,x=qb(c[0],c[2],c[4],t),y=qb(c[1],c[3],c[5],t);fl+=`<path class="flag" d="M${x-12} ${y}h24l-12 26z" fill="${cores[(i+k*3)%6]}"/>`}});
 $('flags').innerHTML=fl;
 
 // horário de Brasília (UTC−3, sem horário de verão), qualquer que seja o fuso de quem abre a página

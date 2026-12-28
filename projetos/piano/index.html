@@ -47,9 +47,13 @@ nav .links a:hover{text-decoration:underline}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,rect:focus-visible{outline:3px solid var(--felt);outline-offset:3px}
 header{background:var(--hero);color:#fff;padding-bottom:0}
-header .top{max-width:900px}
+.foto{display:block;width:100%;height:auto}
+header.band{padding-top:0}
+header .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-right:calc(-1*max(5vw,(100vw - 1240px)/2))}
+header .top>div{padding-block:32px}
+header .foto{height:100%;max-height:600px;object-fit:cover;object-position:50% 30%}
 header .lead{color:#c9c9c4}
-.kb{margin-top:32px;background:#2b0910;padding:16px 2vw 0;border-top:6px solid var(--felt)}
+.kb{background:#2b0910;padding:16px 2vw 0;border-top:6px solid var(--felt)}
 #kb{width:100%;display:block}
 #kb rect{cursor:pointer}
 .hint{color:#c9c9c4;font-size:14px;margin:10px 0 0}
@@ -91,7 +95,7 @@ select,input{font:16px Karla,sans-serif;padding:12px 14px;border-radius:var(--r)
 footer{background:var(--hero);color:#fff}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer small{font-size:14px;color:#c9c9c4}
-@media(max-width:860px){.step,.sum,.quando{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:860px){header .top{grid-template-columns:minmax(0,1fr);gap:0;margin-inline:calc(-1*max(5vw,16px))}header .top>div{padding:24px max(5vw,16px) 28px}header .foto{order:-1;height:72vw}.step,.sum,.quando{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
 </style>
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/piano/","url":"https://greghi.dev/projetos/piano/","name":"Modelo de site com agendamento online para serviços | Lá 440","description":"Site demonstrativo de um afinador de pianos fictício, com agendamento online por dia, horário e região.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
@@ -108,6 +112,7 @@ footer small{font-size:14px;color:#c9c9c4}
       <h1>Afinação de pianos na sua casa, com hora marcada</h1>
       <p class="lead">Pianos verticais e de cauda em São Paulo e Grande SP. Escolha o dia e o horário livres na agenda e receba a confirmação no WhatsApp. A visita de afinação leva cerca de 1h30.</p>
     </div>
+    <img class="foto" src="fotos/afinador.webp" width="1024" height="890" alt="Afinador de camisa escura ajustando as cravelhas de um piano vertical aberto">
   </div>
   <div class="kb">
     <svg id="kb" viewBox="0 0 1050 230" role="group" aria-label="Teclado de duas oitavas: toque as teclas para ouvir"></svg>
@@ -144,6 +149,7 @@ footer small{font-size:14px;color:#c9c9c4}
 <section id="quando" class="band"><div class="in quando"><div>
   <h2>Quando o piano pede afinação</h2>
   <p class="lead">A afinação se perde com o tempo e, mais rápido, com a mudança de umidade, que faz o tampo harmônico inchar e encolher.</p>
+  <img class="foto" src="fotos/cordas.webp" width="1024" height="731" alt="Cordas e abafadores dentro de um piano de cauda" loading="lazy" style="margin-top:28px">
   </div>
   <dl class="when">
     <dt>Uma ou duas vezes por ano</dt><dd>Para pianos tocados com frequência. Em casa de uso leve, uma vez por ano costuma bastar.</dd>
@@ -155,7 +161,7 @@ footer small{font-size:14px;color:#c9c9c4}
 
 <footer class="band"><div class="in">
   <span class="logo">Lá <span>440</span></span>
-  <small>Serviço fictício, criado como projeto de portfólio. Preços e horários são exemplos. (11) 5555-0440. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
+  <small>Serviço fictício, criado como projeto de portfólio. Preços e horários são exemplos. (11) 5555-0440. <a href="../../index.html#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#piano">Créditos das fotos</a></small>
 </div></footer>
 
 <script>

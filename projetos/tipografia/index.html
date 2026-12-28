@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-P3XbeegoC1L8qvpsPmUanEthT6z5gQJKiBNWg/iW5g8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-OkS53+/Ugs9DiRjKjtQUKKAomTL8NfnIHPmkN5VBFYs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para gráfica e produtos personalizados | Prensa</title>
 <meta name="description" content="Site demonstrativo de uma oficina fictícia de letterpress: digite o texto, veja a prova impressa e calcule o orçamento.">
@@ -68,9 +68,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .blk.sp{width:18px;background:#8f5f30;box-shadow:none}
 .cap{font-size:14px;color:#d6ddff;margin:-12px 0 0}
 .alt{background:var(--card)}
+.foto{display:block;width:100%;height:auto}
+.acv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:stretch}
+.acv .foto{height:100%;object-fit:cover}
+.ofi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .spec{border-top:2px solid var(--ink);margin-top:28px}
 .spec div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
-.spec p{margin:0;font-size:clamp(32px,6vw,64px);line-height:1.1;overflow-wrap:anywhere}
+.spec p{margin:0;font-size:clamp(32px,4.6vw,56px);line-height:1.1;overflow-wrap:anywhere}
 .spec small{color:var(--soft);font-size:14px;text-align:right}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .calc{display:grid;gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,30px)}
@@ -79,8 +83,7 @@ input[type=range]{padding:0;accent-color:var(--red);border:0;background:none}
 .sum b{font:clamp(34px,4.5vw,50px) "Alfa Slab One",Georgia,serif;color:var(--red)}
 .sum span{color:var(--soft);font-size:15px}
 .flow{margin-top:28px;border-top:2px solid var(--ink)}
-.flow div{display:grid;grid-template-columns:44px minmax(7.5em,.7fr) minmax(0,1.4fr);gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.flow svg{width:44px;height:44px}
+.flow div{display:grid;grid-template-columns:minmax(7.5em,.7fr) minmax(0,1.4fr);gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .flow h3{font-size:19px}
 .flow p{margin:0;color:var(--soft);font-size:15px}
 .oficinas{margin-top:28px;border-top:2px solid var(--ink)}
@@ -94,8 +97,8 @@ input[type=range]{padding:0;accent-color:var(--red);border:0;background:none}
 footer{background:var(--cob);color:#fff}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer small{font-size:14px;color:#d6ddff}
-@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.of{grid-template-columns:minmax(0,1fr);gap:14px}.of button{justify-self:start}}
-@media(max-width:560px){.flow div{grid-template-columns:44px minmax(0,1fr)}.flow p{grid-column:2;margin-top:-12px}}
+@media(max-width:860px){.acv .foto{height:64vw}.hero,.two,.acv,.ofi{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.of{grid-template-columns:minmax(0,1fr);gap:14px}.of button{justify-self:start}}
+@media(max-width:560px){.flow div{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/tipografia/","url":"https://greghi.dev/projetos/tipografia/","name":"Modelo de site para gráfica e produtos personalizados | Prensa","description":"Site demonstrativo de uma oficina fictícia de letterpress: digite o texto, veja a prova impressa e calcule o orçamento.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
@@ -125,16 +128,17 @@ footer small{font-size:14px;color:#d6ddff}
   </div>
 </div></header>
 
-<section id="acervo" class="band"><div class="in">
+<section id="acervo" class="band"><div class="in acv"><img class="foto" src="fotos/tipos.webp" width="691" height="768" alt="Letras de madeira gastas pelo uso, encaixadas umas nas outras" loading="lazy"><div>
   <h2>O acervo de tipos</h2>
   <p class="lead">Quatro famílias de madeira, compradas de gráficas que fecharam no interior de São Paulo e de Minas. Cada caixa tem um número limitado de cada letra, por isso um texto muito longo às vezes pede outra família.</p>
-  <div class="spec" id="spec"></div>
+  <div class="spec" id="spec"></div></div>
 </div></section>
 
 <section id="orcamento" class="band alt"><div class="in two">
   <div>
     <h2>Quanto custa imprimir</h2>
     <p class="lead">A composição é feita uma vez, por isso o preço por unidade cai conforme a tiragem cresce. Cada cor a mais é uma nova passada na prensa.</p>
+    <img class="foto" src="fotos/prensa.webp" width="1024" height="683" alt="Rolos e mesa de uma prensa tipográfica, com a forma travada no centro" loading="lazy" style="margin-top:24px">
     <div class="flow" id="flow"></div>
   </div>
   <div class="calc">
@@ -146,15 +150,16 @@ footer small{font-size:14px;color:#d6ddff}
 </div></section>
 
 <section id="oficinas" class="band"><div class="in">
-  <h2>Oficinas de sábado</h2>
-  <p class="lead">Quatro horas na bancada: você compõe, trava, entinta e imprime um cartaz seu, e leva dez cópias para casa. Oito pessoas por turma, R$ 320 com material.</p>
+  <div class="ofi"><div><h2>Oficinas de sábado</h2>
+  <p class="lead">Quatro horas na bancada: você compõe, trava, entinta e imprime um cartaz seu, e leva dez cópias para casa. Oito pessoas por turma, R$ 320 com material.</p></div>
+  <img class="foto" src="fotos/componedor.webp" width="1024" height="683" alt="Mão segurando um componedor com uma linha de tipos, em frente às gavetas de letras" loading="lazy"></div>
   <div class="oficinas" id="ofs"></div>
   <p id="ofmsg" role="status"></p>
 </div></section>
 
 <footer class="band"><div class="in">
   <span class="logo"><i>P</i>Prensa</span>
-  <small>Oficina fictícia, criada como projeto de portfólio. Preços, datas e vagas são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
+  <small>Oficina fictícia, criada como projeto de portfólio. Preços, datas e vagas são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#tipografia">Créditos das fotos</a></small>
 </div></footer>
 
 <script>
@@ -188,15 +193,8 @@ draw();
 
 $('spec').innerHTML=fams.map(f=>`<div><p style="font-family:${f.f.replace(/"/g,"'")}">${f.n}</p><small>${f.q}</small></div>`).join('');
 
-const ico={
-  comp:'<path d="M6 30h32v8H6z" fill="var(--red)"/><path d="M9 14h7v16H9zM18 10h7v20h-7zM27 16h7v14h-7z" fill="currentColor"/>',
-  trav:'<rect x="5" y="7" width="34" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 14h20v16H12z" fill="var(--red)"/>',
-  tint:'<circle cx="22" cy="22" r="14" fill="var(--red)"/><path d="M4 22h36" stroke="currentColor" stroke-width="4"/>',
-  impr:'<path d="M6 34h32" stroke="currentColor" stroke-width="4"/><path d="M10 8h24v10H10z" fill="currentColor"/><path d="M22 18v10" stroke="currentColor" stroke-width="4"/><path d="M12 28h20v4H12z" fill="var(--red)"/>',
-  sec:'<path d="M4 12h36" stroke="currentColor" stroke-width="3"/><path d="M10 12h10v22H10zM26 12h10v18H26z" fill="var(--red)"/>',
-};
 const etapas=[['comp','Composição','Letra a letra no componedor, com os espaços em chumbo.'],['trav','Travamento','A forma vai para a rama e é presa com cunhas.'],['tint','Entintagem','Os rolos espalham a tinta, misturada na hora.'],['impr','Impressão','Uma folha por vez, uma cor por passada.'],['sec','Secagem','Dois dias no varal antes do corte.']];
-$('flow').innerHTML=etapas.map(e=>`<div><svg viewBox="0 0 44 44" aria-hidden="true">${ico[e[0]]}</svg><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('');
+$('flow').innerHTML=etapas.map(e=>`<div><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('');
 
 const prods=[{n:'Convite 15 × 21 cm',u:8.5,c:420,d:12},{n:'Cartão de visita',u:1.9,c:260,d:7},{n:'Cartaz 33 × 48 cm',u:24,c:380,d:10}];
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});

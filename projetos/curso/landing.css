@@ -29,11 +29,12 @@
 .professora{background:var(--card2)}
 .prof-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 .prof-grid>div{display:grid;gap:16px}
-.prof-ilu{width:100%;max-width:420px}
+.prof-ilu{display:block;width:100%;height:auto}
 .pinturas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin:28px 0 0;padding:0;list-style:none}
 .pinturas li{display:grid;gap:10px;align-content:start}
 .pinturas li:first-child{grid-column:span 2;grid-row:span 2}
-.pinturas svg{display:block;width:100%;height:auto;background:#fffaf1;border:1px solid var(--linha)}
+.pinturas img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.nota-pint{margin-top:22px;color:var(--suave);font-size:15px}
 .pinturas span{color:var(--suave);font-size:15px}
 .pinturas b{display:block;color:var(--tinta);font:600 18px/1.25 Fraunces,serif}
 .pinturas li:first-child b{font-size:24px}

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-uo0U/PmZF+VjLf3y7q6dFooZ1ORwKZnTwfbvSBZdcT8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-C4YDFktOnp1rLHXNTMvhVy+5u2muk11oWHs/Li0RxUw=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de área do cliente para assistência técnica | Ponteiro</title>
 <meta name="description" content="Área do cliente de uma relojoaria fictícia: acompanhamento do conserto e aprovação do orçamento item a item.">
@@ -47,13 +47,12 @@ nav .links a:hover{color:var(--blue)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
-#mv{width:100%;max-width:520px;display:block;margin-inline:auto}
-.spin{transform-box:fill-box;transform-origin:center;animation:sp var(--t,20s) linear infinite}
-.rev{animation-direction:reverse}
-.bal{transform-box:fill-box;transform-origin:center;animation:bal .5s ease-in-out infinite alternate}
-@keyframes sp{to{transform:rotate(360deg)}}
-@keyframes bal{from{transform:rotate(-110deg)}to{transform:rotate(110deg)}}
-@media(prefers-reduced-motion:reduce){.spin,.bal{animation:none}}
+.hero.in{max-width:none;padding-right:max(5vw,calc((100vw - 1240px)/2))}
+#topo.band{padding:0}
+#topo .foto{display:block;width:100%;height:100%;min-height:600px;object-fit:cover;align-self:stretch}
+#topo .hero>div{padding-block:clamp(32px,4vw,64px)}
+.svcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);align-items:start}
+.svcs .foto{display:block;width:100%;height:auto}
 .find{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
 .find input{flex:1 1 200px;font:600 18px Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:12px 16px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
 .ex{font-size:14px;color:var(--soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -96,7 +95,7 @@ ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .mbar{position:absolute;top:6px;bottom:6px;background:var(--blue);border-radius:2px}
 .mrow b{text-align:right}
 .legend{font-size:14px;color:var(--soft);margin-top:10px}
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,6vw,96px);margin-top:32px}
+.svc{display:grid;gap:22px;margin-top:20px}
 .svc .ln{display:flex;gap:10px;align-items:baseline}
 .svc .ln::before{content:"";order:1;flex:1;min-width:16px;border-bottom:2px dotted var(--soft)}
 .svc b{order:2;font-weight:600;white-space:nowrap}
@@ -106,7 +105,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;al
 footer small{font-size:14px;opacity:.8}
 [hidden]{display:none!important}
 @media(max-width:480px){.svc h3{font-size:19px}.svc b{font-size:15px}.svc .ln::before{min-width:8px}}
-@media(max-width:860px){.hero,.two,.svc{grid-template-columns:minmax(0,1fr)}#mv{max-width:340px}nav .links{display:none}.mrow{grid-template-columns:minmax(0,1fr) 4em}.mrow .axisz{grid-column:1/-1;grid-row:2}}
+@media(max-width:860px){.hero,.two,.svc{grid-template-columns:minmax(0,1fr)}#topo .hero{padding:0}#topo .hero>div{padding:28px max(5vw,16px) 40px}#topo .foto{min-height:0;height:62vw}.svcs{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.mrow{grid-template-columns:minmax(0,1fr) 4em}.mrow .axisz{grid-column:1/-1;grid-row:2}}
 </style>
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/relojoaria/","url":"https://greghi.dev/projetos/relojoaria/","name":"Modelo de área do cliente para assistência técnica | Ponteiro","description":"Área do cliente de uma relojoaria fictícia: acompanhamento do conserto e aprovação do orçamento item a item.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
@@ -117,7 +116,7 @@ footer small{font-size:14px;opacity:.8}
 </div></nav>
 
 <header id="topo" class="band"><div class="in hero">
-  <svg id="mv" viewBox="0 0 400 400" role="img" aria-label="Movimento mecânico de relógio com engrenagens e balanço em funcionamento"></svg>
+  <img class="foto" src="fotos/engrenagens.webp" width="615" height="769" alt="Engrenagens de latão de um relógio desmontadas sobre a bancada">
   <div>
     <h1>Acompanhe o conserto do seu relógio</h1>
     <p class="lead">Digite o código que está no recibo da ordem de serviço.</p>
@@ -151,44 +150,25 @@ footer small{font-size:14px;opacity:.8}
   <p class="legend">Segundos por dia em cada posição. A faixa verde é a nossa meta para um relógio mecânico antigo depois da revisão: até 8 segundos para mais ou para menos.</p>
 </div></section>
 
-<section id="servicos" class="band alt"><div class="in">
-  <h2>Serviços</h2>
+<section id="servicos" class="band alt"><div class="in svcs">
+  <img class="foto" src="fotos/bolso.webp" width="1023" height="682" alt="Relógio de bolso com tampa vermelha e corrente de latão sobre madeira" loading="lazy">
+  <div><h2>Serviços</h2>
   <div class="svc">
     <div><div class="ln"><h3>Revisão de mecânico</h3><b>a partir de R$ 650</b></div><p>Desmontagem, limpeza, lubrificação e regulagem.</p></div>
     <div><div class="ln"><h3>Bateria e vedação</h3><b>a partir de R$ 90</b></div><p>Troca com teste de estanqueidade na hora.</p></div>
     <div><div class="ln"><h3>Vidro de safira</h3><b>a partir de R$ 380</b></div><p>Cortado na medida da caixa original.</p></div>
     <div><div class="ln"><h3>Relógio de bolso</h3><b>sob avaliação</b></div><p>Peças feitas à mão quando não existem mais.</p></div>
-  </div>
+  </div></div>
 </div></section>
 
 <footer class="band"><div class="in">
   <span class="logo">Ponteiro</span>
-  <small>Relojoaria fictícia, criada como projeto de portfólio. Ordens, valores e testes são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
+  <small>Relojoaria fictícia, criada como projeto de portfólio. Ordens, valores e testes são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#relojoaria">Créditos das fotos</a></small>
 </div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const gear=(r,n,fill)=>{let d='';const ri=r-r*0.12;for(let i=0;i<n;i++){const a=i/n*2*Math.PI,s=Math.PI/n*.5;const pts=[[ri,a-s*1.4],[r,a-s*.7],[r,a+s*.7],[ri,a+s*1.4]];pts.forEach(([R,A],j)=>{d+=(i===0&&j===0?'M':'L')+(R*Math.cos(A)).toFixed(1)+' '+(R*Math.sin(A)).toFixed(1)})}return`<path d="${d}Z" fill="${fill}"/>`};
-const wheel=(x,y,r,n,t,rev,sp)=>`<g transform="translate(${x} ${y})"><g class="spin${rev?' rev':''}" style="--t:${t}s">${gear(r,n,'#c9a14a')}<circle r="${r*.78}" fill="#b08a36"/>${sp?Array.from({length:4},(_,i)=>`<rect x="-3" y="${-r*.72}" width="6" height="${r*1.44}" fill="#c9a14a" transform="rotate(${i*45})"/>`).join(''):''}<circle r="${r*.22}" fill="#c9a14a"/></g><circle r="5" fill="#c2185b"/><circle r="2" fill="#f7a8c4"/></g>`;
-$('mv').innerHTML=`
-<circle cx="200" cy="200" r="196" fill="#8a8f99"/><circle cx="200" cy="200" r="186" fill="#d8dbe0"/><circle cx="200" cy="200" r="172" fill="#9da3ad"/>
-<defs><clipPath id="mc"><circle cx="200" cy="200" r="168"/></clipPath></defs><circle cx="200" cy="200" r="168" fill="#c3c8cf"/>
-<g stroke="#b3b8c0" stroke-width="2" opacity=".8" clip-path="url(#mc)">${Array.from({length:18},(_,i)=>`<path d="M${40+i*18} 60Q${200} ${200} ${40+i*18} 340" fill="none"/>`).join('')}</g>
-${wheel(150,160,62,60,40,0,1)}
-${wheel(250,150,38,40,26,1,1)}
-${wheel(240,245,30,30,14,0,1)}
-${wheel(175,270,22,24,8,1,0)}
-<path d="M60 120Q120 70 200 74L300 92Q330 110 322 140L260 120Q200 106 120 140Z" fill="#aeb4bc" stroke="#8a8f99" stroke-width="2"/>
-<g transform="translate(285 285)">
-  <circle r="46" fill="#aeb4bc" stroke="#8a8f99" stroke-width="2"/>
-  <g class="bal"><circle r="38" fill="none" stroke="#c9a14a" stroke-width="7"/><path d="M-38 0H38M0 -38V38" stroke="#c9a14a" stroke-width="4"/><circle r="38" fill="none" stroke="#9a7428" stroke-width="1.5"/></g>
-  <path d="M0 0m3 0a3 3 0 1 1-6 0a6 6 0 1 1 12 0a9 9 0 1 1-18 0a12 12 0 1 1 24 0a15 15 0 1 1-30 0" fill="none" stroke="#2346c8" stroke-width="1.4"/>
-  <circle r="5" fill="#c2185b"/>
-</g>
-<g fill="#5b616b">${[[70,200],[330,200],[200,40],[110,320],[120,90],[300,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8"/><path d="M${x-6} ${y}h12" stroke="#c3c8cf" stroke-width="2.5"/>`).join('')}</g>
-<g fill="#c2185b">${[[90,240],[330,160],[150,95]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5"/>`).join('')}</g>
-<text x="200" y="372" text-anchor="middle" font-family="Jost,sans-serif" font-size="14" fill="#5b616b">21 rubis</text>`;
 
 const ETAPAS=[['rec','Recebido','Relógio fotografado e lacrado'],['diag','Diagnóstico','Aberto na bancada e avaliado'],['aprov','Aguardando aprovação','O orçamento está logo abaixo'],['rev','Em revisão','Desmontagem, limpeza e montagem'],['teste','Teste de marcha','Cinco posições, durante três dias'],['pronto','Pronto para retirada','Rua Augusta, 1500, de terça a sábado']];
 const OS={

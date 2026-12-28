@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4JDURwy0qwUkyv6Eg66sdN+6NOQdLUDAnTa0Jg+BI1U=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-ImKC1ne3J4NQuejR6UATpOyWxU/CEZh04/EH6v6yiFM=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4JDURwy0qwUkyv6Eg66sdN+6NOQdLUDAnTa0Jg+BI1U=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-FhZQIiXGbRbf13hZcTn5ZvV3M8zrrfJsVA5Wcqnh22M=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para bar com agenda da semana | Jatobá Bar e Quintal</title>
@@ -44,9 +44,10 @@ a{color:inherit}
 .botao[aria-pressed=true]{background:var(--az);color:var(--am)}
 .fio{background:none;border:0;padding:8px 0;font:600 15px Archivo,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
-.hoje{padding-block:clamp(20px,4vw,48px) clamp(36px,6vw,80px)}
+.hoje{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;padding-block:clamp(8px,2vw,20px) clamp(32px,5vw,64px)}
+.hoje img{display:block;width:calc(100% + max(4vw,16px,(100vw - 1180px)/2 + 4vw));max-width:none;height:clamp(420px,46vw,620px);object-fit:cover}
 .hoje .quando{font-weight:600;font-size:clamp(18px,2vw,24px)}
-.hoje h1{font-size:clamp(60px,12.5vw,190px);margin:6px 0 14px;max-width:11ch}
+.hoje h1{font-size:clamp(60px,10vw,146px);margin:6px 0 14px;max-width:11ch}
 .hoje .como{font-size:clamp(19px,2.2vw,27px);font-weight:500;max-width:36ch}
 
 .barra{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding-block:16px;border-top:4px solid var(--az)}
@@ -92,6 +93,8 @@ dialog .erro{color:var(--rs);font-weight:600;min-height:1.5em;font-size:15px}
 #recado:empty{display:none}
 
 @media(max-width:760px){
+  .hoje{grid-template-columns:minmax(0,1fr)}
+  .hoje img{height:64vw;width:calc(100% + 2*max(4vw,16px));margin-left:calc(-1*max(4vw,16px))}
   .dia{grid-template-columns:minmax(0,1fr)}
   .pe{grid-template-columns:minmax(0,1fr)}
   .marca small,.topo .botao:not(.cheio){display:none}
@@ -114,10 +117,11 @@ dialog .erro{color:var(--rs);font-weight:600;min-height:1.5em;font-size:15px}
     <a class="botao cheio" href="#reservas">Reservar mesa</a>
   </nav>
 
-  <header class="hoje" aria-live="polite">
+  <header class="hoje"><div aria-live="polite">
     <p class="quando" id="h-quando"></p>
     <h1 class="cartaz" id="h-titulo"></h1>
-    <p class="como" id="h-como"></p>
+    <p class="como" id="h-como"></p></div>
+    <img class="foto" src="fotos/chope.webp" width="645" height="679" alt="Torneiras de chope no balcão do bar, em azul e amarelo">
   </header>
 
   <main id="semana">
@@ -142,7 +146,7 @@ dialog .erro{color:var(--rs);font-weight:600;min-height:1.5em;font-size:15px}
       <div><h2>Onde</h2><p>Rua do Jatobá, 27 (endereço de exemplo). Tem quintal coberto e entrada sem degrau.</p></div>
       <div><h2>Quando</h2><p>Terça a sexta, a partir das 18h. Sábado e domingo, a partir do meio-dia. Segunda o bar descansa.</p></div>
     </div>
-    <p class="fim"><button type="button" class="fio" id="abrir-dono">Entrar como dono (demonstração)</button> Projeto demonstrativo de portfólio. <a href="../../index.html#projetos">Voltar ao portfólio</a></p>
+    <p class="fim"><button type="button" class="fio" id="abrir-dono">Entrar como dono (demonstração)</button> Projeto demonstrativo de portfólio. <a href="../../index.html#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#agenda">Créditos das fotos</a></p>
   </footer>
 </div>
 

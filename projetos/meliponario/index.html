@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1Maw3quSmjIGFzls+Ag7XerKkxG/wuGLRP/0LDB5rhk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-VkrCqujKn4dFLGbTT52pA1er4HtprjrW1G8JennMBMU=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de loja virtual de mel e produtos artesanais | Guaraipo</title>
 <meta name="description" content="Loja fictícia de mel de abelhas sem ferrão, com perfil de sabor de cada mel, sacola e calendário de colheita.">
@@ -47,11 +47,14 @@ nav .links a:hover{color:var(--mel)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--flor);outline-offset:3px}
 header{background:var(--mata);color:var(--on)}
 header .lead{color:#cfe2cf}
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:24px}
-#shelf{width:100%;display:block}
-#shelf .jar{cursor:pointer}
-#shelf .jar:focus-visible{outline:none}
-#shelf .jar:focus-visible .glass,#shelf .jar.sel .glass{stroke:var(--mel);stroke-width:5}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:24px}
+#shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px clamp(12px,2vw,24px)}
+.jar{grid-column:span 2;border:0;padding:0;background:none;color:inherit;font:clamp(17px,1.8vw,22px)/1.2 "DM Serif Display",Georgia,serif;cursor:pointer;display:grid;gap:8px;justify-items:center}
+.jar:nth-child(4){grid-column:2/span 2}
+.jar img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:4px solid transparent;background:#3b2412}
+.jar[aria-pressed=true] img{border-color:var(--mel)}
+.jar[aria-pressed=true]{color:var(--mel)}
+.foto{display:block;width:100%;height:auto;border-radius:var(--r);margin-top:24px}
 .det{display:grid;gap:14px}
 .det i{font-size:15px;color:#cfe2cf}
 .det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
@@ -111,9 +114,9 @@ footer small{font-size:14px;color:#cfe2cf}
 
 <header id="topo" class="band"><div class="in">
   <h1>Mel de abelhas nativas sem ferrão, colhido pote por pote</h1>
-  <p class="lead">Cinco espécies da Mata Atlântica criadas no Sul de Minas. Toque num pote da prateleira para conhecer o mel.</p>
+  <p class="lead">Cinco espécies da Mata Atlântica criadas no Sul de Minas. Toque num pote para conhecer o mel.</p>
   <div class="hero">
-    <svg id="shelf" viewBox="0 0 620 380" role="group" aria-label="Prateleira com cinco potes de mel"></svg>
+    <div id="shelf" role="group" aria-label="Cinco potes de mel, vistos de cima"></div>
     <div class="det" id="det" aria-live="polite"></div>
   </div>
 </div></header>
@@ -143,6 +146,7 @@ footer small{font-size:14px;color:#cfe2cf}
   <div>
     <h2>Adote uma caixa</h2>
     <p class="lead">Uma colônia ganha o seu nome e você acompanha a vida dela pelo ano: fotos da divisão, da colheita e um convite para abrir a caixa com a gente no meliponário.</p>
+    <img class="foto" src="fotos/flor.webp" width="1024" height="683" alt="Flores amarelas do campo, com um inseto pousado" loading="lazy">
   </div>
   <div>
     <div class="placa">Aqui mora a colônia de Helena<small>Caixa de jataí, meliponário Guaraipo</small></div>
@@ -154,7 +158,7 @@ footer small{font-size:14px;color:#cfe2cf}
 
 <footer class="band"><div class="in">
   <span class="logo">Guaraipo</span>
-  <small>Meliponário fictício, criado como projeto de portfólio. Preços, sabores e calendário são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
+  <small>Meliponário fictício, criado como projeto de portfólio. Preços, sabores e calendário são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#meliponario">Créditos das fotos</a></small>
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dt"><div class="dlg">
@@ -180,32 +184,10 @@ const $=id=>document.getElementById(id);
 let sel='jat';const bag={};
 
 const shelf=$('shelf');
-const jar=(m,i)=>{
-  const x=20+i*120,h=[190,170,200,160,180][i],y=300-h,w=96;
-  return`<g class="jar${m.id===sel?' sel':''}" data-id="${m.id}" tabindex="0" role="button" aria-label="Mel de ${m.n}">
-  <ellipse cx="${x+w/2+10}" cy="304" rx="${w/2+4}" ry="8" fill="#000" opacity=".25"/>
-  <rect class="glass" x="${x}" y="${y}" width="${w}" height="${h}" rx="20" fill="#e9f3ff" fill-opacity=".18" stroke="#e9f3ff" stroke-opacity=".7" stroke-width="3"/>
-  <rect x="${x+6}" y="${y+26}" width="${w-12}" height="${h-32}" rx="15" fill="${m.c}"/>
-  <rect x="${x+6}" y="${y+26}" width="${w-12}" height="10" rx="5" fill="#fff" opacity=".35"/>
-  <rect x="${x+14}" y="${y+34}" width="9" height="${h-52}" rx="4.5" fill="#fff" opacity=".45"/>
-  <rect x="${x+w-22}" y="${y+40}" width="6" height="${h-64}" rx="3" fill="#000" opacity=".12"/>
-  <rect x="${x+4}" y="${y-22}" width="${w-8}" height="26" rx="5" fill="#2c2318"/>
-  <rect x="${x+4}" y="${y-22}" width="${w-8}" height="7" rx="3" fill="#5b4a35"/>
-  <rect x="${x+12}" y="${y+h/2-6}" width="${w-24}" height="52" rx="4" fill="#fbf8ef"/>
-  <text x="${x+w/2}" y="${y+h/2+16}" text-anchor="middle" font-family="DM Serif Display,Georgia,serif" font-size="14" fill="#16301d">${m.n.split('-')[0]}</text>
-  <text x="${x+w/2}" y="${y+h/2+36}" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-size="12" fill="#4f6a55">150 g</text></g>`;
-};
-const drawShelf=()=>{shelf.innerHTML=`
-  <path d="M10 40q40-30 80 0" stroke="#3f7a4a" stroke-width="5" fill="none"/>
-  <path d="M560 30c20 10 40 40 30 70" stroke="#3f7a4a" stroke-width="5" fill="none"/>
-  <ellipse cx="596" cy="96" rx="9" ry="14" fill="#3f7a4a" transform="rotate(-20 596 96)"/>
-  <ellipse cx="574" cy="54" rx="9" ry="14" fill="#4f8f58" transform="rotate(40 574 54)"/>
-  <circle cx="44" cy="30" r="7" fill="#e8578f"/><circle cx="74" cy="22" r="5" fill="#e8578f"/>
-  ${meis.map(jar).join('')}
-  <rect x="0" y="300" width="620" height="22" rx="4" fill="#8a5a2e"/>
-  <rect x="0" y="300" width="620" height="5" fill="#b07a44"/>
-  <rect x="0" y="322" width="620" height="10" fill="#5e3c1d"/>
-  <rect x="40" y="332" width="16" height="44" fill="#5e3c1d"/><rect x="564" y="332" width="16" height="44" fill="#5e3c1d"/>`};
+// A mesma foto de um pote aberto, com o tom do mel de cada espécie.
+const tom={jat:'brightness(1.15) saturate(1.7)',man:'saturate(2.1) hue-rotate(-4deg)',gua:'brightness(.78) saturate(2.3) hue-rotate(-10deg)',mdg:'brightness(.52) saturate(2) hue-rotate(-16deg)',mir:'brightness(1.32) saturate(1.05) hue-rotate(6deg)'};
+const jar=m=>`<button class="jar" type="button" data-id="${m.id}" aria-pressed="${m.id===sel}"><img src="fotos/pote.webp" width="600" height="600" alt="" style="filter:${tom[m.id]}">${m.n}</button>`;
+const drawShelf=()=>{shelf.innerHTML=meis.map(jar).join('')};
 
 const det=$('det');
 const drawDet=()=>{
@@ -219,7 +201,6 @@ const choose=id=>{sel=id;drawShelf();drawDet();shelf.querySelector(`[data-id="${
 shelf.addEventListener('click',e=>{const g=e.target.closest('.jar');if(g)choose(g.dataset.id)});
 shelf.addEventListener('keydown',e=>{const g=e.target.closest('.jar');if(!g)return;
   const i=meis.findIndex(m=>m.id===g.dataset.id);
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(g.dataset.id)}
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(meis[(i+(e.key==='ArrowRight'?1:4))%5].id)}});
 drawShelf();drawDet();
 
@@ -227,7 +208,7 @@ const dlg=$('dlg'),bagBtn=$('bag');
 const drawBag=()=>{
   const ids=Object.keys(bag).filter(k=>bag[k]>0),n=ids.reduce((s,k)=>s+bag[k],0);
   bagBtn.textContent=`Sacola (${n})`;
-  $('items').innerHTML=ids.length?ids.map(k=>{const m=meis.find(x=>x.id===k);return`<div class="li"><span><b>${m.n}</b><br><small>${brl(m.p)} cada</small></span><span class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Tirar um pote de ${m.n}">−</button><b>${bag[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="Pôr mais um pote de ${m.n}">+</button></span></div>`}).join(''):'<p class="lead" style="margin:0">A sacola está vazia. Escolha um pote na prateleira.</p>';
+  $('items').innerHTML=ids.length?ids.map(k=>{const m=meis.find(x=>x.id===k);return`<div class="li"><span><b>${m.n}</b><br><small>${brl(m.p)} cada</small></span><span class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Tirar um pote de ${m.n}">−</button><b>${bag[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="Pôr mais um pote de ${m.n}">+</button></span></div>`}).join(''):'<p class="lead" style="margin:0">A sacola está vazia. Escolha um dos potes.</p>';
   $('tt').textContent=brl(ids.reduce((s,k)=>s+bag[k]*meis.find(x=>x.id===k).p,0));
 };
 det.addEventListener('click',e=>{if(e.target.id!=='add')return;bag[sel]=(bag[sel]||0)+1;drawBag();e.target.textContent='Mais um na sacola'});
