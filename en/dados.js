@@ -67,7 +67,7 @@ const DADOS = {
         tipo: "Business and professional websites",
         texto: "People looking for you understand what you do, see examples of your work and message you on WhatsApp with one tap.",
         para: "law, accounting, architecture, construction, real estate, service providers",
-        modelos: ["Morada Serra", "Queiroga & Amarante", "Jatobá Bar e Quintal", "Oficina Ladrilho", "Tribuna", "Micélio"],
+        modelos: ["Morada Serra", "Queiroga & Amarante", "Vão Livre", "Jatobá Bar e Quintal", "Oficina Ladrilho", "Tribuna", "Micélio"],
       },
       {
         titulo: "Promote a course, an event or an offer",
@@ -197,6 +197,16 @@ const DADOS = {
       demo: "../projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
       imagem: "../assets/modelos/energia-solar.jpg",
+    },
+    {
+      titulo: "Vão Livre · Architecture firm website",
+      modelo: "architecture firm website",
+      descricao:
+        "Each project shows what the client asked for and what was done, and visitors put together a quote request for WhatsApp. Fictional firm, site in Portuguese.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
+      demo: "../projetos/arquitetura/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/arquitetura",
+      imagem: "../assets/modelos/arquitetura.jpg",
     },
     {
       titulo: "Queiroga & Amarante · Law firm website",
