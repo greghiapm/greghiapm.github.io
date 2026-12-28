@@ -31,9 +31,10 @@ const DADOS = {
   // Site types: the buttons that filter the models. "modelos" uses the project name (before " · ").
   ofertas: {
     titulo: "What does your website need to do?",
-    intro: "Pick a type to see only its models. The businesses are fictional, made for you to try.",
+    intro: "Tap what you need to see only the right models. The businesses are fictional, made for you to try.",
     para: "For",
-    escolha: "Choose your model",
+    contagem: "Showing {n} of {total} models",
+    limpar: "Clear filter",
 
     itens: [
       {

@@ -35,9 +35,10 @@ const DADOS = {
   // todo projeto com "modelo" precisa estar em um tipo, e em um só.
   ofertas: {
     titulo: "O que o seu site precisa resolver?",
-    intro: "Escolha um tipo para ver só os modelos dele. Os negócios são fictícios, criados para você testar.",
+    intro: "Toque no que você precisa e veja só os modelos certos. Os negócios são fictícios, criados para você testar.",
     para: "Para",
-    escolha: "Escolha o seu modelo",
+    contagem: "Mostrando {n} de {total} modelos",
+    limpar: "Limpar filtro",
 
     itens: [
       {

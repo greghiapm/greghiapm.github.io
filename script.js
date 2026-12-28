@@ -38,17 +38,35 @@ function interacoes() {
 // Botões de tipo: mostram só os modelos daquele tipo; clicar de novo volta para todos.
 // Sem filtro, aparecem os 9 primeiros (style.css) até a pessoa pedir todos.
 function filtro() {
-  const lista = $("listaProjetos"), botoes = [...$("tipos").children], textos = [...$("tipoTextos").children];
+  const lista = $("listaProjetos"), botoes = [...$("tipos").children], textos = [...document.querySelectorAll(".tipo-texto")];
   const filtrar = (tipo) => {
     lista.classList.toggle("filtrada", tipo !== null);
     [...lista.children].forEach((c) => c.classList.toggle("fora", tipo !== null && c.dataset.tipo !== tipo));
     botoes.forEach((b) => b.setAttribute("aria-pressed", b.dataset.tipo === tipo));
-    textos.forEach((t) => t.classList.toggle("ativo", (t.dataset.tipo ?? null) === tipo));
+    textos.forEach((t) => t.classList.toggle("ativo", t.dataset.tipo === tipo));
     $("verTodos").hidden = tipo === null && lista.classList.contains("todos");
+    $("limpar").hidden = tipo === null;
+    const visiveis = [...lista.children].filter((c) => c.offsetParent).length;
+    $("contagem").textContent = $("contagem").dataset.texto.replace("{n}", visiveis);
+  };
+  // Depois de filtrar, os modelos precisam estar à vista. Se couber, a tela para no título, com os botões
+  // e os modelos juntos; no celular, vai direto para o resultado.
+  const mostrar = () => {
+    const topo = $("tipos").parentElement.querySelector(".titulo"), altura = innerHeight - 88;
+    const cabe = lista.getBoundingClientRect().top - topo.getBoundingClientRect().top < altura * 0.7;
+    (cabe ? topo : $("resultado")).scrollIntoView();
   };
   $("tipos").addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (b) filtrar(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.tipo);
+    if (!b) return;
+    const desfazer = b.getAttribute("aria-pressed") === "true";
+    filtrar(desfazer ? null : b.dataset.tipo);
+    if (!desfazer) mostrar();
+  });
+  $("limpar").addEventListener("click", () => {
+    const b = botoes.find((x) => x.getAttribute("aria-pressed") === "true");
+    filtrar(null);
+    b.focus(); // o botão de limpar some: o foco volta para o tipo que estava escolhido
   });
   $("verTodos").addEventListener("click", () => {
     const antes = [...lista.children].filter((c) => c.offsetParent);
@@ -58,6 +76,7 @@ function filtro() {
     const novo = [...lista.children].find((c) => !antes.includes(c));
     if (novo) novo.querySelector("a").focus({ preventScroll: true });
   });
+  filtrar(null);
   // Link direto para um modelo que está recolhido (ex.: greghi.dev/#p-ponteiro-area-do-cliente).
   const alvo = location.hash.startsWith("#p-") && $(location.hash.slice(1));
   if (alvo) { lista.classList.add("todos"); filtrar(null); alvo.scrollIntoView(); }
