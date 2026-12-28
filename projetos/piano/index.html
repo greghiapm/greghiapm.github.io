@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--r:4px;--autora-fundo:#5c0f1d;
 --bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f0);--soft:light-dark(#5c5c5c,#b3b3ae);
 --hero:#141414;--felt:#c0213a;--card:light-dark(#f4f4f2,#1d1d1d);--line:light-dark(#e2e2de,#2e2e2e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -39,46 +39,44 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff;padding:10px max(5vw,16px)}
 nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .logo{font:700 24px "Bodoni Moda",Georgia,serif;text-decoration:none;margin-right:auto}
-.logo span{color:var(--felt)}
-nav a:not(.logo){text-decoration:none;font-weight:500;padding:10px 2px}
-nav a:not(.logo):hover{text-decoration:underline}
+.logo span{color:#ea6278}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;font-weight:500;padding:10px 0}
+nav .links a:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:4px;font:700 16px Karla,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--felt);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,rect:focus-visible{outline:3px solid var(--felt);outline-offset:3px}
 header{background:var(--hero);color:#fff;padding-bottom:0}
-header .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+header .top{max-width:900px}
 header .lead{color:#c9c9c4}
-.facts{display:flex;gap:28px;flex-wrap:wrap}
-.facts b{display:block;font:700 34px "Bodoni Moda",Georgia,serif}
-.facts span{color:#c9c9c4;font-size:15px}
-.kb{margin-top:32px;background:linear-gradient(#3a0a12,#1c0509);padding:16px 2vw 0;border-radius:10px 10px 0 0;border-top:6px solid var(--felt)}
+.kb{margin-top:32px;background:#2b0910;padding:16px 2vw 0;border-top:6px solid var(--felt)}
 #kb{width:100%;display:block}
 #kb rect{cursor:pointer}
 .hint{color:#c9c9c4;font-size:14px;margin:10px 0 0}
 .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
 .opt{display:grid;gap:10px}
-.opt button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;padding:14px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px Karla,sans-serif;cursor:pointer;min-height:44px}
+.opt button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;padding:14px 16px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px Karla,sans-serif;cursor:pointer;min-height:44px}
 .opt button small{grid-column:1/-1;color:var(--soft);font-size:14px}
 .opt button b{font-weight:700}
 .opt button[aria-pressed=true]{border-color:var(--felt);box-shadow:inset 0 0 0 1.5px var(--felt)}
 label{display:grid;gap:6px;font-weight:700;font-size:15px}
-select,input{font:16px Karla,sans-serif;padding:12px 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
-.cal{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:16px}
+select,input{font:16px Karla,sans-serif;padding:12px 14px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.cal{background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r);padding:16px}
 .calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.calh button{min-width:44px;min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.calh button{min-width:44px;min-height:44px;border-radius:var(--r);border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
 .calh button:disabled{opacity:.3}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .grid .wd{font-size:13px;color:var(--soft);padding:4px 0}
-.grid button{aspect-ratio:1;min-height:40px;border-radius:6px;border:0;background:var(--card);color:var(--ink);font:500 16px Karla,sans-serif;cursor:pointer;position:relative}
+.grid button{aspect-ratio:1;min-height:40px;border-radius:var(--r);border:0;background:var(--card);color:var(--ink);font:500 16px Karla,sans-serif;cursor:pointer;position:relative}
 .grid button:disabled{background:transparent;color:var(--soft);opacity:.45;cursor:default;text-decoration:line-through}
 .grid button.few::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--felt)}
 .grid button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.slots button{min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Karla,sans-serif;cursor:pointer}
+.slots button{min-height:44px;padding:0 18px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Karla,sans-serif;cursor:pointer}
 .slots button:disabled{text-decoration:line-through;opacity:.4;cursor:default}
 .slots button[aria-pressed=true]{background:var(--felt);color:#fff;border-color:var(--felt)}
 .leg{font-size:14px;color:var(--soft);margin-top:10px}
-.sum{margin-top:28px;background:var(--hero);color:#fff;border-radius:10px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+.sum{margin-top:28px;background:var(--hero);color:#fff;border-radius:var(--r);padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
 .sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}
 .sum dt{color:#c9c9c4}.sum dd{margin:0;font-weight:700}
 .sum .tot{font:700 clamp(34px,4vw,44px) "Bodoni Moda",Georgia,serif}
@@ -86,13 +84,14 @@ select,input{font:16px Karla,sans-serif;padding:12px 14px;border-radius:6px;bord
 .sum input{background:#222;color:#fff;border-color:#444}
 #ok{font-size:15px;color:#f3c3cb;min-height:1.6em;margin:0}
 .alt{background:var(--card)}
-.when{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
-.when div{background:var(--bg);border-radius:10px;padding:22px;display:grid;gap:6px;align-content:start}
-.when p{margin:0;color:var(--soft)}
+.quando{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:start}
+.when{margin:0}
+.when dt{font:700 24px/1.15 "Bodoni Moda",Didot,Georgia,serif;padding-top:20px;border-top:1px solid var(--ink)}
+.when dd{margin:6px 0 24px;color:var(--soft);max-width:52ch}
 footer{background:var(--hero);color:#fff}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer small{font-size:14px;color:#c9c9c4}
-@media(max-width:860px){header .top,.step,.sum{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:860px){.step,.sum,.quando{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
 </style>
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/piano/","url":"https://greghi.dev/projetos/piano/","name":"Modelo de site com agendamento online para serviços | Lá 440","description":"Site demonstrativo de um afinador de pianos fictício, com agendamento online por dia, horário e região.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
@@ -107,9 +106,8 @@ footer small{font-size:14px;color:#c9c9c4}
   <div class="top">
     <div>
       <h1>Afinação de pianos na sua casa, com hora marcada</h1>
-      <p class="lead">Pianos verticais e de cauda em São Paulo e Grande SP. Escolha o dia e o horário livres na agenda e receba a confirmação no WhatsApp.</p>
+      <p class="lead">Pianos verticais e de cauda em São Paulo e Grande SP. Escolha o dia e o horário livres na agenda e receba a confirmação no WhatsApp. A visita de afinação leva cerca de 1h30.</p>
     </div>
-    <div class="facts"><div><b>1h30</b><span>visita média de afinação</span></div><div><b>2 vezes</b><span>por ano, o ideal para quem toca sempre</span></div></div>
   </div>
   <div class="kb">
     <svg id="kb" viewBox="0 0 1050 230" role="group" aria-label="Teclado de duas oitavas: toque as teclas para ouvir"></svg>
@@ -143,15 +141,16 @@ footer small{font-size:14px;color:#c9c9c4}
   </div>
 </div></section>
 
-<section id="quando" class="band"><div class="in">
+<section id="quando" class="band"><div class="in quando"><div>
   <h2>Quando o piano pede afinação</h2>
   <p class="lead">A afinação se perde com o tempo e, mais rápido, com a mudança de umidade, que faz o tampo harmônico inchar e encolher.</p>
-  <div class="when">
-    <div><h3>Uma ou duas vezes por ano</h3><p>Para pianos tocados com frequência. Em casa de uso leve, uma vez por ano costuma bastar.</p></div>
-    <div><h3>Depois de uma mudança</h3><p>Espere algumas semanas o piano se acostumar ao novo ambiente e só então afine.</p></div>
-    <div><h3>Teclas lentas ou presas</h3><p>Aí não é afinação, é regulagem da mecânica. Escolha o serviço completo.</p></div>
-    <div><h3>Antes de comprar usado</h3><p>Uma avaliação mostra o estado das cordas, cravelhas e martelos antes de você pagar.</p></div>
   </div>
+  <dl class="when">
+    <dt>Uma ou duas vezes por ano</dt><dd>Para pianos tocados com frequência. Em casa de uso leve, uma vez por ano costuma bastar.</dd>
+    <dt>Depois de uma mudança</dt><dd>Espere algumas semanas o piano se acostumar ao novo ambiente e só então afine.</dd>
+    <dt>Teclas lentas ou presas</dt><dd>Aí não é afinação, é regulagem da mecânica. Escolha o serviço completo.</dd>
+    <dt>Antes de comprar usado</dt><dd>Uma avaliação mostra o estado das cordas, cravelhas e martelos antes de você pagar.</dd>
+  </dl>
 </div></section>
 
 <footer class="band"><div class="in">
