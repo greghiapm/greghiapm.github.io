@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9/uTezUUG68svSsAKHgxrH5Ree7T/qkSd26sqMVfU2g=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-s2CewMdq2hPP5Iv1LZByal+LMXCc6epOFm5TQ3ed4T8=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9/uTezUUG68svSsAKHgxrH5Ree7T/qkSd26sqMVfU2g=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-idUkdOiQk8id0rCG6MoIBw8ITXIOOieyQAperiIQEcg=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para advogado e escritório de advocacia | Queiroga &amp; Amarante</title>
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--papel:#F5F7F4;--branco:#fff;--verde:#163A33;--verde2:#245A4E;--vinho:#7B2434;--tinta:#14211E;--suave:#55645F;--linha:#D2DAD5;--lavado:#E6EDE9}
+:root{color-scheme:light;--autora-fundo:#163A33;--papel:#F5F7F4;--branco:#fff;--verde:#163A33;--verde2:#245A4E;--vinho:#7B2434;--tinta:#14211E;--suave:#55645F;--linha:#D2DAD5;--lavado:#E6EDE9}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -57,7 +57,7 @@ a{color:inherit}
 .abre .contato b{color:var(--tinta);font-weight:600}
 
 /* Folha de papel almaço: a linha vermelha da margem é a marca do escritório. */
-.folha{background:var(--branco);border:1px solid var(--linha);padding:28px 26px 26px 52px;position:relative;box-shadow:0 18px 40px -28px rgba(22,58,51,.55)}
+.folha{background:var(--branco);border:1px solid var(--linha);padding:28px 26px 26px 52px;position:relative}
 .folha::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:1.5px;background:var(--vinho);opacity:.55}
 .passo{font-size:14px;color:var(--suave);font-weight:500}
 .folha h2{font-size:32px;margin:2px 0 14px}
@@ -85,11 +85,14 @@ a{color:inherit}
 .etapas li::before{content:counter(e);font:600 44px/1 "Crimson Pro",Georgia,serif;color:var(--vinho);display:block;margin-bottom:8px}
 .etapas p{color:var(--suave);margin-top:6px}
 
-.equipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:36px}
-.pessoa .mono{width:92px;height:112px;background:var(--lavado);display:grid;place-items:center;font:600 40px "Crimson Pro",Georgia,serif;color:var(--verde);margin-bottom:16px}
+.equipe{margin-top:36px}
+.pessoa{display:grid;grid-template-columns:92px minmax(0,.8fr) minmax(0,1.4fr);gap:4px clamp(18px,3vw,40px);padding:24px 0;border-bottom:1px solid var(--linha)}
+.pessoa:first-child{padding-top:0}
+.pessoa:last-child{border-bottom:0;padding-bottom:0}
+.pessoa .mono{width:92px;height:112px;background:var(--lavado);display:grid;place-items:center;font:600 40px "Crimson Pro",Georgia,serif;color:var(--verde)}
 .pessoa .papel{color:var(--vinho);font-weight:600;margin:2px 0 8px}
 .pessoa p{color:var(--suave)}
-.pessoa small{display:block;margin-top:10px;font-size:14px;color:var(--suave)}
+.pessoa small{display:block;font-size:14px;color:var(--suave)}
 
 .escura{background:var(--verde);color:#fff}
 .escura .lead{color:#C9DAD4}
@@ -134,7 +137,9 @@ footer .fim{grid-column:1/-1;border-top:1px solid #33433F;padding-top:18px;font-
 @media(max-width:900px){
   .abre,.agenda{grid-template-columns:minmax(0,1fr)}
   .area{grid-template-columns:minmax(0,1fr)}
-  .etapas,.equipe{grid-template-columns:minmax(0,1fr)}
+  .etapas{grid-template-columns:minmax(0,1fr)}
+  .pessoa{grid-template-columns:92px minmax(0,1fr)}
+  .pessoa>p{grid-column:1/-1;margin-top:10px}
   footer .in{grid-template-columns:minmax(0,1fr)}
   .links{display:none}
   .folha{padding-left:44px}.folha::before{left:24px}
@@ -187,9 +192,9 @@ footer .fim{grid-column:1/-1;border-top:1px solid #33433F;padding-top:18px;font-
 <section id="equipe" class="faixa branca"><div class="in">
   <h2>Quem vai atender você</h2>
   <div class="equipe">
-    <article class="pessoa"><div class="mono" aria-hidden="true">HQ</div><h3>Helena Queiroga</h3><p class="papel">Família e sucessões</p><p>Sócia. Conduz divórcios, guarda, pensão e inventários, com preferência pelo acordo quando ele protege quem precisa.</p><small>OAB/SP 000.000 (número de exemplo)</small></article>
-    <article class="pessoa"><div class="mono" aria-hidden="true">RA</div><h3>Rui Amarante</h3><p class="papel">Trabalhista e previdenciário</p><p>Sócio. Atua em rescisões, verbas não pagas e benefícios negados pelo INSS, do pedido administrativo à ação judicial.</p><small>OAB/SP 000.000 (número de exemplo)</small></article>
-    <article class="pessoa"><div class="mono" aria-hidden="true">LB</div><h3>Lívia Brandão</h3><p class="papel">Consumidor</p><p>Advogada associada. Cuida de cobranças indevidas, negativas de plano de saúde e problemas com compras e bancos.</p><small>OAB/SP 000.000 (número de exemplo)</small></article>
+    <article class="pessoa"><div class="mono" aria-hidden="true">HQ</div><div><h3>Helena Queiroga</h3><p class="papel">Família e sucessões</p><small>OAB/SP 000.000 (número de exemplo)</small></div><p>Sócia. Conduz divórcios, guarda, pensão e inventários, com preferência pelo acordo quando ele protege quem precisa.</p></article>
+    <article class="pessoa"><div class="mono" aria-hidden="true">RA</div><div><h3>Rui Amarante</h3><p class="papel">Trabalhista e previdenciário</p><small>OAB/SP 000.000 (número de exemplo)</small></div><p>Sócio. Atua em rescisões, verbas não pagas e benefícios negados pelo INSS, do pedido administrativo à ação judicial.</p></article>
+    <article class="pessoa"><div class="mono" aria-hidden="true">LB</div><div><h3>Lívia Brandão</h3><p class="papel">Consumidor</p><small>OAB/SP 000.000 (número de exemplo)</small></div><p>Advogada associada. Cuida de cobranças indevidas, negativas de plano de saúde e problemas com compras e bancos.</p></article>
   </div>
 </div></section>
 
