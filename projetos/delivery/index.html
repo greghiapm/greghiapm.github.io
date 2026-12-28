@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- CSP: sem 'unsafe-inline'; Google Fonts é a única origem externa; sem conexões externas; a ligação entre aparelhos usa /api/pizzaria, no próprio site (não há senha nova para conferir em vazamentos).
+<!-- CSP: sem 'unsafe-inline'; só Google Fonts e o contador de visitas da Cloudflare vêm de fora; sem conexões externas; a ligação entre aparelhos usa /api/pizzaria, no próprio site (não há senha nova para conferir em vazamentos).
      frame-ancestors não funciona em <meta>: exigiria o cabeçalho HTTP, que o GitHub Pages não permite configurar. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Modelo de cardápio digital para pizzaria e delivery | Brasa &amp; Massa</title>
 <meta name="description" content="Cardápio digital da Brasa &amp; Massa, pizzaria e hamburgueria fictícia: pedido online com opções, meio a meio, cupom, taxa por bairro, envio pelo WhatsApp, acompanhamento e painel da cozinha.">

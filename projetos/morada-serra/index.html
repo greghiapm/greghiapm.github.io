@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- CSP: sem 'unsafe-inline'; Google Fonts é a única origem externa; sem conexões externas (não há cadastro nem troca de senha para conferir em vazamentos).
+<!-- CSP: sem 'unsafe-inline'; só Google Fonts e o contador de visitas da Cloudflare vêm de fora; sem conexões externas (não há cadastro nem troca de senha para conferir em vazamentos).
      frame-ancestors não funciona em <meta>: exigiria o cabeçalho HTTP, que o GitHub Pages não permite configurar. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Modelo de site para imobiliária com mapa e simulador | Morada Serra</title>
 <meta name="description" content="Morada Serra, imobiliária fictícia: busca de imóveis para comprar e alugar com mapa, simulador de financiamento SAC e Price, agendamento de visitas, favoritos, comparador e área do corretor.">

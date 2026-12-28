@@ -22,7 +22,8 @@ const GERAIS = [
 
 const csp = (hashes, conexoes, moldura) => [
   "default-src 'self'",
-  ["script-src 'self'", ...hashes.map((h) => `'sha256-${h}'`)].join(" "),
+  // cloudflareinsights: contador de visitas (Web Analytics) que a própria Cloudflare põe na página; ele envia para /cdn-cgi/rum, no site
+  ["script-src 'self' https://static.cloudflareinsights.com", ...hashes.map((h) => `'sha256-${h}'`)].join(" "),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data:",

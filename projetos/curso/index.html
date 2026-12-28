@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- CSP: sem 'unsafe-inline'; Google Fonts é a única origem externa; connect-src libera a consulta de senhas vazadas.
+<!-- CSP: sem 'unsafe-inline'; só Google Fonts e o contador de visitas da Cloudflare vêm de fora; connect-src libera a consulta de senhas vazadas.
      frame-ancestors não funciona em <meta>: exigiria o cabeçalho HTTP, que o GitHub Pages não permite configurar. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.pwnedpasswords.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.pwnedpasswords.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Modelo de página de venda de curso online com área de membros | Trilha Aquarela</title>
 <meta name="description" content="Aprenda aquarela do zero em 5 módulos com projetos guiados, quiz, certificado e garantia de 7 dias. Curso fictício de demonstração.">
