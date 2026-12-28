@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-otMLeaD1A4EJyxpNYd9qvgi++yN6+OB28FJyE2G+Jso=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1Maw3quSmjIGFzls+Ag7XerKkxG/wuGLRP/0LDB5rhk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de loja virtual de mel e produtos artesanais | Guaraipo</title>
 <meta name="description" content="Loja fictícia de mel de abelhas sem ferrão, com perfil de sabor de cada mel, sacola e calendário de colheita.">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--r:10px;--autora-fundo:#10301a;
 --bg:light-dark(#ffffff,#0f1d13);--ink:light-dark(#16301d,#eef6ea);--soft:light-dark(#4f6a55,#a9c2ad);
 --mata:light-dark(#1e4d2b,#132f1b);--on:#f3f8ef;--mel:#f2b01e;--flor:#e8578f;--card:light-dark(#fff6df,#1a2c1e);--line:light-dark(#e9dcb8,#2d4433)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -39,10 +39,11 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:var(--mata);color:var(--on);padding:10px max(5vw,16px)}
 nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .logo{font:26px "DM Serif Display",Georgia,serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
-nav a:not(.logo){text-decoration:none;font-weight:600;padding:10px 2px}
-nav a:not(.logo):hover{color:var(--mel)}
-#bag{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--mel);background:transparent;color:var(--on);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:800 16px "Nunito Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--mel);color:#2a1d02}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 0}
+nav .links a:hover{color:var(--mel)}
+#bag{min-height:44px;padding:0 16px;border-radius:var(--r);border:1.5px solid var(--mel);background:transparent;color:var(--on);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r);font:800 16px "Nunito Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--mel);color:#2a1d02}
 button:focus-visible,a:focus-visible{outline:3px solid var(--flor);outline-offset:3px}
 header{background:var(--mata);color:var(--on)}
 header .lead{color:#cfe2cf}
@@ -55,37 +56,42 @@ header .lead{color:#cfe2cf}
 .det i{font-size:15px;color:#cfe2cf}
 .det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
 .det dt{color:#cfe2cf}.det dd{margin:0;font-weight:600}
-.bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
-.bar div{height:12px;border-radius:6px;background:#ffffff22;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--mel);border-radius:6px}
+.bars{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:7em auto;gap:10px;align-items:center;justify-content:start;font-size:15px}
+.potes{display:flex;gap:5px}
+.potes i{width:15px;height:19px;border-radius:50%;border:2px solid var(--mel)}
+.potes .cheio{background:var(--mel)}
 .buy{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .buy b{font:36px "DM Serif Display",Georgia,serif;color:var(--mel)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.facts{display:grid;gap:18px;margin-top:20px}
-.facts div{border-left:4px solid var(--mel);padding-left:16px}
-.facts p{margin:4px 0 0;color:var(--soft)}
+.facts{margin:24px 0 0}
+.facts dt{font:22px/1.2 "DM Serif Display",Georgia,serif}
+.facts dd{margin:4px 0 20px;color:var(--soft)}
 #hive{width:100%;display:block}
 .alt{background:var(--card)}
 .cal{display:grid;gap:12px;margin-top:28px}
 .cr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;align-items:center}
-.ct{position:relative;height:30px;background:var(--bg);border-radius:8px;border:1px solid var(--line)}
-.ct span{position:absolute;inset-block:3px;border-radius:6px;background:var(--mel)}
+.ct{position:relative;height:30px;background:var(--bg);border-radius:var(--r);border:1px solid var(--line)}
+.ct span{position:absolute;inset-block:3px;border-radius:var(--r);background:var(--mel)}
 .ct span.fim{background:var(--flor)}
 .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-left:calc(min(9em,35%) + 16px);font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
 .legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:14px}
-.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:var(--mel)}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--mel)}
 .legend span.f::before{background:var(--flor)}
 .adote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.plan{background:var(--mata);color:var(--on);border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;gap:14px}
-.plan b{font:clamp(40px,5vw,56px) "DM Serif Display",Georgia,serif;color:var(--mel)}
-.plan ul{margin:0;padding-left:20px;display:grid;gap:6px}
-#msg{min-height:1.6em;font-size:15px;color:#cfe2cf}
-dialog{border:0;border-radius:20px;padding:0;max-width:min(440px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink)}
+.placa{background:#955c2b;color:#fff7e6;border-radius:var(--r);padding:22px 28px;text-align:center;text-wrap:balance;font:clamp(24px,3vw,32px)/1.15 "DM Serif Display",Georgia,serif;border:5px solid #7a4a22;max-width:420px}
+.placa small{display:block;font:600 14px "Nunito Sans",sans-serif;margin-top:6px}
+.vem{margin:24px 0;padding:0;list-style:none}
+.vem li{padding:11px 0;border-bottom:1px solid var(--line)}
+.preco{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}
+.preco b{font:40px/1 "DM Serif Display",Georgia,serif;font-weight:400}
+.preco small{font:16px "Nunito Sans",sans-serif;color:var(--soft)}
+#msg{min-height:1.6em;font-size:15px;color:var(--soft);margin:12px 0 0}
+dialog{border:0;border-radius:var(--r);padding:0;max-width:min(440px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#0008}
 .dlg{padding:24px;display:grid;gap:14px}
 .li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
-.li button,.x{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 18px "Nunito Sans",sans-serif;cursor:pointer}
+.li button,.x{min-width:44px;min-height:44px;border-radius:var(--r);border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 18px "Nunito Sans",sans-serif;cursor:pointer}
 .qty{display:flex;align-items:center;gap:6px}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
 footer{background:var(--mata);color:var(--on)}
@@ -116,11 +122,11 @@ footer small{font-size:14px;color:#cfe2cf}
   <div>
     <h2>Por que esse mel não é igual ao do mercado</h2>
     <p class="lead">As abelhas nativas não fazem favos de cera hexagonais para guardar mel: elas constroem potes de cerume, uma mistura de cera e resina de plantas.</p>
-    <div class="facts">
-      <div><b>Mais líquido e mais ácido</b><p>Tem mais água que o mel de abelha europeia, por isso escorre como xarope e tem sabor mais azedinho.</p></div>
-      <div><b>Fica na geladeira</b><p>A umidade alta faz o mel fermentar fora do frio. Depois de aberto, guarde refrigerado.</p></div>
-      <div><b>Colheita pequena</b><p>Uma caixa de jataí rende pouco por ano, e só colhemos o excedente que a colônia não vai usar.</p></div>
-    </div>
+    <dl class="facts">
+      <dt>Mais líquido e mais ácido</dt><dd>Tem mais água que o mel de abelha europeia, por isso escorre como xarope e tem sabor mais azedinho.</dd>
+      <dt>Fica na geladeira</dt><dd>A umidade alta faz o mel fermentar fora do frio. Depois de aberto, guarde refrigerado.</dd>
+      <dt>Colheita pequena</dt><dd>Uma caixa de jataí rende pouco por ano, e só colhemos o excedente que a colônia não vai usar.</dd>
+    </dl>
   </div>
   <svg id="hive" viewBox="0 0 560 470" role="img" aria-label="Corte de uma caixa de abelhas nativas mostrando potes de mel, potes de pólen, discos de cria e o tubo de entrada"></svg>
 </div></section>
@@ -138,11 +144,10 @@ footer small{font-size:14px;color:#cfe2cf}
     <h2>Adote uma caixa</h2>
     <p class="lead">Uma colônia ganha o seu nome e você acompanha a vida dela pelo ano: fotos da divisão, da colheita e um convite para abrir a caixa com a gente no meliponário.</p>
   </div>
-  <div class="plan">
-    <span>Plano anual</span>
-    <b>R$ 480</b>
-    <ul><li>Placa com o seu nome na caixa</li><li>Quatro potes de 150 g da sua colônia por ano</li><li>Uma visita guiada ao meliponário</li><li>Relatório da colônia a cada estação</li></ul>
-    <button class="btn" type="button" id="adotar">Adotar uma caixa</button>
+  <div>
+    <div class="placa">Aqui mora a colônia de Helena<small>Caixa de jataí, meliponário Guaraipo</small></div>
+    <ul class="vem"><li>Placa com o seu nome na caixa</li><li>Quatro potes de 150 g da sua colônia por ano</li><li>Uma visita guiada ao meliponário</li><li>Relatório da colônia a cada estação</li></ul>
+    <div class="preco"><b>R$ 480 <small>por ano</small></b><button class="btn" type="button" id="adotar">Adotar uma caixa</button></div>
     <p id="msg" role="status"></p>
   </div>
 </div></section>
@@ -207,7 +212,7 @@ const drawDet=()=>{
   const m=meis.find(x=>x.id===sel),[a,b]=m.col;
   det.innerHTML=`<div><h3>${m.n}</h3><i>${m.s}</i></div><p style="margin:0">${m.nota}</p>
   <dl><dt>Florada</dt><dd>${m.fl}</dd><dt>Colheita</dt><dd>${meses[a-1]} a ${meses[b-1]}</dd></dl>
-  <div class="bars">${['Doçura','Acidez','Aroma floral'].map((t,i)=>`<div class="bar"><span style="background:none">${t}</span><div><span style="width:${m.sab[i]*20}%"></span></div></div>`).join('')}</div>
+  <ul class="bars">${['Doçura','Acidez','Aroma floral'].map((t,i)=>`<li><span>${t}</span><span class="potes" role="img" aria-label="${m.sab[i]} de 5">${[0,1,2,3,4].map(k=>`<i class="${k<m.sab[i]?'cheio':''}"></i>`).join('')}</span></li>`).join('')}</ul>
   <div class="buy"><b>${brl(m.p)}</b><button class="btn" type="button" id="add">Pôr na sacola</button></div>`;
 };
 const choose=id=>{sel=id;drawShelf();drawDet();shelf.querySelector(`[data-id="${id}"]`).focus()};
