@@ -1,22 +1,12 @@
-/* Grão Norte — topo, ilustrações, vitrine, produto e carrinho */
+/* Grão Norte — topo, vitrine, produto e carrinho */
 (function () {
   'use strict';
   const G = window.GN, D = window.GN_DADOS, esc = G.esc, $ = G.$, $$ = G.$$;
 
-  /* ---------- ilustrações SVG ---------- */
+  /* ---------- fotos e marca ---------- */
   G.estrela = (x, y, r, cor) => { let d = ''; for (let i = 0; i < 10; i++) { const a = (Math.PI / 5) * i - Math.PI / 2; const rr = i % 2 ? r * 0.42 : r; d += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1); } return `<path d="${d}Z" fill="${cor}"/>`; };
-  G.svgProduto = (p, rotulo) => {
-    const al = `role="img" aria-label="${esc(rotulo || 'Ilustração: ' + p.nome)}"`;
-    if (p.tipo === 'cafe') {
-      return `<svg viewBox="0 0 200 240" ${al}><ellipse cx="100" cy="226" rx="70" ry="8" fill="#000" opacity=".12"/><path d="M42 34h116l12 186q-70 12-140 0z" fill="#e9d8c0"/><path d="M42 34h116l3 40H39z" fill="#dcc6a6"/><rect x="38" y="20" width="124" height="18" rx="4" fill="#3b2418"/><g fill="#3b2418" opacity=".5">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<rect x="${46 + i * 15}" y="24" width="7" height="10" rx="2"/>`).join('')}</g><rect x="56" y="88" width="88" height="96" rx="10" fill="${p.cor}"/><rect x="56" y="88" width="88" height="96" rx="10" fill="none" stroke="#3b2418" stroke-opacity=".25" stroke-width="2"/>${G.estrela(100, 118, 16, '#fff7ea')}<rect x="70" y="146" width="60" height="6" rx="3" fill="#fff7ea" opacity=".9"/><rect x="78" y="158" width="44" height="5" rx="2.5" fill="#fff7ea" opacity=".6"/><circle cx="100" cy="58" r="7" fill="none" stroke="#3b2418" stroke-width="2.5" opacity=".55"/><circle cx="100" cy="58" r="2.5" fill="#3b2418" opacity=".55"/></svg>`;
-    }
-    const c = p.cor;
-    const base = '<ellipse cx="100" cy="222" rx="72" ry="9" fill="#000" opacity=".12"/>';
-    if (p.id === 'coador') return `<svg viewBox="0 0 200 240" ${al}>${base}<rect x="54" y="190" width="92" height="22" rx="6" fill="#8a5a3c"/><path d="M40 70h120l-38 104H78z" fill="${c}" stroke="#3b2418" stroke-width="3" stroke-linejoin="round"/><path d="M58 88h84" stroke="#3b2418" stroke-opacity=".25" stroke-width="3"/><path d="M160 92c26 0 26 40 0 40" fill="none" stroke="#3b2418" stroke-width="8"/><rect x="92" y="174" width="16" height="16" fill="#3b2418"/><path d="M78 40q10-14 0-28M100 44q10-14 0-28M122 40q10-14 0-28" stroke="#c2672f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
-    if (p.id === 'moedor') return `<svg viewBox="0 0 200 240" ${al}>${base}<rect x="66" y="80" width="68" height="140" rx="10" fill="${c}" stroke="#3b2418" stroke-width="3"/><rect x="66" y="150" width="68" height="10" fill="#3b2418" opacity=".3"/><rect x="74" y="64" width="52" height="20" rx="4" fill="#3b2418"/><path d="M100 64V38h52" stroke="#3b2418" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="156" cy="38" r="12" fill="#8a5a3c"/>${[0, 1, 2, 3].map((i) => `<rect x="${80 + i * 11}" y="96" width="5" height="44" rx="2" fill="#fff" opacity=".35"/>`).join('')}</svg>`;
-    if (p.id === 'balanca') return `<svg viewBox="0 0 200 240" ${al}>${base}<rect x="30" y="130" width="140" height="80" rx="12" fill="${c}"/><rect x="40" y="118" width="120" height="16" rx="6" fill="#555"/><rect x="62" y="152" width="76" height="30" rx="5" fill="#9fe0b4"/><text x="100" y="174" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#14331f">18.0g</text><circle cx="52" cy="196" r="5" fill="#9aa3a8"/><circle cx="148" cy="196" r="5" fill="#9aa3a8"/><path d="M76 118V80h48v38" fill="#e9d8c0" stroke="#3b2418" stroke-width="3"/></svg>`;
-    return `<svg viewBox="0 0 200 240" ${al}>${base}<rect x="60" y="70" width="80" height="148" rx="8" fill="#cfe7ef" fill-opacity=".55" stroke="#3b2418" stroke-width="3"/><rect x="62" y="140" width="76" height="76" rx="6" fill="#4a2c1d"/><rect x="56" y="62" width="88" height="14" rx="5" fill="${c}"/><path d="M100 62V24" stroke="#3b2418" stroke-width="6"/><circle cx="100" cy="22" r="9" fill="${c}"/><rect x="64" y="110" width="72" height="6" fill="#3b2418" opacity=".6"/><path d="M140 96h18v84h-18" fill="none" stroke="${c}" stroke-width="8" stroke-linejoin="round"/></svg>`;
-  };
+  // créditos das fotos em ../comum/creditos.html
+  G.fotoProduto = (p, rotulo) => `<img src="fotos/${p.foto || (p.id === 'balanca' ? 'moka' : p.id)}.webp" width="560" height="609" loading="lazy" decoding="async" alt="${esc(rotulo ?? p.nome)}">`;
   G.svgLogo = () => `<svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34"><circle cx="20" cy="20" r="19" fill="var(--cafe)"/><ellipse cx="20" cy="21" rx="9" ry="12.5" fill="var(--creme)" transform="rotate(20 20 21)"/><path d="M17 10q7 11 0 22" stroke="var(--cafe)" stroke-width="2.4" fill="none" transform="rotate(20 20 21)"/>${G.estrela(31, 9, 5, 'var(--cobre)')}</svg>`;
   G.estrelas = (n) => { const r = Math.round(n * 2) / 2; let s = ''; for (let i = 1; i <= 5; i++) s += i <= r ? '★' : i - 0.5 === r ? '⯪' : '☆'; return `<span class="estrelas" role="img" aria-label="${String(n.toFixed(1)).replace('.', ',')} de 5 estrelas">${s.replace(/⯪/g, '★')}</span>`; };
   G.media = (p) => (p.avaliacoes.length ? p.avaliacoes.reduce((s, a) => s + a.nota, 0) / p.avaliacoes.length : 0);
@@ -57,7 +47,7 @@
     if (filtro.regioes.length) l = l.filter((p) => filtro.regioes.includes(p.regiao));
     if (filtro.disponiveis) l = l.filter((p) => G.estoqueTotal(p) > 0);
     const menor = (p) => Math.min(...p.variantes.map((v) => v.preco));
-    const ord = { menor: (a, b) => menor(a) - menor(b), maior: (a, b) => menor(b) - menor(a), avaliacao: (a, b) => G.media(b) - G.media(a), nome: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') }[filtro.ordem];
+    const ord = { menor: (a, b) => menor(a) - menor(b), maior: (a, b) => menor(b) - menor(a), pontos: (a, b) => (b.pontos || 0) - (a.pontos || 0), nome: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') }[filtro.ordem];
     if (ord) l = l.slice().sort(ord);
     return l;
   };
@@ -66,10 +56,10 @@
     const membro = G.ehMembro();
     app.innerHTML = `
     <section class="hero band"><div class="in">
-      <div><p class="sobre">Torrefação de cafés especiais · desde 2019</p><h1>Café de origem, torrado toda segunda.</h1>
+      <div><h1>Café de origem, torrado toda segunda.</h1>
       <p class="lead">Microlotes de produtores brasileiros, torrados em pequenas levas e enviados em até 48 horas. Escolha o peso, a moagem e receba fresco.</p>
-      <div class="acoes"><button class="btn claro" type="button" data-rolar="vitrine">Ver os cafés</button><a class="btn contorno" href="#/clube">Conhecer o clube</a></div></div>
-      ${heroSvg()}
+      <div class="acoes"><button class="btn claro" type="button" data-rolar="vitrine">Ver os cafés</button><a href="#/clube">Receber todo mês pelo clube</a></div></div>
+      <img class="hero-foto" src="fotos/duas-xicaras.webp" width="1024" height="759" alt="Duas xícaras de café preto sobre uma mesa de madeira" fetchpriority="high">
     </div></section>
     <section class="band" id="vitrine" aria-labelledby="vt"><div class="in">
       <div class="cab-vitrine"><h2 id="vt">Nossos cafés e acessórios</h2>${membro ? '<p class="selo-membro">Você é assinante: preço de membro (−10%) já aplicado nos cafés.</p>' : '<p class="dica">Assinantes do clube pagam 10% a menos em todos os cafés.</p>'}</div>
@@ -85,16 +75,15 @@
         <div>
           <div class="barra"><p id="contagem" aria-live="polite"></p>
             <div class="campo inline"><label for="ordem">Ordenar por</label><select id="ordem">
-              ${[['relevancia', 'Destaques'], ['menor', 'Menor preço'], ['maior', 'Maior preço'], ['avaliacao', 'Mais bem avaliados'], ['nome', 'Nome (A–Z)']].map(([v, t]) => `<option value="${v}" ${filtro.ordem === v ? 'selected' : ''}>${t}</option>`).join('')}
+              ${[['relevancia', 'Destaques'], ['menor', 'Menor preço'], ['maior', 'Maior preço'], ['pontos', 'Pontuação SCA'], ['nome', 'Nome (A–Z)']].map(([v, t]) => `<option value="${v}" ${filtro.ordem === v ? 'selected' : ''}>${t}</option>`).join('')}
             </select></div></div>
           <ul class="grade" id="grade"></ul>
         </div>
       </div>
     </div></section>
-    <section class="band faixa-info"><div class="in tres">
-      <div><h3>Torra semanal</h3><p>Torramos às segundas e despachamos até quarta. A data de torra vai impressa no pacote.</p></div>
-      <div><h3>Direto do produtor</h3><p>Pagamos acima do mercado e contamos quem plantou cada lote.</p></div>
-      <div><h3>Moído na hora</h3><p>Escolha a moagem para o seu método ou leve em grão para moer em casa.</p></div>
+    <section class="band faixa-info"><div class="in rotina">
+      <h2>Torramos às segundas e despachamos até quarta.</h2>
+      <div><p>A data de torra vai impressa no pacote. Pagamos acima do mercado e contamos quem plantou cada lote.</p><p>Escolha a moagem para o seu método ou leve em grão para moer em casa.</p></div>
     </div></section>`;
     const f = $('#filtros');
     $('#filtros').addEventListener('submit', (e) => e.preventDefault());
@@ -111,16 +100,14 @@
   function cartao(p, membro) {
     const menor = Math.min(...p.variantes.map((v) => v.preco));
     const esg = G.estoqueTotal(p) === 0;
-    const m = G.media(p);
     const precoLinha = p.tipo === 'cafe' && membro
       ? `<span class="pr"><s>${G.dinheiro(menor)}</s> ${G.dinheiro(G.precoMembro(menor))}</span><small class="membro">preço de membro</small>`
       : `<span class="pr">${p.variantes.length > 1 ? '<small>a partir de</small> ' : ''}${G.dinheiro(menor)}</span>${p.tipo === 'cafe' ? `<small class="membro-dica">${G.dinheiro(G.precoMembro(menor))} para assinantes</small>` : ''}`;
     return `<li class="card${esg ? ' esgotado' : ''}" data-id="${p.id}"><a href="#/produto/${p.id}" class="card-link">
-      <div class="pic">${G.svgProduto(p, '')}${esg ? '<span class="tag">Esgotado</span>' : ''}</div>
-      <span class="meta">${p.tipo === 'cafe' ? esc(p.origem) + ' · ' + TORRA[p.torra] : esc(p.categoria)}</span>
+      <div class="pic">${G.fotoProduto(p, '')}${esg ? '<span class="tag">Esgotado</span>' : ''}</div>
+      <span class="meta">${p.tipo === 'cafe' ? esc(p.origem) + ', ' + TORRA[p.torra].toLowerCase() : esc(p.categoria)}</span>
       <b class="nome">${esc(p.nome)}</b>
-      ${p.notas ? `<span class="notas">${p.notas.map(esc).join(' · ')}</span>` : ''}
-      <span class="aval">${G.estrelas(m)} <small>(${p.avaliacoes.length})</small></span>
+      ${p.notas ? `<span class="notas">${p.notas.map(esc).join(', ')}</span>` : ''}
       ${precoLinha}</a></li>`;
   }
   function grade() {
@@ -128,12 +115,6 @@
     const membro = G.ehMembro();
     $('#contagem').textContent = l.length === 1 ? '1 produto encontrado' : `${l.length} produtos encontrados`;
     $('#grade').innerHTML = l.length ? l.map((p) => cartao(p, membro)).join('') : `<li class="vazio-li"><p><b>Nenhum produto com esses filtros.</b></p><p>Tente outra palavra ou limpe os filtros.</p><button type="button" class="btn ghost peq" data-acao="limpar-filtros">Limpar filtros</button></li>`;
-  }
-  function heroSvg() {
-    let graos = '';
-    const pos = [[70, 300, 20], [420, 60, -30], [470, 330, 40], [40, 80, 60], [380, 250, -10], [130, 40, 15]];
-    pos.forEach(([x, y, r]) => { graos += `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="18" ry="25" fill="#6b4029"/><path d="M-3 -21q11 21 0 42" stroke="#2a170e" stroke-width="3.5" fill="none"/></g>`; });
-    return `<svg viewBox="0 0 520 380" role="img" aria-label="Xícara de café fumegante com grãos espalhados e uma estrela"><circle cx="260" cy="190" r="150" fill="#f3e3cc" opacity=".14"/>${graos}<path d="M210 70q-18 24 0 48t0 48M260 60q-18 24 0 48t0 48M310 70q-18 24 0 48t0 48" stroke="#f3e3cc" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="260" cy="316" rx="150" ry="22" fill="#2a170e" opacity=".35"/><ellipse cx="260" cy="306" rx="140" ry="20" fill="#f3e3cc"/><path d="M150 190h220l-22 104q-88 26-176 0z" fill="#fbf6ee"/><path d="M370 214c46 0 46 64 0 64" fill="none" stroke="#fbf6ee" stroke-width="16"/><ellipse cx="260" cy="190" rx="110" ry="18" fill="#3b2418"/><ellipse cx="260" cy="190" rx="96" ry="12" fill="#6b4029"/><path d="M180 240h160" stroke="#c2672f" stroke-width="10"/>${G.estrela(450, 150, 26, '#e8a33d')}</svg>`;
   }
   G.rota(/^\/$/, vitrine);
   G.rota(/^\/loja$/, vitrine);
@@ -149,11 +130,11 @@
     app.innerHTML = `<section class="band"><div class="in">
       <nav class="trilha" aria-label="Trilha"><a href="#/">Loja</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(p.nome)}</span></nav>
       <div class="produto">
-        <div class="pic grande">${G.svgProduto(p)}</div>
+        <div class="pic grande">${G.fotoProduto(p)}</div>
         <div class="info">
-          <p class="sobre">${p.tipo === 'cafe' ? esc(p.origem) + ' · ' + esc(p.processo) : esc(p.categoria)}</p>
+          <p class="sobre">${p.tipo === 'cafe' ? esc(p.origem) + ', processo ' + esc(p.processo).toLowerCase() : esc(p.categoria)}</p>
           <h1>${esc(p.nome)}</h1>
-          <p class="aval">${G.estrelas(med)} <button type="button" class="lnk" data-rolar="avaliacoes">${p.avaliacoes.length} avaliações</button></p>
+          <p class="aval">${G.estrelas(med)} <button type="button" class="lnk" data-rolar="avaliacoes">${p.avaliacoes.length} avaliações de exemplo</button></p>
           ${p.notas ? `<ul class="chips" aria-label="Notas sensoriais">${p.notas.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
           <p>${esc(p.descricao)}</p>
           <form id="form-produto" class="compra" novalidate>
@@ -173,7 +154,7 @@
           ${p.tipo === 'cafe' ? `<dl class="ficha"><div><dt>Variedade</dt><dd>${esc(p.variedade)}</dd></div><div><dt>Altitude</dt><dd>${esc(p.altitude)}</dd></div><div><dt>Torra</dt><dd>${TORRA[p.torra]}</dd></div><div><dt>Pontuação SCA</dt><dd>${p.pontos} pontos</dd></div></dl>` : ''}
         </div>
       </div>
-      <section id="avaliacoes" class="avaliacoes" aria-labelledby="av-t"><h2 id="av-t">Avaliações <small>${String(med.toFixed(1)).replace('.', ',')} de 5</small></h2>
+      <section id="avaliacoes" class="avaliacoes" aria-labelledby="av-t"><h2 id="av-t">Avaliações de exemplo <small>${String(med.toFixed(1)).replace('.', ',')} de 5</small></h2>
         <ul>${p.avaliacoes.map((a) => `<li><p>${G.estrelas(a.nota)} <b>${esc(a.autor)}</b> <small>${G.data(a.data)}</small></p><p>${esc(a.texto)}</p></li>`).join('')}</ul></section>
     </div></section>`;
     const form = $('#form-produto');
@@ -225,7 +206,7 @@
     const r = G.calcular(c);
     const corpo = $('#carrinho-corpo');
     if (!r.linhas.length) {
-      corpo.innerHTML = `<div class="vazio"><p><b>Seu carrinho está vazio.</b></p><p>Que tal começar pelo café mais pedido da casa?</p><button class="btn" type="button" data-acao="ver-loja">Ver os cafés</button></div>`;
+      corpo.innerHTML = `<div class="vazio"><p><b>Seu carrinho está vazio.</b></p><p>Os cafés desta semana estão na vitrine.</p><button class="btn" type="button" data-acao="ver-loja">Ver os cafés</button></div>`;
       return;
     }
     const pct = Math.min(100, Math.round(((G.FRETE_GRATIS - r.falta) / G.FRETE_GRATIS) * 100));
@@ -235,7 +216,7 @@
       <ul class="itens">${r.linhas.map((l, i) => {
         const outros = G.noCarrinho(c, l.p.id, l.va.id) - l.it.qtd;
         const max = Math.max(1, l.va.estoque - outros);
-        return `<li data-i="${c.itens.indexOf(l.it)}"><div class="mini">${G.svgProduto(l.p, '')}</div><div class="dados"><b>${esc(l.p.nome)}</b><small>${esc(l.va.rotulo)}${l.it.moagem ? ' · ' + G.rotMoagem(l.it.moagem) : ''}</small><small>${G.dinheiro(l.preco)} cada${r.membro && l.p.tipo === 'cafe' ? ' (membro)' : ''}</small>
+        return `<li data-i="${c.itens.indexOf(l.it)}"><div class="mini">${G.fotoProduto(l.p, '')}</div><div class="dados"><b>${esc(l.p.nome)}</b><small>${esc(l.va.rotulo)}${l.it.moagem ? ' · ' + G.rotMoagem(l.it.moagem) : ''}</small><small>${G.dinheiro(l.preco)} cada${r.membro && l.p.tipo === 'cafe' ? ' (membro)' : ''}</small>
           <div class="qtd peq" role="group" aria-label="Quantidade de ${esc(l.p.nome)}"><button type="button" data-acao="qtd" data-d="-1" aria-label="Diminuir">−</button><label class="sr" for="cq${i}">Quantidade de ${esc(l.p.nome)}</label><input id="cq${i}" class="cq" type="number" min="1" max="${max}" value="${l.it.qtd}"><button type="button" data-acao="qtd" data-d="1" aria-label="Aumentar" ${l.it.qtd >= max ? 'disabled' : ''}>+</button></div>
           ${l.it.qtd >= max ? `<small class="aviso-est">Máximo em estoque: ${max}</small>` : ''}</div>
           <div class="dir"><b>${G.dinheiro(l.total)}</b><button type="button" class="lnk" data-acao="remover">Remover</button></div></li>`;

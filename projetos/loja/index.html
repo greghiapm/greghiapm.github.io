@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dmkNfTGK+qtYnDELW+XHoglmHAWZ1E2g4aR8N2f3MDk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-fFtiW+3jcsXf2/toVbjzpAcm0z3ag9s3bEi5oBi3WWc=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de loja virtual de artesanato, fios e tricô | Novelo</title>
 <meta name="description" content="Loja virtual fictícia de fios para tricô e crochê: filtros, calculadora de novelos, carrinho com frete e checkout.">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--r:10px;--autora-fundo:#4a0c25;
 --bg:light-dark(#ffffff,#141012);--ink:light-dark(#1f1418,#f4eef0);--soft:light-dark(#6a5960,#b9aab0);
 --berry:light-dark(#9c1d4f,#5e1230);--mus:#f5b700;--card:light-dark(#faf5f7,#1e171a);--line:light-dark(#eddde3,#33282c);--ok:light-dark(#1d7a46,#5fd396)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -39,7 +39,7 @@ a{color:inherit}
 .lead{font-size:18px;max-width:58ch;color:var(--soft)}
 button,input,select{font:inherit;color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;border:0;cursor:pointer;background:var(--berry);color:#fff;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r);font-weight:700;border:0;cursor:pointer;background:var(--berry);color:#fff;text-decoration:none}
 .btn.y{background:var(--mus);color:#1f1418}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -47,14 +47,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .top .in{display:flex;gap:16px;align-items:center}
 .logo{font:800 26px Gabarito,sans-serif;text-decoration:none;display:flex;gap:8px;align-items:center;flex:none}
 .search{flex:1;max-width:460px;margin-left:auto}
-.search input{width:100%;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+.search input{width:100%;min-height:44px;padding:0 16px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--card);font-size:16px}
 #cartBtn{flex:none;position:relative}
-#cartBtn b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--mus);color:#1f1418;font-size:13px;display:grid;place-items:center;padding:0 5px}
+#cartBtn b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:var(--r);background:var(--mus);color:#1f1418;font-size:13px;display:grid;place-items:center;padding:0 5px}
 .strip{background:var(--mus);color:#1f1418;text-align:center;font-weight:600;font-size:15px;padding:8px 16px}
 .hero{background:var(--berry);color:#fff}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero .lead{color:#f6d6e2}
-.hero svg{width:100%;display:block}
+.hero.band{padding-right:0;padding-block:0}
+.hero .in{max-width:none;margin:0;padding-left:max(0px,calc((100vw - 1240px)/2 - 5vw))}
+.hero .in>div{padding-block:40px}
+.hero .foto{width:100%;height:clamp(380px,42vw,600px);object-fit:cover;display:block}
+/* Uma foto só de novelo, tingida pela cor escolhida. */
+.nv{display:block;width:84%;aspect-ratio:408/344;background:url(fotos/novelo.webp) center/contain no-repeat,var(--c);background-blend-mode:multiply;-webkit-mask:url(fotos/novelo.webp) center/contain no-repeat;mask:url(fotos/novelo.webp) center/contain no-repeat}
+.nv.par{width:60%}
+.duo{display:grid;width:100%;place-items:center}
+.duo .nv{grid-area:1/1}.duo .nv:first-child{transform:translate(-26%,-20%) scaleX(-1)}.duo .nv:last-child{transform:translate(24%,18%)}
 .shop{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
 .filters{position:sticky;top:90px;display:grid;gap:22px}
 .filters fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
@@ -64,56 +72,56 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .chk small{color:var(--soft);margin-left:auto}
 input[type=range]{width:100%;accent-color:var(--berry)}
 .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
-.bar select{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.bar select{min-height:44px;padding:0 12px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);font-size:16px}
 #count{color:var(--soft)}
 details.mf{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
-.prod{all:unset;cursor:pointer;display:grid;gap:8px;align-content:start;border-radius:18px;padding:12px;background:var(--card);border:1px solid transparent;position:relative}
-.prod:hover{border-color:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:32px 20px}
+.prod{all:unset;cursor:pointer;display:grid;gap:8px;align-content:start}
+.prod:hover b{text-decoration:underline}
 .prod:focus-visible{outline:3px solid var(--mus)}
-.prod .pic{aspect-ratio:1;display:grid;place-items:center;background:var(--bg);border-radius:12px}
-.prod .pic svg{width:78%}
+.prod .pic{aspect-ratio:1;display:grid;place-items:center;background:var(--card);border-radius:var(--r);margin-bottom:4px}
+.prod .pic{overflow:hidden}.prod .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .prod b{font-size:17px}
 .prod small{color:var(--soft);font-size:14px}
 .prod .pr{font:800 20px Gabarito,sans-serif}
 .dots{display:flex;gap:5px;flex-wrap:wrap}
 .dots i{width:14px;height:14px;border-radius:50%;border:1px solid #0002}
-.badge{position:absolute;top:20px;left:20px;background:var(--mus);color:#1f1418;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
-.empty{padding:48px 20px;text-align:center;border:1.5px dashed var(--line);border-radius:18px;color:var(--soft)}
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:22px;width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+.prod .low{color:light-dark(#9c1d4f,#f59abb);font-weight:700}
+.empty{padding:48px 20px;text-align:center;border:1px solid var(--line);border-radius:var(--r);color:var(--soft)}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:var(--r);width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 dialog::backdrop{background:#1f141899}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px;z-index:2}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;padding:28px}
-.pd .big{background:var(--card);border-radius:18px;display:grid;place-items:center;padding:20px;align-self:start}
-.pd .big svg{width:90%}
+.pd .big{background:var(--card);border-radius:var(--r);display:grid;place-items:center;padding:20px;align-self:start}
+.pd .big{overflow:hidden;min-height:300px}.pd .big .nv:only-child{width:90%}.pd .big img{width:100%;height:auto;display:block}
 .pd .info{display:grid;gap:14px;align-content:start}
 .pd .pr{font:800 32px Gabarito,sans-serif}
 .pd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
 .pd dt{color:var(--soft)}.pd dd{margin:0;font-weight:600}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
-.sw button{min-width:44px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;font-size:15px}
+.sw button{min-width:44px;min-height:44px;border-radius:var(--r);border:2px solid var(--line);background:var(--bg);cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;font-size:15px}
 .sw button i{width:32px;height:32px;border-radius:50%;border:1px solid #0002}
 .sw button.txt{padding:4px 14px}
 .sw button[aria-pressed=true]{border-color:var(--ink)}
-.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:var(--r)}
 .qty button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:20px;font-weight:700}
 .qty span{min-width:2em;text-align:center;font-weight:700}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.calc{background:var(--card);border-radius:14px;padding:14px 16px;display:grid;gap:10px;font-size:15px}
-.calc select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.calc{background:var(--card);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px;font-size:15px}
+.calc select{min-height:44px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
 .calc p{margin:0}
 #cart{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100vw);border-radius:0;display:none}
 #cart[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .ch{padding:20px 20px 12px;border-bottom:1px solid var(--line);position:relative}
 .items{overflow:auto;padding:12px 20px;display:grid;gap:12px;align-content:start}
 .li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
-.li svg{grid-row:1/3;width:64px;height:64px;background:var(--card);border-radius:10px;padding:6px}
+.li .th{grid-row:1/3;width:64px;height:64px;background:var(--card);border-radius:var(--r);overflow:hidden;display:grid;place-items:center}.li .th img{width:100%;height:100%;object-fit:cover}
 .li small{color:var(--soft);font-size:14px}
 .li .qty button{width:36px;height:36px;font-size:17px}
 .li .rm{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:14px;min-height:36px;justify-self:end}
 .cf{border-top:1px solid var(--line);padding:16px 20px 20px;display:grid;gap:10px}
 .cf .in2{display:flex;gap:8px}
-.cf input{flex:1;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;text-transform:uppercase}
+.cf input{flex:1;min-height:44px;padding:0 12px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);font-size:16px;text-transform:uppercase}
 .cf .note{font-size:14px;color:var(--soft);margin:0}
 .ln{display:flex;justify-content:space-between;font-size:15px}
 .ln.t{font:800 22px Gabarito,sans-serif}
@@ -127,29 +135,34 @@ dialog::backdrop{background:#1f141899}
 .steps li.done{border-color:var(--ok)}
 .co form{display:grid;gap:14px}
 .co label{display:grid;gap:6px;font-weight:600;font-size:15px}
-.co input[type=text],.co input[type=email]{min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.co input[type=text],.co input[type=email]{min-height:48px;padding:0 14px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);font-size:16px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;border:1.5px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer}
 .opt:has(input:checked){border-color:var(--berry);box-shadow:inset 0 0 0 1px var(--berry)}
 .opt input{width:20px;height:20px;accent-color:var(--berry);margin:0;grid-row:1/3}
 .opt small{color:var(--soft);font-size:14px;grid-column:2/4}
 .err{color:#c62828;font-size:14px;min-height:1.2em;margin:0}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
-.sumbox{background:var(--card);border-radius:16px;padding:18px;display:grid;gap:8px}
+.sumbox{background:var(--card);border-radius:var(--r);padding:18px;display:grid;gap:8px}
 .done-pic{width:120px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r);font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
-.info3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.info3 b{display:block;font:800 22px Gabarito,sans-serif;margin-bottom:4px}
-.info3 p{margin:0;color:var(--soft)}
+.info3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.lote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.lote img{display:block;width:clamp(130px,24vw,340px);height:auto}
+.info3 h3{font:800 20px Gabarito,sans-serif}
+.info3 p{margin:6px 0 0;color:var(--soft)}
+.info3 h3+p+h3{margin-top:22px}
 footer{background:var(--berry);color:#fff}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer small{color:#f6d6e2;font-size:14px}
 @media(max-width:860px){
-  .hero .in,.pd,.cols{grid-template-columns:minmax(0,1fr)}
+  .hero.band{padding-left:0}.hero .in{gap:0}.hero .in>div{padding:28px max(5vw,16px) 32px}.hero .foto{order:-1;height:66vw}
+  .hero .in,.pd,.cols,.info3{grid-template-columns:minmax(0,1fr)}
   .shop{grid-template-columns:minmax(0,1fr)}
   .filters{display:none}
-  details.mf{display:block;margin-bottom:16px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 14px}
+  details.mf{display:block;margin-bottom:16px;border:1.5px solid var(--line);border-radius:var(--r);padding:0 14px}
   details.mf summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
   details.mf .filters{display:grid;position:static;padding-bottom:14px}
   .top .in{justify-content:space-between;flex-wrap:wrap}
@@ -162,7 +175,7 @@ footer small{color:#f6d6e2;font-size:14px}
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/loja/","url":"https://greghi.dev/projetos/loja/","name":"Modelo de loja virtual de artesanato, fios e tricô | Novelo","description":"Loja virtual fictícia de fios para tricô e crochê: filtros, calculadora de novelos, carrinho com frete e checkout.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
-<div class="strip">Frete grátis acima de R$ 250 · Cupom de exemplo: NOVELO10</div>
+<div class="strip">Frete grátis acima de R$ 250. Cupom de exemplo: NOVELO10</div>
 <header class="top"><div class="in">
   <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#f5b700"/><path d="M4 11q11 4 22-2M3 17q12 4 24-3M7 24q9-1 19-10" stroke="#9c1d4f" stroke-width="2" fill="none"/></svg>Novelo</a>
   <div class="search"><input id="q" type="search" placeholder="Buscar fio, cor, fibra…" aria-label="Buscar produtos"></div>
@@ -175,7 +188,7 @@ footer small{color:#f6d6e2;font-size:14px}
     <p class="lead">Lã merino, algodão, alpaca e mohair de pequenas fiações, em cores tingidas em lote. Cada página de produto diz quantos novelos o seu projeto precisa.</p>
     <a class="btn y" href="#loja">Ver os fios</a>
   </div>
-  <svg id="basket" viewBox="0 0 560 360" role="img" aria-label="Cesto de palha cheio de novelos coloridos com um par de agulhas espetado"></svg>
+  <img class="foto" src="fotos/rosa.webp" width="921" height="768" alt="Meada de lã grossa em tons de rosa, enrolada sobre pelo branco">
 </div></section>
 
 <main id="loja" class="band"><div class="in shop">
@@ -191,14 +204,19 @@ footer small{color:#f6d6e2;font-size:14px}
 </div></main>
 
 <section class="band" style="background:var(--card)"><div class="in info3">
-  <div><b>Troca em 30 dias</b><p>Novelo fechado e com etiqueta volta sem pergunta. A gente paga o frete da troca.</p></div>
-  <div><b>Mesmo lote de tingimento</b><p>Pedidos da mesma cor saem do mesmo lote, para o suéter não ficar com uma manga de outro tom.</p></div>
-  <div><b>Envio em 1 dia útil</b><p>Pedidos até as 14h saem no mesmo dia, de São Paulo.</p></div>
+  <div class="lote">
+    <img class="foto" src="fotos/meadas.webp" width="850" height="680" alt="Quatro meadas de lã azul do mesmo tom, com etiqueta" loading="lazy">
+    <div><h2>Mesmo lote de tingimento</h2><p>Pedidos da mesma cor saem do mesmo lote, para o suéter não ficar com uma manga de outro tom.</p></div>
+  </div>
+  <div>
+    <h3>Troca em 30 dias</h3><p>Novelo fechado e com etiqueta volta sem pergunta. A gente paga o frete da troca.</p>
+    <h3>Envio em 1 dia útil</h3><p>Pedidos até as 14h saem no mesmo dia, de São Paulo.</p>
+  </div>
 </div></section>
 
 <footer class="band"><div class="in">
   <span class="logo">Novelo</span>
-  <small>Loja fictícia, criada como projeto de portfólio. Produtos, preços, cupom e frete são exemplos; nenhum pedido é processado. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
+  <small>Loja fictícia, criada como projeto de portfólio. Produtos, preços, cupom e frete são exemplos; nenhum pedido é processado. <a href="../../index.html#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#loja">Créditos das fotos</a></small>
 </div></footer>
 
 <dialog id="pdlg" aria-label="Produto"><button class="x" type="button" data-close aria-label="Fechar">×</button><div class="pd" id="pd"></div></dialog>
@@ -219,7 +237,6 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,t=a<0?0:255,k=Math.abs(a);return'#'+[r,g,b].map(x=>Math.round(x+(t-x)*k).toString(16).padStart(2,'0')).join('')};
 
 const C={tomate:['Tomate','#d9412b'],musgo:['Musgo','#6b7b3a'],ardosia:['Ardósia','#4a5868'],mel:['Mel','#e0a030'],cru:['Cru','#efe6d4'],ceu:['Céu','#7fb7e0'],coral:['Coral','#f07b63'],areia:['Areia','#e3cfa6'],menta:['Menta','#9fd8bf'],cinza:['Cinza','#a8a6a3'],marrom:['Marrom','#7a5a43'],rosaseco:['Rosa seco','#d4a3a0'],natural:['Natural','#e8dcc4'],mescla:['Cinza mescla','#8d8a86'],preto:['Preto','#2c2a29'],berinjela:['Berinjela','#5b2a4d'],petroleo:['Petróleo','#1f5f6b'],laranja:['Laranja','#e8742a'],terracota:['Terracota','#c0603f'],oliva:['Oliva','#7a7a3a'],perola:['Pérola','#ece7df'],lavanda:['Lavanda','#b5a3d6'],agua:['Água','#8fcfd0'],rosa:['Rosa','#f0b5c0'],branco:['Branco','#f4f1ea']};
 const P=[
@@ -232,25 +249,14 @@ const P=[
   {id:'bambu',n:'Bambu Brilho',cat:'Fios',fib:'Viscose de bambu',esp:'Fino',g:50,m:160,ag:'3 mm',p:27.9,v:['perola','lavanda','agua'],d:'Viscose de bambu com caimento fluido e brilho de seda. Bom para blusas leves e rendas.'},
   {id:'mohair',n:'Mohair Sopro',cat:'Fios',fib:'Mohair e seda',esp:'Fino',g:25,m:210,ag:'3,5 a 5 mm',p:59.9,v:['rosa','branco','musgo'],d:'Mohair com alma de seda, quase transparente. Use sozinho ou junto com outro fio para dar halo.'},
   {id:'kit',n:'Kit Gorro Iniciante',cat:'Kits',fib:'Lã de ovelha',esp:'Grosso',p:119,v:['natural','mescla','preto'],d:'Dois novelos de Rústica Grossa, agulha circular de 6 mm e a receita passo a passo do gorro canelado.',inc:['2 novelos de Rústica Grossa','Agulha circular 6 mm, 40 cm','Receita impressa e em vídeo']},
-  {id:'agulha',n:'Agulha circular de bambu',cat:'Acessórios',p:24.9,t:['3,5 mm','4 mm','5 mm','6 mm','8 mm'],d:'Pontas de bambu polido e cabo de 80 cm que não enrola. Leve e silenciosa.'},
-  {id:'marcador',n:'Marcadores de ponto',cat:'Acessórios',p:12.9,t:['20 unidades','50 unidades'],d:'Argolas abertas que entram e saem do trabalho sem cortar o fio.'},
+  {id:'agulha',n:'Agulha de crochê de madeira',cat:'Acessórios',p:24.9,t:['3,5 mm','4 mm','5 mm','6 mm','8 mm'],d:'Madeira torneada e polida, com gancho nas duas pontas. Leve na mão e silenciosa.'},
+  {id:'marcador',n:'Botões forrados',cat:'Acessórios',p:12.9,t:['6 unidades','12 unidades'],d:'Botões cobertos com tecido florido, para fechar casaquinhos, mantas e bolsas.'},
 ];
 const EST={Fino:{gorro:300,cachecol:500,sueter:1600},Médio:{gorro:200,cachecol:400,sueter:1200},Grosso:{gorro:150,cachecol:300,sueter:1000}};
 
-let uid=0;
-const yarn=hex=>{const i='y'+(uid++),d=shade(hex,-.22),l=shade(hex,.3);
-  return`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="${i}c"><circle cx="100" cy="98" r="78"/></clipPath><radialGradient id="${i}g" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs>
-  <ellipse cx="104" cy="182" rx="70" ry="9" fill="#000" opacity=".18"/>
-  <circle cx="100" cy="98" r="78" fill="${hex}"/>
-  <g clip-path="url(#${i}c)" fill="none" stroke-linecap="round">
-    ${[-60,-40,-20,0,20,40,60].map((y,k)=>`<path d="M10 ${98+y}Q100 ${98+y-40} 190 ${98+y+10}" stroke="${k%2?d:l}" stroke-width="5"/>`).join('')}
-    ${[-30,0,30].map(x=>`<path d="M${100+x} 15Q${130+x} 100 ${90+x} 185" stroke="${d}" stroke-width="4" opacity=".6"/>`).join('')}
-  </g>
-  <circle cx="100" cy="98" r="78" fill="url(#${i}g)"/>
-  <path d="M160 150q22 18 10 30t-30 6" stroke="${hex}" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`};
-const needle=()=>`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="182" rx="70" ry="8" fill="#000" opacity=".15"/><path d="M40 60Q100 230 160 60" stroke="#9c1d4f" stroke-width="5" fill="none"/><rect x="30" y="20" width="14" height="70" rx="7" fill="#d9b27a" transform="rotate(-12 37 55)"/><rect x="156" y="20" width="14" height="70" rx="7" fill="#d9b27a" transform="rotate(12 163 55)"/><path d="M30 22l7-16 7 16z" fill="#c9a067" transform="rotate(-12 37 55)"/><path d="M156 22l7-16 7 16z" fill="#c9a067" transform="rotate(12 163 55)"/></svg>`;
-const rings=()=>`<svg viewBox="0 0 200 200" aria-hidden="true">${['#d9412b','#f5b700','#1f5f6b','#9fd8bf','#9c1d4f','#e8742a'].map((c,i)=>`<circle cx="${55+(i%3)*45}" cy="${70+Math.floor(i/3)*55}" r="18" fill="none" stroke="${c}" stroke-width="7" stroke-dasharray="100 13"/>`).join('')}</svg>`;
-const pic=(p,v)=>p.id==='agulha'?needle():p.id==='marcador'?rings():yarn(C[v||p.v[0]][1]);
+const giro={algodao:'scaleX(-1)',alpaca:'rotate(-14deg)',rustica:'scale(1.12)',meia:'scaleX(-1) rotate(-12deg)',organico:'rotate(-8deg) scale(1.08)',bambu:'rotate(16deg) scale(.96)',mohair:'scaleX(-1) rotate(9deg) scale(.94)'};
+const yarn=(hex,id='')=>`<span class="nv" style="--c:${hex}${giro[id]?`;transform:${giro[id]}`:''}"></span>`;
+const pic=(p,v)=>p.id==='agulha'?'<img src="fotos/croche.webp" width="700" height="700" alt="">':p.id==='marcador'?'<img src="fotos/botoes.webp" width="700" height="700" alt="">':p.id==='kit'?`<span class="duo">${yarn(C[v||p.v[0]][1]).repeat(2).replaceAll('class="nv"','class="nv par"')}</span>`:yarn(C[v||p.v[0]][1],p.id);
 
 let cart=[];try{cart=JSON.parse(localStorage.getItem('novelo-carrinho')||'[]')}catch(e){}
 cart=Array.isArray(cart)?cart.filter(x=>x&&Number.isInteger(x.q)&&x.q>0&&x.q<=30&&P.some(p=>p.id===x.id&&(p.v||p.t).includes(x.v))):[];
@@ -258,15 +264,6 @@ let cupom=null,cep='',freteSel='pac';
 const save=()=>{try{localStorage.setItem('novelo-carrinho',JSON.stringify(cart))}catch(e){};$('cartN').textContent=cart.reduce((s,x)=>s+x.q,0)};
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
 
-$('basket').innerHTML=`<ellipse cx="280" cy="340" rx="230" ry="16" fill="#000" opacity=".25"/>
-  ${[['#f5b700',150,150],['#9fd8bf',240,120],['#d9412b',330,140],['#7fb7e0',410,165],['#efe6d4',200,190],['#6b7b3a',300,200]].map(([c,x,y])=>`<g transform="translate(${x-80} ${y-80}) scale(.8)">${yarn(c).replace(/<svg[^>]*>|<\/svg>/g,'').replace(/<ellipse[^>]*\/>/,'')}</g>`).join('')}
-  <path d="M90 210h380l-34 128H124z" fill="#c99a5b"/>
-  <path d="M90 210h380l-6 22H96z" fill="#e0b675"/>
-  ${Array.from({length:9},(_,i)=>`<path d="M${120+i*40} 236l${-4+i}  100" stroke="#a87a40" stroke-width="3"/>`).join('')}
-  ${[250,275,300].map(y=>`<path d="M${100+(y-232)*.27} ${y}H${460-(y-232)*.27}" stroke="#a87a40" stroke-width="3"/>`).join('')}
-  <rect x="380" y="20" width="12" height="190" rx="6" fill="#d9b27a" transform="rotate(18 386 115)"/>
-  <rect x="400" y="30" width="12" height="180" rx="6" fill="#d9b27a" transform="rotate(28 406 120)"/>
-  <circle cx="352" cy="28" r="10" fill="#9c1d4f"/><circle cx="420" cy="40" r="10" fill="#9c1d4f"/>`;
 
 const st={q:'',cat:[],fib:[],esp:[],max:120,sort:'rel'};
 const cats=['Fios','Kits','Acessórios'],fibs=[...new Set(P.filter(p=>p.fib).map(p=>p.fib))],esps=['Fino','Médio','Grosso'];
@@ -280,7 +277,7 @@ const drawGrid=()=>{
   let r=filt();
   if(st.sort==='asc')r=[...r].sort((a,b)=>a.p-b.p);if(st.sort==='desc')r=[...r].sort((a,b)=>b.p-a.p);if(st.sort==='az')r=[...r].sort((a,b)=>a.n.localeCompare(b.n,'pt'));
   $('count').textContent=`${r.length} ${r.length===1?'produto':'produtos'}`;
-  $('grid').innerHTML=r.length?r.map(p=>`<button class="prod" type="button" data-id="${p.id}" aria-label="${esc(p.n)}, ${brl(p.p)}"><span class="pic">${pic(p)}</span>${p.low?'<span class="badge">Últimas unidades</span>':''}<b>${p.n}</b><small>${p.fib?`${p.fib} · ${p.esp}${p.m?` · ${p.m} m`:''}`:p.cat}</small>${p.v?`<span class="dots">${p.v.map(v=>`<i style="background:${C[v][1]}" title="${C[v][0]}"></i>`).join('')}</span>`:''}<span class="pr">${brl(p.p)}</span></button>`).join(''):'<div class="empty">Nenhum produto com esses filtros. <button class="btn ghost" type="button" data-clear>Limpar filtros</button></div>';
+  $('grid').innerHTML=r.length?r.map(p=>`<button class="prod" type="button" data-id="${p.id}" aria-label="${esc(p.n)}, ${brl(p.p)}"><span class="pic">${pic(p)}</span><b>${p.n}</b><small>${p.fib?`${p.fib}, ${p.esp.toLowerCase()}${p.m?`, ${p.m} m`:''}`:p.cat}</small>${p.v?`<span class="dots">${p.v.map(v=>`<i style="background:${C[v][1]}" title="${C[v][0]}"></i>`).join('')}</span>`:''}<span class="pr">${brl(p.p)}</span>${p.low?'<small class="low">Últimas unidades</small>':''}</button>`).join(''):'<div class="empty">Nenhum produto com esses filtros. <button class="btn ghost" type="button" data-clear>Limpar filtros</button></div>';
 };
 const onF=e=>{const t=e.target;if(t.dataset.k==='max'){st.max=+t.value;drawFilters();drawGrid();document.querySelector(`#${t.closest('#fMob')?'fMob':'fDesk'} [data-k=max]`).focus();return}
   if(t.dataset.k){const k=t.dataset.k;st[k]=t.checked?[...st[k],t.value]:st[k].filter(x=>x!==t.value);drawFilters();drawGrid();document.querySelector(`#${t.closest('#fMob')?'fMob':'fDesk'} [data-k="${k}"][value="${t.value}"]`)?.focus()}};
@@ -295,14 +292,14 @@ const drawP=()=>{
   const p=cur,isC=!!p.v,nome=isC?C[sel][0]:sel;
   const est=p.cat==='Fios'?Math.ceil(EST[p.esp][proj]/p.m):0;
   $('pd').innerHTML=`<div class="big">${pic(p,isC?sel:null)}</div><div class="info">
-  <span style="color:var(--soft)">${p.cat}${p.fib?' · '+p.fib:''}</span><h2>${p.n}</h2><div class="pr">${brl(p.p)}</div><p style="margin:0">${p.d}</p>
+  <span style="color:var(--soft)">${p.cat}${p.fib?', '+p.fib.toLowerCase():''}</span><h2>${p.n}</h2><div class="pr">${brl(p.p)}</div><p style="margin:0">${p.d}</p>
   ${p.m?`<dl><dt>Novelo</dt><dd>${p.g} g · ${p.m} m</dd><dt>Espessura</dt><dd>${p.esp}</dd><dt>Agulha</dt><dd>${p.ag}</dd></dl>`:''}
   ${p.inc?`<ul style="margin:0;padding-left:20px">${p.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   <div><b>${isC?'Cor':'Tamanho'}: ${nome}</b></div>
   <div class="sw" id="sw">${(p.v||p.t).map(v=>isC?`<button type="button" data-v="${v}" aria-pressed="${v===sel}" aria-label="${C[v][0]}"><i style="background:${C[v][1]}"></i>${C[v][0]}</button>`:`<button class="txt" type="button" data-v="${v}" aria-pressed="${v===sel}">${v}</button>`).join('')}</div>
   ${p.low===sel?'<b style="color:#c62828">Últimas unidades desta cor</b>':''}
   ${est?`<div class="calc"><label for="proj"><b>Quantos novelos para o seu projeto?</b></label><select id="proj"><option value="gorro" ${proj==='gorro'?'selected':''}>Gorro adulto</option><option value="cachecol" ${proj==='cachecol'?'selected':''}>Cachecol de 1,6 m</option><option value="sueter" ${proj==='sueter'?'selected':''}>Suéter adulto M</option></select><p>Cerca de <b>${est} ${est===1?'novelo':'novelos'}</b> (${EST[p.esp][proj]} m). É uma estimativa: confira a metragem da sua receita.</p><button class="btn ghost" type="button" id="useEst">Usar ${est} na quantidade</button></div>`:''}
-  <div class="row"><span class="qty"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><span id="qv">${qty}</span><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></span><button class="btn" type="button" id="add">Adicionar · ${brl(p.p*qty)}</button></div></div>`;
+  <div class="row"><span class="qty"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><span id="qv">${qty}</span><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></span><button class="btn" type="button" id="add">Adicionar por ${brl(p.p*qty)}</button></div></div>`;
 };
 $('pd').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -325,14 +322,14 @@ const totals=()=>{
 const label=x=>{const p=P.find(q=>q.id===x.id);return{p,nm:p.v?C[x.v][0]:x.v}};
 const drawCart=()=>{
   const T=totals();
-  $('items').innerHTML=cart.length?cart.map((x,i)=>{const{p,nm}=label(x);return`<div class="li">${pic(p,p.v?x.v:null)}<b>${p.n}</b><span>${brl(p.p*x.q)}</span><small>${nm}</small><span class="row" style="grid-column:2/4;justify-content:space-between"><span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Diminuir">−</button><span>${x.q}</span><button type="button" data-i="${i}" data-d="1" aria-label="Aumentar">+</button></span><button class="rm" type="button" data-rm="${i}">Remover</button></span></div>`}).join(''):'<div class="empty">Seu carrinho está vazio.<br><br><button class="btn" type="button" data-close>Ver os fios</button></div>';
+  $('items').innerHTML=cart.length?cart.map((x,i)=>{const{p,nm}=label(x);return`<div class="li"><span class="th">${pic(p,p.v?x.v:null)}</span><b>${p.n}</b><span>${brl(p.p*x.q)}</span><small>${nm}</small><span class="row" style="grid-column:2/4;justify-content:space-between"><span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Diminuir">−</button><span>${x.q}</span><button type="button" data-i="${i}" data-d="1" aria-label="Aumentar">+</button></span><button class="rm" type="button" data-rm="${i}">Remover</button></span></div>`}).join(''):'<div class="empty">Seu carrinho está vazio.<br><br><button class="btn" type="button" data-close>Ver os fios</button></div>';
   const falta=Math.max(0,250-T.base);
   $('cf').innerHTML=cart.length?`
   <div class="ln"><span>${falta?`Faltam ${brl(falta)} para o frete grátis`:'Frete econômico grátis'}</span></div><div class="prog"><i style="width:${Math.min(100,T.base/250*100)}%"></i></div>
   <div class="in2"><input id="cup" placeholder="Cupom" aria-label="Cupom de desconto" value="${cupom||''}"><button class="btn ghost" type="button" id="apCup">${cupom?'Remover':'Aplicar'}</button></div>
   <div class="in2"><input id="cep" inputmode="numeric" placeholder="CEP" aria-label="CEP para calcular o frete" value="${cep}" maxlength="9"><button class="btn ghost" type="button" id="calcF">Calcular</button></div>
   <p class="err" id="cerr" role="alert"></p>
-  ${T.opts.map(o=>`<label class="opt"><input type="radio" name="fr" value="${o.id}" ${T.fr.id===o.id?'checked':''}><b>${o.n}</b><span>${o.v?brl(o.v):'Grátis'}</span><small>${T.f[0]} · até ${o.d} dias úteis</small></label>`).join('')}
+  ${T.opts.map(o=>`<label class="opt"><input type="radio" name="fr" value="${o.id}" ${T.fr.id===o.id?'checked':''}><b>${o.n}</b><span>${o.v?brl(o.v):'Grátis'}</span><small>${T.f[0]}, até ${o.d} dias úteis</small></label>`).join('')}
   <div class="ln"><span>Subtotal</span><span>${brl(T.sub)}</span></div>
   ${cupom?`<div class="ln"><span>Cupom ${cupom}</span><span class="ok">−${brl(T.desc)}</span></div>`:''}
   <div class="ln"><span>Frete</span><span>${T.fr?(T.fr.v?brl(T.fr.v):'Grátis'):'informe o CEP'}</span></div>
@@ -357,10 +354,10 @@ const STEPS=['Identificação','Entrega','Pagamento','Confirmação'];
 const drawCo=()=>{
   const T=totals(),pixOff=buyer.pag==='pix'?T.tot*.05:0;
   const head=`<h2 id="cot">Finalizar compra</h2><ol class="steps">${STEPS.map((s,i)=>`<li class="${i<step?'done':i===step?'on':''}">${s}</li>`).join('')}</ol>`;
-  const side=`<div class="sumbox">${cart.map(x=>{const{p,nm}=label(x);return`<div class="ln"><span>${x.q} × ${p.n} · ${nm}</span><span>${brl(p.p*x.q)}</span></div>`}).join('')}${cupom?`<div class="ln"><span>Cupom</span><span class="ok">−${brl(T.desc)}</span></div>`:''}<div class="ln"><span>Frete ${T.fr.n.toLowerCase()}</span><span>${T.fr.v?brl(T.fr.v):'Grátis'}</span></div>${pixOff?`<div class="ln"><span>Desconto Pix</span><span class="ok">−${brl(pixOff)}</span></div>`:''}<div class="ln t"><span>Total</span><span>${brl(T.tot-pixOff)}</span></div></div>`;
+  const side=`<div class="sumbox">${cart.map(x=>{const{p,nm}=label(x);return`<div class="ln"><span>${x.q} × ${p.n}, ${nm}</span><span>${brl(p.p*x.q)}</span></div>`}).join('')}${cupom?`<div class="ln"><span>Cupom</span><span class="ok">−${brl(T.desc)}</span></div>`:''}<div class="ln"><span>Frete ${T.fr.n.toLowerCase()}</span><span>${T.fr.v?brl(T.fr.v):'Grátis'}</span></div>${pixOff?`<div class="ln"><span>Desconto Pix</span><span class="ok">−${brl(pixOff)}</span></div>`:''}<div class="ln t"><span>Total</span><span>${brl(T.tot-pixOff)}</span></div></div>`;
   let body='';
   if(step===0)body=`<form id="cf0"><label>Nome completo<input type="text" id="nome" required pattern=".*\\S.*" autocomplete="name" value="${esc(buyer.nome)}"></label><label>E-mail<input type="email" id="email" required autocomplete="email" value="${esc(buyer.email)}"></label><button class="btn" type="submit">Continuar para entrega</button></form>`;
-  if(step===1)body=`<form id="cf1"><p style="margin:0">CEP <b>${cep.slice(0,5)}-${cep.slice(5)}</b> · ${T.f[0]} · ${T.fr.n}, até ${T.fr.d} dias úteis</p><div class="pair"><label>Endereço<input type="text" id="end" required pattern=".*\\S.*" autocomplete="street-address" value="${esc(buyer.end)}"></label><label>Número e complemento<input type="text" id="num" required pattern=".*\\S.*" value="${esc(buyer.num)}"></label></div><div class="row"><button class="btn ghost" type="button" data-back>Voltar</button><button class="btn" type="submit">Continuar para pagamento</button></div></form>`;
+  if(step===1)body=`<form id="cf1"><p style="margin:0">CEP <b>${cep.slice(0,5)}-${cep.slice(5)}</b>, ${T.f[0]}. ${T.fr.n}, até ${T.fr.d} dias úteis</p><div class="pair"><label>Endereço<input type="text" id="end" required pattern=".*\\S.*" autocomplete="street-address" value="${esc(buyer.end)}"></label><label>Número e complemento<input type="text" id="num" required pattern=".*\\S.*" value="${esc(buyer.num)}"></label></div><div class="row"><button class="btn ghost" type="button" data-back>Voltar</button><button class="btn" type="submit">Continuar para pagamento</button></div></form>`;
   if(step===2)body=`<form id="cf2"><label class="opt"><input type="radio" name="pag" value="pix" ${buyer.pag==='pix'?'checked':''}><b>Pix</b><span class="ok">5% off</span><small>O código aparece depois de confirmar o pedido.</small></label><label class="opt"><input type="radio" name="pag" value="cartao" ${buyer.pag==='cartao'?'checked':''}><b>Cartão de crédito</b><span>até 3× sem juros</span><small>Os dados do cartão seriam digitados no ambiente seguro do provedor de pagamento, fora desta página.</small></label><label class="opt"><input type="radio" name="pag" value="boleto" ${buyer.pag==='boleto'?'checked':''}><b>Boleto</b><span></span><small>Vence em 2 dias úteis; o pedido sai depois da compensação.</small></label><p class="err">Demonstração: nenhum pagamento é processado.</p><div class="row"><button class="btn ghost" type="button" data-back>Voltar</button><button class="btn" type="submit">Confirmar pedido · ${brl(T.tot-pixOff)}</button></div></form>`;
   if(step===3){
     $('cob').innerHTML=`<div style="display:grid;gap:14px;justify-items:start"><div class="done-pic">${yarn('#9fd8bf')}</div><h2 id="cot">Pedido ${buyer.ped} confirmado</h2><p class="lead" style="margin:0">Obrigado, ${esc(buyer.nome.split(' ')[0])}. Nesta demonstração nada foi cobrado nem enviado; numa loja de verdade, o resumo chegaria em ${esc(buyer.email)}.</p>${side}<button class="btn" type="button" data-close>Voltar à loja</button></div>`;return;

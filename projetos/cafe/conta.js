@@ -273,7 +273,7 @@
   G.rota(/^\/conta\/favoritos$/, (app) => {
     const u = G.usuario();
     const l = u.favoritos.map(G.produto).filter((p) => p && p.ativo);
-    moldura(app, 'favoritos', 'Favoritos', l.length ? `<ul class="favs">${l.map((p) => `<li><div class="mini">${G.svgProduto(p, '')}</div><div><a href="#/produto/${p.id}"><b>${esc(p.nome)}</b></a><small>a partir de ${G.dinheiro(Math.min(...p.variantes.map((v) => G.precoUnit(p, v))))}</small></div><button type="button" class="lnk" data-desfav="${p.id}">Remover</button></li>`).join('')}</ul>`
+    moldura(app, 'favoritos', 'Favoritos', l.length ? `<ul class="favs">${l.map((p) => `<li><div class="mini">${G.fotoProduto(p, '')}</div><div><a href="#/produto/${p.id}"><b>${esc(p.nome)}</b></a><small>a partir de ${G.dinheiro(Math.min(...p.variantes.map((v) => G.precoUnit(p, v))))}</small></div><button type="button" class="lnk" data-desfav="${p.id}">Remover</button></li>`).join('')}</ul>`
       : '<div class="vazio"><p><b>Nenhum favorito ainda.</b></p><p>Toque em “Favoritar” na página de um café para guardá-lo aqui.</p><a class="btn" href="#/">Explorar a loja</a></div>');
     $$('[data-desfav]', app).forEach((b) => b.addEventListener('click', () => { G.atualizarUsuario(u.id, (x) => { x.favoritos = x.favoritos.filter((f) => f !== b.dataset.desfav); }); G.avisar('Removido dos favoritos.'); G.render(); }));
   });

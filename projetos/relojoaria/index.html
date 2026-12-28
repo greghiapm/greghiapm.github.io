@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-czfSLqh1ruzLQVO1POIgLC3ncu7VVUeeh2Fmp76wHfs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-C4YDFktOnp1rLHXNTMvhVy+5u2muk11oWHs/Li0RxUw=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de área do cliente para assistência técnica | Ponteiro</title>
 <meta name="description" content="Área do cliente de uma relojoaria fictícia: acompanhamento do conserto e aprovação do orçamento item a item.">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--r:6px;--autora-fundo:#1a2f7d;
 --bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#121316,#eeeff2);--soft:light-dark(#5b5f69,#a8acb6);
 --blue:light-dark(#2346c8,#7f9bff);--brass:#c9a14a;--ok:light-dark(#1f7a4a,#5fd396);--card:light-dark(#f4f5f7,#1a1c20);--line:light-dark(#e2e4e9,#2c2f36)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -39,31 +39,28 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
 nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .logo{font:600 24px Jost,sans-serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
-nav a:not(.logo){text-decoration:none;font-weight:500;padding:10px 2px}
-nav a:not(.logo):hover{color:var(--blue)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;font:600 16px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--blue);color:#fff}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;font-weight:500;padding:10px 0}
+nav .links a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r);font:600 16px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--blue);color:light-dark(#fff,#0f1330)}
 .btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
-#mv{width:100%;max-width:520px;display:block;margin-inline:auto}
-.spin{transform-box:fill-box;transform-origin:center;animation:sp var(--t,20s) linear infinite}
-.rev{animation-direction:reverse}
-.bal{transform-box:fill-box;transform-origin:center;animation:bal .5s ease-in-out infinite alternate}
-@keyframes sp{to{transform:rotate(360deg)}}
-@keyframes bal{from{transform:rotate(-110deg)}to{transform:rotate(110deg)}}
-@media(prefers-reduced-motion:reduce){.spin,.bal{animation:none}}
+.hero.in{max-width:none;padding-right:max(5vw,calc((100vw - 1240px)/2))}
+#topo.band{padding:0}
+#topo .foto{display:block;width:100%;height:100%;min-height:600px;object-fit:cover;align-self:stretch}
+#topo .hero>div{padding-block:clamp(32px,4vw,64px)}
+.svcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);align-items:start}
+.svcs .foto{display:block;width:100%;height:auto}
 .find{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
-.find input{flex:1 1 200px;font:600 18px Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:12px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
+.find input{flex:1 1 200px;font:600 18px Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:12px 16px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
 .ex{font-size:14px;color:var(--soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ex button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Jost,sans-serif;cursor:pointer}
+.ex button{min-height:44px;padding:0 6px;border:0;background:none;color:var(--blue);font:500 15px Jost,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #err{color:#c62828;min-height:1.5em;margin:6px 0 0;font-weight:500}
-.os{border:1.5px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-top:16px;display:grid;gap:18px}
-.os .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.os .top span{color:var(--soft);font-size:15px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px;background:var(--card)}
-.pill i{width:9px;height:9px;border-radius:50%;background:var(--blue)}
-.pill.wait i{background:#e08a00}.pill.done i{background:var(--ok)}
+.os{border-top:2px solid var(--ink);padding-top:20px;margin-top:16px;display:grid;gap:20px}
+.os .top h3{font-size:28px}
+.os .top span{color:var(--soft)}
 ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .tl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding-bottom:16px;position:relative}
 .tl li::before{content:"";position:absolute;left:13px;top:24px;bottom:0;width:2px;background:var(--line)}
@@ -71,41 +68,44 @@ ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .tl .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:700;position:relative;z-index:1}
 .tl .done .dot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .tl .done::before{background:var(--ink)}
-.tl .now .dot{border-color:var(--blue);box-shadow:0 0 0 5px light-dark(#2346c822,#7f9bff33)}
+.tl .now .dot{border:8px solid var(--blue)}
 .tl .now b{color:var(--blue)}
 .tl small{color:var(--soft);font-size:14px;display:block}
 .tl time{font-size:14px;color:var(--soft);white-space:nowrap}
 .alt{background:var(--card)}
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.items{display:grid;gap:10px}
-.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.items{background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-bottom:1px solid var(--line);padding:16px;cursor:pointer}
+.it:last-child{border-bottom:0}
 .it input{width:22px;height:22px;accent-color:var(--blue);margin:0}
 .it small{grid-column:2/4;color:var(--soft);font-size:14px}
 .it .pr{font-weight:600;white-space:nowrap}
 .it.req{cursor:default}
 .it.off .pr,.it.off b{text-decoration:line-through;color:var(--soft)}
-.sum{background:var(--bg);border-radius:16px;padding:24px;display:grid;gap:10px;border:1.5px solid var(--line)}
+.sum{background:var(--bg);border-radius:var(--r);padding:24px;display:grid;gap:10px;border:1px solid var(--line)}
 .sum .tot{font:600 clamp(36px,4.5vw,48px) Jost,sans-serif}
 .sum .row{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}
 .sum .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 #amsg{min-height:1.5em;margin:0;font-size:15px}
 .mr{display:grid;gap:10px;margin-top:24px;max-width:900px}
 .mrow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5em;gap:14px;align-items:center;font-size:15px}
-.axisz{position:relative;height:28px;background:var(--card);border-radius:6px}
+.axisz{position:relative;height:28px;background:var(--card);border-radius:2px}
 .axisz::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
-.band8{position:absolute;top:0;bottom:0;background:light-dark(#1f7a4a1f,#5fd39626);border-radius:4px}
-.mbar{position:absolute;top:6px;bottom:6px;background:var(--blue);border-radius:4px}
+.band8{position:absolute;top:0;bottom:0;background:light-dark(#1f7a4a1f,#5fd39626);border-radius:2px}
+.mbar{position:absolute;top:6px;bottom:6px;background:var(--blue);border-radius:2px}
 .mrow b{text-align:right}
 .legend{font-size:14px;color:var(--soft);margin-top:10px}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:24px;border-top:1.5px solid var(--ink)}
-.svc div{padding:18px 18px 18px 0;display:grid;gap:4px}
-.svc b{font-size:20px;color:var(--blue)}
-.svc p{margin:0;color:var(--soft)}
+.svc{display:grid;gap:22px;margin-top:20px}
+.svc .ln{display:flex;gap:10px;align-items:baseline}
+.svc .ln::before{content:"";order:1;flex:1;min-width:16px;border-bottom:2px dotted var(--soft)}
+.svc b{order:2;font-weight:600;white-space:nowrap}
+.svc p{margin:4px 0 0;color:var(--soft)}
 footer{background:var(--ink);color:var(--bg)}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer small{font-size:14px;opacity:.8}
 [hidden]{display:none!important}
-@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}#mv{max-width:340px}nav .links{display:none}.mrow{grid-template-columns:minmax(0,1fr) 4em}.mrow .axisz{grid-column:1/-1;grid-row:2}}
+@media(max-width:480px){.svc h3{font-size:19px}.svc b{font-size:15px}.svc .ln::before{min-width:8px}}
+@media(max-width:860px){.hero,.two,.svc{grid-template-columns:minmax(0,1fr)}#topo .hero{padding:0}#topo .hero>div{padding:28px max(5vw,16px) 40px}#topo .foto{min-height:0;height:62vw}.svcs{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.mrow{grid-template-columns:minmax(0,1fr) 4em}.mrow .axisz{grid-column:1/-1;grid-row:2}}
 </style>
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/relojoaria/","url":"https://greghi.dev/projetos/relojoaria/","name":"Modelo de área do cliente para assistência técnica | Ponteiro","description":"Área do cliente de uma relojoaria fictícia: acompanhamento do conserto e aprovação do orçamento item a item.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
@@ -116,7 +116,7 @@ footer small{font-size:14px;opacity:.8}
 </div></nav>
 
 <header id="topo" class="band"><div class="in hero">
-  <svg id="mv" viewBox="0 0 400 400" role="img" aria-label="Movimento mecânico de relógio com engrenagens e balanço em funcionamento"></svg>
+  <img class="foto" src="fotos/engrenagens.webp" width="615" height="769" alt="Engrenagens de latão de um relógio desmontadas sobre a bancada">
   <div>
     <h1>Acompanhe o conserto do seu relógio</h1>
     <p class="lead">Digite o código que está no recibo da ordem de serviço.</p>
@@ -150,44 +150,25 @@ footer small{font-size:14px;opacity:.8}
   <p class="legend">Segundos por dia em cada posição. A faixa verde é a nossa meta para um relógio mecânico antigo depois da revisão: até 8 segundos para mais ou para menos.</p>
 </div></section>
 
-<section id="servicos" class="band alt"><div class="in">
-  <h2>Serviços</h2>
+<section id="servicos" class="band alt"><div class="in svcs">
+  <img class="foto" src="fotos/bolso.webp" width="1023" height="682" alt="Relógio de bolso com tampa vermelha e corrente de latão sobre madeira" loading="lazy">
+  <div><h2>Serviços</h2>
   <div class="svc">
-    <div><b>a partir de R$ 650</b><h3>Revisão de mecânico</h3><p>Desmontagem, limpeza, lubrificação e regulagem.</p></div>
-    <div><b>a partir de R$ 90</b><h3>Bateria e vedação</h3><p>Troca com teste de estanqueidade na hora.</p></div>
-    <div><b>a partir de R$ 380</b><h3>Vidro de safira</h3><p>Cortado na medida da caixa original.</p></div>
-    <div><b>sob avaliação</b><h3>Relógio de bolso</h3><p>Peças feitas à mão quando não existem mais.</p></div>
-  </div>
+    <div><div class="ln"><h3>Revisão de mecânico</h3><b>a partir de R$ 650</b></div><p>Desmontagem, limpeza, lubrificação e regulagem.</p></div>
+    <div><div class="ln"><h3>Bateria e vedação</h3><b>a partir de R$ 90</b></div><p>Troca com teste de estanqueidade na hora.</p></div>
+    <div><div class="ln"><h3>Vidro de safira</h3><b>a partir de R$ 380</b></div><p>Cortado na medida da caixa original.</p></div>
+    <div><div class="ln"><h3>Relógio de bolso</h3><b>sob avaliação</b></div><p>Peças feitas à mão quando não existem mais.</p></div>
+  </div></div>
 </div></section>
 
 <footer class="band"><div class="in">
   <span class="logo">Ponteiro</span>
-  <small>Relojoaria fictícia, criada como projeto de portfólio. Ordens, valores e testes são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
+  <small>Relojoaria fictícia, criada como projeto de portfólio. Ordens, valores e testes são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#relojoaria">Créditos das fotos</a></small>
 </div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const gear=(r,n,fill)=>{let d='';const ri=r-r*0.12;for(let i=0;i<n;i++){const a=i/n*2*Math.PI,s=Math.PI/n*.5;const pts=[[ri,a-s*1.4],[r,a-s*.7],[r,a+s*.7],[ri,a+s*1.4]];pts.forEach(([R,A],j)=>{d+=(i===0&&j===0?'M':'L')+(R*Math.cos(A)).toFixed(1)+' '+(R*Math.sin(A)).toFixed(1)})}return`<path d="${d}Z" fill="${fill}"/>`};
-const wheel=(x,y,r,n,t,rev,sp)=>`<g transform="translate(${x} ${y})"><g class="spin${rev?' rev':''}" style="--t:${t}s">${gear(r,n,'#c9a14a')}<circle r="${r*.78}" fill="#b08a36"/>${sp?Array.from({length:4},(_,i)=>`<rect x="-3" y="${-r*.72}" width="6" height="${r*1.44}" fill="#c9a14a" transform="rotate(${i*45})"/>`).join(''):''}<circle r="${r*.22}" fill="#c9a14a"/></g><circle r="5" fill="#c2185b"/><circle r="2" fill="#f7a8c4"/></g>`;
-$('mv').innerHTML=`
-<circle cx="200" cy="200" r="196" fill="#8a8f99"/><circle cx="200" cy="200" r="186" fill="#d8dbe0"/><circle cx="200" cy="200" r="172" fill="#9da3ad"/>
-<defs><clipPath id="mc"><circle cx="200" cy="200" r="168"/></clipPath></defs><circle cx="200" cy="200" r="168" fill="#c3c8cf"/>
-<g stroke="#b3b8c0" stroke-width="2" opacity=".8" clip-path="url(#mc)">${Array.from({length:18},(_,i)=>`<path d="M${40+i*18} 60Q${200} ${200} ${40+i*18} 340" fill="none"/>`).join('')}</g>
-${wheel(150,160,62,60,40,0,1)}
-${wheel(250,150,38,40,26,1,1)}
-${wheel(240,245,30,30,14,0,1)}
-${wheel(175,270,22,24,8,1,0)}
-<path d="M60 120Q120 70 200 74L300 92Q330 110 322 140L260 120Q200 106 120 140Z" fill="#aeb4bc" stroke="#8a8f99" stroke-width="2"/>
-<g transform="translate(285 285)">
-  <circle r="46" fill="#aeb4bc" stroke="#8a8f99" stroke-width="2"/>
-  <g class="bal"><circle r="38" fill="none" stroke="#c9a14a" stroke-width="7"/><path d="M-38 0H38M0 -38V38" stroke="#c9a14a" stroke-width="4"/><circle r="38" fill="none" stroke="#9a7428" stroke-width="1.5"/></g>
-  <path d="M0 0m3 0a3 3 0 1 1-6 0a6 6 0 1 1 12 0a9 9 0 1 1-18 0a12 12 0 1 1 24 0a15 15 0 1 1-30 0" fill="none" stroke="#2346c8" stroke-width="1.4"/>
-  <circle r="5" fill="#c2185b"/>
-</g>
-<g fill="#5b616b">${[[70,200],[330,200],[200,40],[110,320],[120,90],[300,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8"/><path d="M${x-6} ${y}h12" stroke="#c3c8cf" stroke-width="2.5"/>`).join('')}</g>
-<g fill="#c2185b">${[[90,240],[330,160],[150,95]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5"/>`).join('')}</g>
-<text x="200" y="372" text-anchor="middle" font-family="Jost,sans-serif" font-size="14" fill="#5b616b">21 rubis</text>`;
 
 const ETAPAS=[['rec','Recebido','Relógio fotografado e lacrado'],['diag','Diagnóstico','Aberto na bancada e avaliado'],['aprov','Aguardando aprovação','O orçamento está logo abaixo'],['rev','Em revisão','Desmontagem, limpeza e montagem'],['teste','Teste de marcha','Cinco posições, durante três dias'],['pronto','Pronto para retirada','Rua Augusta, 1500, de terça a sábado']];
 const OS={
@@ -209,14 +190,14 @@ $('ff').addEventListener('submit',e=>{e.preventDefault();load($('code').value.tr
 const drawOS=()=>{
   const o=OS[cur],ei=ETAPAS.findIndex(x=>x[0]===o.e);
   const cls=o.e==='aprov'?'wait':o.e==='pronto'?'done':'';
-  $('os').innerHTML=`<div class="top"><div><h3>${cur}</h3><span>${o.r}</span></div><span class="pill ${cls}"><i></i>${ETAPAS[ei][1]}</span></div>
+  $('os').innerHTML=`<div class="top"><h3>${ETAPAS[ei][1]}</h3><span>${cur}, ${o.r[0].toLowerCase()+o.r.slice(1)}</span></div>
   <ol class="tl">${ETAPAS.map((x,i)=>`<li class="${i<ei||o.e==='pronto'?'done':i===ei?'now':''}"><span class="dot">${i<ei||o.e==='pronto'?'✓':''}</span><div><b>${x[1]}</b><small>${x[2]}</small></div><time>${o.dt[x[0]]?fd(o.dt[x[0]]):''}</time></li>`).join('')}</ol>`;
 };
 const drawOrc=()=>{
   const o=OS[cur],lock=o.e!=='aprov';
   $('oh').textContent=`Orçamento de ${cur}`;
   $('ol').textContent=lock?'Este orçamento já foi aprovado. Os itens ficam aqui para consulta.':`${o.cl}, os itens obrigatórios já estão marcados. Escolha os opcionais e aprove para a revisão começar.`;
-  $('items').innerHTML=o.it.map((x,i)=>`<label class="it${x[3]?' req':''}${x[4]?'':' off'}"><input type="checkbox" data-i="${i}" ${x[4]||x[3]?'checked':''} ${x[3]||lock?'disabled':''}><b>${x[0]}${x[3]?' · obrigatório':''}</b><span class="pr">${brl(x[2])}</span>${x[1]?`<small>${x[1]}</small>`:''}</label>`).join('');
+  $('items').innerHTML=o.it.map((x,i)=>`<label class="it${x[3]?' req':''}${x[4]?'':' off'}"><input type="checkbox" data-i="${i}" ${x[4]||x[3]?'checked':''} ${x[3]||lock?'disabled':''}><b>${x[0]}${x[3]?' (obrigatório)':''}</b><span class="pr">${brl(x[2])}</span>${x[1]?`<small>${x[1]}</small>`:''}</label>`).join('');
   o.it.forEach(x=>{if(x[3])x[4]=1});
   $('items').querySelectorAll('.it').forEach((l,i)=>l.classList.toggle('off',!o.it[i][4]));
   $('tot').textContent=brl(o.it.reduce((s,x)=>s+(x[4]?x[2]:0),0));

@@ -6,7 +6,7 @@
 
   function moldura(app, aba, corpo) {
     app.innerHTML = `<section class="band admin"><div class="in">
-      <div class="admin-topo"><div><p class="sobre">Painel de vendas</p><h1>${ABAS.find((a) => a[0] === aba)[1]}</h1></div><p class="dica">Dados de demonstração gerados na primeira carga.</p></div>
+      <div class="admin-topo"><div><h1>${ABAS.find((a) => a[0] === aba)[1]}</h1></div><p class="dica">Dados de demonstração gerados na primeira carga.</p></div>
       <nav class="abas" aria-label="Seções do painel">${ABAS.map(([id, t]) => `<a href="#/admin${id ? '/' + id : ''}" ${id === aba ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
       ${corpo}</div></section>`;
   }
@@ -118,7 +118,7 @@
     const l = G.produtos();
     moldura(app, 'produtos', `<p class="dica">Altere preço e estoque por variação ou desative um produto: a loja reflete na hora.</p>
       <ul class="adm-produtos">${l.map((p) => `<li><form class="form-prod" data-prod="${p.id}" novalidate>
-        <div class="fp-cab"><div class="mini">${G.svgProduto(p, '')}</div><div><b>${esc(p.nome)}</b><small>${p.tipo === 'cafe' ? 'Café' : 'Acessório'} · ${G.estoqueTotal(p)} em estoque</small></div>
+        <div class="fp-cab"><div class="mini">${G.fotoProduto(p, '')}</div><div><b>${esc(p.nome)}</b><small>${p.tipo === 'cafe' ? 'Café' : 'Acessório'} · ${G.estoqueTotal(p)} em estoque</small></div>
           <label class="chk"><input type="checkbox" name="ativo" id="ativo-${p.id}" ${p.ativo ? 'checked' : ''}> Ativo na loja</label></div>
         <div class="tabela-rolagem"><table class="tabela compacta"><thead><tr><th scope="col">Variação</th><th scope="col">Preço (R$)</th><th scope="col">Estoque</th></tr></thead><tbody>
         ${p.variantes.map((v) => `<tr><th scope="row">${esc(v.rotulo)}</th><td><label class="sr" for="pr-${p.id}-${v.id}">Preço de ${esc(p.nome)} ${esc(v.rotulo)}</label><input id="pr-${p.id}-${v.id}" type="number" step="0.01" min="0.01" value="${v.preco.toFixed(2)}" data-campo="preco" data-v="${v.id}"></td>

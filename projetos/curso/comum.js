@@ -38,7 +38,7 @@ const CURSO = {
       A('m4a4', 'Reservas de branco', '13:50'), A('m4a5', 'Sal, esponja e outras texturas', '12:25')] },
     { id: 'm5', titulo: 'Projetos guiados', aulas: [
       A('m5a1', 'Céu de fim de tarde', '22:40'), A('m5a2', 'Paisagem com montanhas', '26:15'), A('m5a3', 'Folhagens e flores soltas', '24:30'),
-      A('m5a4', 'Xícara de café: um objeto simples', '21:55'), A('m5a5', 'Sua primeira composição completa', '28:20')] },
+      A('m5a4', 'Maçã e pera: dois objetos simples', '21:55'), A('m5a5', 'Sua primeira composição completa', '28:20')] },
     { id: 'bonus', bonus: true, titulo: 'Bônus: presentes em aquarela', aulas: [
       A('b1', 'Cartões de aniversário', '15:10'), A('b2', 'Marcadores de página', '11:40'), A('b3', 'Fotografando e vendendo suas peças', '18:25')] },
   ],
@@ -238,6 +238,7 @@ function criarPlayer(el, { titulo, duracao, inicial = 0, ticks = 150, aoProgress
       <defs><filter id="${uid}-f"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></defs>
       <rect width="640" height="360" fill="var(--p-papel)"/>
       <g filter="url(#${uid}-f)" fill="none" stroke-linecap="round" opacity=".85">${PINCELADAS.map((p) => `<path d="${p.d}" stroke="${p.c}" stroke-width="${p.w}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`).join('')}</g>
+      <image class="pl-capa" href="fotos/godes.webp" width="640" height="360" preserveAspectRatio="xMidYMid slice"/><rect class="pl-capa" width="640" height="62" fill="var(--p-papel)"/>
       <text x="24" y="40" class="pl-tit">${esc(titulo)}</text>
       <g class="pl-big"><circle cx="320" cy="180" r="44"/><path d="M306 158 L344 180 L306 202Z"/></g>
     </svg>
@@ -252,6 +253,7 @@ function criarPlayer(el, { titulo, duracao, inicial = 0, ticks = 150, aoProgress
     PINCELADAS.forEach((pc, i) => { const k = Math.max(0, Math.min(1, (p - pc.a) / (pc.b - pc.a))); paths[i].setAttribute('stroke-dashoffset', String(100 - k * 100)); });
     bar.value = String(Math.round(p * 1000));
     bar.setAttribute('aria-valuetext', relogio(t) + ' de ' + relogio(duracao));
+    raiz.classList.toggle('comecou', t > 0);
     tempo.textContent = relogio(t) + ' / ' + relogio(duracao);
   }
   function estado(tocando) { raiz.classList.toggle('tocando', tocando); btn.setAttribute('aria-label', tocando ? 'Pausar vídeo' : 'Reproduzir vídeo'); btn.setAttribute('aria-pressed', String(tocando)); }

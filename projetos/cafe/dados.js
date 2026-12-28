@@ -32,8 +32,8 @@ window.GN_DADOS = (function () {
       variantes: [v('01', 'Tamanho 01 (1–2 xícaras)', 89.9, 8), v('02', 'Tamanho 02 (2–4 xícaras)', 109.9, 6)] },
     { id: 'moedor', nome: 'Moedor Manual de Mós Cônicas', tipo: 'acessorio', categoria: 'Moagem', cor: '#9aa3a8', descricao: 'Mós de aço inox com 30 regulagens, do espresso à prensa. Corpo de alumínio.',
       variantes: [v('un', 'Unidade', 329.9, 5)] },
-    { id: 'balanca', nome: 'Balança com Cronômetro', tipo: 'acessorio', categoria: 'Medição', cor: '#2b2b2b', descricao: 'Precisão de 0,1 g e cronômetro embutido para acertar a receita toda vez.',
-      variantes: [v('un', 'Unidade', 189.9, 7)] },
+    { id: 'moka', nome: 'Cafeteira Italiana de Alumínio', tipo: 'acessorio', categoria: 'Preparo', cor: '#2b2b2b', descricao: 'Café forte e encorpado direto no fogão. Cabo que não esquenta e filtro fácil de lavar.',
+      variantes: [v('3', '3 xícaras', 129.9, 7), v('6', '6 xícaras', 169.9, 4)] },
     { id: 'prensa', nome: 'Prensa Francesa de Vidro', tipo: 'acessorio', categoria: 'Preparo', cor: '#b07d4f', descricao: 'Vidro borossilicato e filtro de malha dupla. Café encorpado em 4 minutos.',
       variantes: [v('350', '350 ml', 119.9, 9), v('600', '600 ml', 149.9, 0)] },
   ];
@@ -46,9 +46,16 @@ window.GN_DADOS = (function () {
     [4, 'Ótimo custo-benefício para um especial. Vou recomprar.'],
     [3, 'Bom, mas eu prefiro torras mais escuras. Questão de gosto.'],
   ];
+  const textosAcess = [
+    [5, 'Chegou bem embalado e funciona como descrito.'],
+    [4, 'Bom acabamento. Uso todo dia de manhã.'],
+    [5, 'Simples de limpar e de guardar.'],
+    [4, 'Fez diferença no preparo aqui em casa.'],
+    [5, 'Comprei para presente e agradou.'],
+  ];
   const produtos = cafes.concat(acess).map((p, i) => {
     const n = 2 + (i % 3);
-    p.avaliacoes = Array.from({ length: n }, (_, k) => { const t = textos[(i + k * 2) % textos.length]; return { autor: nomes[(i + k) % nomes.length], nota: t[0], texto: t[1], data: new Date(Date.now() - (k * 9 + i + 3) * 864e5).toISOString() }; });
+    p.avaliacoes = Array.from({ length: n }, (_, k) => { const lista = p.tipo === 'cafe' ? textos : textosAcess; const t = lista[(i + k * 2) % lista.length]; return { autor: nomes[(i + k) % nomes.length], nota: t[0], texto: t[1], data: new Date(Date.now() - (k * 9 + i + 3) * 864e5).toISOString() }; });
     p.ativo = true;
     return p;
   });

@@ -1,0 +1,7 @@
+:root{color-scheme:light dark}
+body{margin:0;font:1rem/1.6 system-ui,sans-serif;background:light-dark(#fff,#161616);color:light-dark(#1d1d1d,#eee)}
+main{max-width:46rem;margin:auto;padding:2.5rem 1.25rem 4rem}
+h1,h2{line-height:1.2}h2{margin-top:2.5rem}
+ul{list-style:none;padding:0;margin:0}
+li{padding:.5rem 0;border-top:1px solid light-dark(#ddd,#3a3a3a);overflow-wrap:anywhere}
+a{color:inherit}

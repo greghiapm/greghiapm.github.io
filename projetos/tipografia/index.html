@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-wJpHGcBI16uUQVWas3X2kFtE9AhawQ/4KUPjxfNoEjs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-OkS53+/Ugs9DiRjKjtQUKKAomTL8NfnIHPmkN5VBFYs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para gráfica e produtos personalizados | Prensa</title>
 <meta name="description" content="Site demonstrativo de uma oficina fictícia de letterpress: digite o texto, veja a prova impressa e calcule o orçamento.">
@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700&family=Bungee&family=Rye&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--r:4px;--autora-fundo:#0b1a5e;
 --bg:light-dark(#ffffff,#0d1024);--ink:light-dark(#121638,#eef0fb);--soft:light-dark(#4d5278,#aab0d6);
---cob:light-dark(#1d3fc4,#16297f);--red:#e8392b;--card:light-dark(#eef1fd,#171c3d);--line:light-dark(#d5dbf6,#2a3166)}
+--cob:light-dark(#1d3fc4,#16297f);--red:#d92f22;--card:light-dark(#eef1fd,#171c3d);--line:light-dark(#d5dbf6,#2a3166)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -40,19 +40,20 @@ nav{position:sticky;top:0;z-index:5;background:var(--cob);color:#fff;padding:10p
 nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .logo{font:24px "Alfa Slab One",Georgia,serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
 .logo i{display:inline-grid;place-items:center;width:32px;height:32px;background:var(--red);color:#fff;font-style:normal;border-radius:4px;transform:scaleX(-1)}
-nav a:not(.logo){text-decoration:none;font-weight:600;padding:10px 2px}
-nav a:not(.logo):hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font:700 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--red);color:#fff}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 0}
+nav .links a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r);font:700 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--red);color:#fff}
 header{background:var(--cob);color:#fff}
 header .lead{color:#d6ddff}
 .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
 .ctl{display:grid;gap:16px}
 label,legend{display:grid;gap:6px;font-weight:600;font-size:15px}
 fieldset{border:0;padding:0;margin:0}
-input,select,textarea{font:16px Archivo,sans-serif;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+input,select,textarea{font:16px Archivo,sans-serif;padding:12px 14px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
 header input{border-color:#4a66dd}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:4px 14px;border-radius:6px;border:1.5px solid #6d86ea;background:transparent;color:#fff;font:16px Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips button{min-height:44px;padding:4px 14px;border-radius:var(--r);border:1.5px solid #6d86ea;background:transparent;color:#fff;font:16px Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
 .chips button[aria-pressed=true]{background:#fff;color:#16297f;border-color:#fff}
 .dot{width:18px;height:18px;border-radius:50%;border:2px solid #fff}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd2cc;outline-offset:3px}
@@ -61,39 +62,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .paper::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");mix-blend-mode:multiply;pointer-events:none}
 #prova{line-height:1;word-break:break-word;text-shadow:0 1px 0 #ffffff55,0 -1px 0 #0000001f}
 #sub{font:600 clamp(11px,3.2cqw,22px) Archivo,sans-serif;margin-top:4cqw;letter-spacing:.02em}
-.stick{background:#3c4045;border-radius:6px;padding:12px 12px 16px;display:flex;gap:4px;overflow-x:auto;box-shadow:inset 0 -6px 0 #23262a}
+.stick{background:#3c4045;border-radius:var(--r);padding:12px 12px 16px;display:flex;gap:4px;overflow-x:auto;box-shadow:inset 0 -6px 0 #23262a}
 .blk{flex:none;width:44px;height:56px;border-radius:3px;background:linear-gradient(#e2b47a,#b9824a);display:grid;place-items:center;box-shadow:inset -3px -3px 0 #8f5f30,inset 2px 2px 0 #f2d1a2;font-size:34px;color:#2a1a12}
 .blk span{transform:scaleX(-1)}
 .blk.sp{width:18px;background:#8f5f30;box-shadow:none}
 .cap{font-size:14px;color:#d6ddff;margin:-12px 0 0}
 .alt{background:var(--card)}
+.foto{display:block;width:100%;height:auto}
+.acv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:stretch}
+.acv .foto{height:100%;object-fit:cover}
+.ofi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .spec{border-top:2px solid var(--ink);margin-top:28px}
 .spec div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
-.spec p{margin:0;font-size:clamp(32px,6vw,64px);line-height:1.1;overflow-wrap:anywhere}
+.spec p{margin:0;font-size:clamp(32px,4.6vw,56px);line-height:1.1;overflow-wrap:anywhere}
 .spec small{color:var(--soft);font-size:14px;text-align:right}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-.calc{display:grid;gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px)}
+.calc{display:grid;gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,30px)}
 input[type=range]{padding:0;accent-color:var(--red);border:0;background:none}
 .sum{display:grid;gap:4px;border-top:2px solid var(--ink);padding-top:16px}
 .sum b{font:clamp(34px,4.5vw,50px) "Alfa Slab One",Georgia,serif;color:var(--red)}
 .sum span{color:var(--soft);font-size:15px}
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin-top:28px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
-.flow div{padding:20px;border-right:2px solid var(--ink);display:grid;gap:8px;align-content:start}
-.flow div:last-child{border-right:0}
-.flow svg{width:44px;height:44px}
+.flow{margin-top:28px;border-top:2px solid var(--ink)}
+.flow div{display:grid;grid-template-columns:minmax(7.5em,.7fr) minmax(0,1.4fr);gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.flow h3{font-size:19px}
 .flow p{margin:0;color:var(--soft);font-size:15px}
-.oficinas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
-.of{border:2px solid var(--ink);border-radius:8px;padding:20px;display:grid;gap:10px}
-.of b{font:24px "Alfa Slab One",Georgia,serif}
-.meter{height:10px;background:var(--card);border-radius:5px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--red)}
-.of button{justify-self:start}
+.oficinas{margin-top:28px;border-top:2px solid var(--ink)}
+.of{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:8px 32px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.of b{display:block;font:28px "Alfa Slab One",Georgia,serif}
+.lugares{display:flex;gap:5px;margin-bottom:6px}
+.lugares i{width:20px;height:26px;border:2px solid var(--ink);border-radius:2px}
+.lugares .cheio{background:var(--ink)}
 .of button[disabled]{background:var(--card);color:var(--soft);cursor:default}
 #ofmsg{margin-top:16px;min-height:1.6em;color:var(--soft)}
 footer{background:var(--cob);color:#fff}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer small{font-size:14px;color:#d6ddff}
-@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.flow div{border-right:0;border-bottom:2px solid var(--ink)}.flow div:last-child{border-bottom:0}}
+@media(max-width:860px){.acv .foto{height:64vw}.hero,.two,.acv,.ofi{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.of{grid-template-columns:minmax(0,1fr);gap:14px}.of button{justify-self:start}}
+@media(max-width:560px){.flow div{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/tipografia/","url":"https://greghi.dev/projetos/tipografia/","name":"Modelo de site para gráfica e produtos personalizados | Prensa","description":"Site demonstrativo de uma oficina fictícia de letterpress: digite o texto, veja a prova impressa e calcule o orçamento.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
@@ -110,7 +115,7 @@ footer small{font-size:14px;color:#d6ddff}
   <div class="hero">
     <div class="ctl">
       <label for="txt">Linha principal<input id="txt" maxlength="22" value="Ana &amp; Bruno"></label>
-      <label for="txt2">Linha de baixo<input id="txt2" maxlength="40" value="14 de março · Sítio das Palmeiras"></label>
+      <label for="txt2">Linha de baixo<input id="txt2" maxlength="40" value="14 de março, Sítio das Palmeiras"></label>
       <fieldset><legend>Família de tipos</legend><div class="chips" id="fam"></div></fieldset>
       <fieldset><legend>Tinta</legend><div class="chips" id="tin"></div></fieldset>
       <fieldset><legend>Papel</legend><div class="chips" id="pap"></div></fieldset>
@@ -123,16 +128,17 @@ footer small{font-size:14px;color:#d6ddff}
   </div>
 </div></header>
 
-<section id="acervo" class="band"><div class="in">
+<section id="acervo" class="band"><div class="in acv"><img class="foto" src="fotos/tipos.webp" width="691" height="768" alt="Letras de madeira gastas pelo uso, encaixadas umas nas outras" loading="lazy"><div>
   <h2>O acervo de tipos</h2>
   <p class="lead">Quatro famílias de madeira, compradas de gráficas que fecharam no interior de São Paulo e de Minas. Cada caixa tem um número limitado de cada letra, por isso um texto muito longo às vezes pede outra família.</p>
-  <div class="spec" id="spec"></div>
+  <div class="spec" id="spec"></div></div>
 </div></section>
 
 <section id="orcamento" class="band alt"><div class="in two">
   <div>
     <h2>Quanto custa imprimir</h2>
     <p class="lead">A composição é feita uma vez, por isso o preço por unidade cai conforme a tiragem cresce. Cada cor a mais é uma nova passada na prensa.</p>
+    <img class="foto" src="fotos/prensa.webp" width="1024" height="683" alt="Rolos e mesa de uma prensa tipográfica, com a forma travada no centro" loading="lazy" style="margin-top:24px">
     <div class="flow" id="flow"></div>
   </div>
   <div class="calc">
@@ -144,15 +150,16 @@ footer small{font-size:14px;color:#d6ddff}
 </div></section>
 
 <section id="oficinas" class="band"><div class="in">
-  <h2>Oficinas de sábado</h2>
-  <p class="lead">Quatro horas na bancada: você compõe, trava, entinta e imprime um cartaz seu, e leva dez cópias para casa. Oito pessoas por turma, R$ 320 com material.</p>
+  <div class="ofi"><div><h2>Oficinas de sábado</h2>
+  <p class="lead">Quatro horas na bancada: você compõe, trava, entinta e imprime um cartaz seu, e leva dez cópias para casa. Oito pessoas por turma, R$ 320 com material.</p></div>
+  <img class="foto" src="fotos/componedor.webp" width="1024" height="683" alt="Mão segurando um componedor com uma linha de tipos, em frente às gavetas de letras" loading="lazy"></div>
   <div class="oficinas" id="ofs"></div>
   <p id="ofmsg" role="status"></p>
 </div></section>
 
 <footer class="band"><div class="in">
   <span class="logo"><i>P</i>Prensa</span>
-  <small>Oficina fictícia, criada como projeto de portfólio. Preços, datas e vagas são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
+  <small>Oficina fictícia, criada como projeto de portfólio. Preços, datas e vagas são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#tipografia">Créditos das fotos</a></small>
 </div></footer>
 
 <script>
@@ -186,15 +193,8 @@ draw();
 
 $('spec').innerHTML=fams.map(f=>`<div><p style="font-family:${f.f.replace(/"/g,"'")}">${f.n}</p><small>${f.q}</small></div>`).join('');
 
-const ico={
-  comp:'<path d="M6 30h32v8H6z" fill="var(--red)"/><path d="M9 14h7v16H9zM18 10h7v20h-7zM27 16h7v14h-7z" fill="currentColor"/>',
-  trav:'<rect x="5" y="7" width="34" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 14h20v16H12z" fill="var(--red)"/>',
-  tint:'<circle cx="22" cy="22" r="14" fill="var(--red)"/><path d="M4 22h36" stroke="currentColor" stroke-width="4"/>',
-  impr:'<path d="M6 34h32" stroke="currentColor" stroke-width="4"/><path d="M10 8h24v10H10z" fill="currentColor"/><path d="M22 18v10" stroke="currentColor" stroke-width="4"/><path d="M12 28h20v4H12z" fill="var(--red)"/>',
-  sec:'<path d="M4 12h36" stroke="currentColor" stroke-width="3"/><path d="M10 12h10v22H10zM26 12h10v18H26z" fill="var(--red)"/>',
-};
 const etapas=[['comp','Composição','Letra a letra no componedor, com os espaços em chumbo.'],['trav','Travamento','A forma vai para a rama e é presa com cunhas.'],['tint','Entintagem','Os rolos espalham a tinta, misturada na hora.'],['impr','Impressão','Uma folha por vez, uma cor por passada.'],['sec','Secagem','Dois dias no varal antes do corte.']];
-$('flow').innerHTML=etapas.map(e=>`<div><svg viewBox="0 0 44 44" aria-hidden="true">${ico[e[0]]}</svg><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('');
+$('flow').innerHTML=etapas.map(e=>`<div><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('');
 
 const prods=[{n:'Convite 15 × 21 cm',u:8.5,c:420,d:12},{n:'Cartão de visita',u:1.9,c:260,d:7},{n:'Cartaz 33 × 48 cm',u:24,c:380,d:10}];
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -217,7 +217,7 @@ calc();
 const sab=[],d=new Date();d.setHours(12);
 while(sab.length<3){d.setDate(d.getDate()+1);if(d.getDay()===6)sab.push(new Date(d))}
 const ocup=[7,4,8];
-$('ofs').innerHTML=sab.map((s,i)=>{const l=8-ocup[i];return`<div class="of"><b>${s.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</b><span>Sábado, das 9h às 13h</span><div class="meter"><i style="width:${ocup[i]/8*100}%"></i></div><span>${l?`${l} de 8 vagas livres`:'Turma completa'}</span><button class="btn" type="button" data-i="${i}" data-l="${l}">${l?'Reservar vaga':'Entrar na lista de espera'}</button></div>`}).join('');
+$('ofs').innerHTML=sab.map((s,i)=>{const l=8-ocup[i];return`<div class="of"><div><b>${s.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</b><span>Sábado, das 9h às 13h</span></div><div><div class="lugares" aria-hidden="true">${Array.from({length:8},(_,n)=>`<i class="${n<ocup[i]?'cheio':''}"></i>`).join('')}</div><span>${l?`${l} de 8 vagas livres`:'Turma completa'}</span></div><button class="btn" type="button" data-i="${i}" data-l="${l}">${l?'Reservar vaga':'Entrar na lista de espera'}</button></div>`}).join('');
 $('ofs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const dia=sab[b.dataset.i].toLocaleDateString('pt-BR',{day:'numeric',month:'long'});$('ofmsg').textContent=+b.dataset.l?`Vaga de ${dia} separada só nesta demonstração: o site é fictício e nada foi enviado.`:`Turma de ${dia} completa: seu nome entraria na lista de espera, só nesta demonstração. Nada foi enviado.`}});
 }
 </script>

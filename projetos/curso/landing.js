@@ -19,43 +19,14 @@ const acc = $('acordeao');
 acc.innerHTML = CURSO.principais.map((m, i) => `<div class="acc-item">
   <h3><button type="button" class="acc-btn" id="acc-b-${m.id}" aria-expanded="false" aria-controls="acc-p-${m.id}">
     <span class="acc-n" aria-hidden="true">${i + 1}</span><span class="acc-t">${esc(m.titulo)}</span>
-    <span class="acc-meta">${m.aulas.length} aulas · ${horas(CURSO.durModulo(m))}</span><span class="acc-seta" aria-hidden="true">▾</span></button></h3>
+    <span class="acc-meta">${m.aulas.length} aulas, ${horas(CURSO.durModulo(m))}</span><span class="acc-seta" aria-hidden="true">▾</span></button></h3>
   <div class="acc-painel" id="acc-p-${m.id}" role="region" aria-labelledby="acc-b-${m.id}" hidden>
     <ol>${m.aulas.map((a) => `<li><span>${esc(a.titulo)}</span><span class="dur" data-dur="${a.dur}">${a.dur}</span></li>`).join('')}</ol></div></div>`).join('');
-$('total-curso').textContent = `${CURSO.principais.length} módulos · ${CURSO.aulasPrincipais.length} aulas · ${horas(CURSO.durTotal)} de conteúdo + módulo bônus`;
+$('total-curso').textContent = `${CURSO.principais.length} módulos, ${CURSO.aulasPrincipais.length} aulas e ${horas(CURSO.durTotal)}, mais o módulo bônus`;
 const abrirAcc = (btn, abrir) => { btn.setAttribute('aria-expanded', String(abrir)); $(btn.getAttribute('aria-controls')).hidden = !abrir; };
 const sincTodos = () => { const todos = [...acc.querySelectorAll('.acc-btn')].every((b) => b.getAttribute('aria-expanded') === 'true'); $('acc-todos').textContent = todos ? 'Fechar todos os módulos' : 'Abrir todos os módulos'; $('acc-todos').setAttribute('aria-pressed', String(todos)); };
 acc.addEventListener('click', (e) => { const b = e.target.closest('.acc-btn'); if (!b) return; abrirAcc(b, b.getAttribute('aria-expanded') !== 'true'); sincTodos(); });
 $('acc-todos').addEventListener('click', () => { const abrir = $('acc-todos').getAttribute('aria-pressed') !== 'true'; acc.querySelectorAll('.acc-btn').forEach((b) => abrirAcc(b, abrir)); sincTodos(); });
-
-/* depoimentos */
-const DEPOS = [
-  { n: 'Rosana Prates', c: 'Londrina (PR)', cor: '#4b4fa8', t: 'Eu tinha 58 anos e nunca tinha pintado. Na terceira semana fiz um céu que hoje está emoldurado na sala.' },
-  { n: 'Diego Albernaz', c: 'Recife (PE)', cor: '#22715f', t: 'As aulas curtas cabem no meu horário de almoço. O exercício de escala de valores mudou tudo pra mim.' },
-  { n: 'Tainá Mourão', c: 'Belém (PA)', cor: '#b8452e', t: 'Finalmente entendi por que minhas pinturas ficavam “sujas”. A Clarice explica a água como ninguém.' },
-  { n: 'Heloísa Barcellos', c: 'Pelotas (RS)', cor: '#7a4fa8', t: 'Fiz os cartões do módulo bônus para o Natal da família inteira. Todo mundo pediu mais!' },
-  { n: 'Caio Fontoura', c: 'Uberlândia (MG)', cor: '#a87a1f', t: 'Comprei achando que era só passatempo e virou terapia. O certificado no fim foi um orgulho.' },
-];
-let dep = 0;
-function mostrarDepo(i, focar) {
-  dep = (i + DEPOS.length) % DEPOS.length; const d = DEPOS[dep];
-  $('car-trilho').innerHTML = `<figure class="depo cartao" role="group" aria-roledescription="depoimento" aria-label="${dep + 1} de ${DEPOS.length}">
-    <span class="avatar" aria-hidden="true">${esc(d.n[0])}</span>
-    <blockquote><p>“${esc(d.t)}”</p></blockquote><span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
-    <figcaption><b>${esc(d.n)}</b> · ${esc(d.c)}</figcaption></figure>`;
-  $('car-trilho').querySelector('.avatar').style.background = d.cor; // CSSOM: a CSP não permite style="" no HTML
-  $('car-pontos').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === dep)));
-  if (focar) $('car-pontos').querySelectorAll('button')[dep].focus();
-}
-$('car-pontos').innerHTML = DEPOS.map((d, k) => `<button type="button" aria-label="Depoimento ${k + 1}: ${esc(d.n)}"></button>`).join('');
-$('car-pontos').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) mostrarDepo([...$('car-pontos').children].indexOf(b)); });
-$('car-ant').addEventListener('click', () => mostrarDepo(dep - 1));
-$('car-prox').addEventListener('click', () => mostrarDepo(dep + 1));
-document.querySelector('.carrossel').addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft') { e.preventDefault(); mostrarDepo(dep - 1, e.target.closest('.car-pontos')); }
-  if (e.key === 'ArrowRight') { e.preventDefault(); mostrarDepo(dep + 1, e.target.closest('.car-pontos')); }
-});
-mostrarDepo(0);
 
 /* oferta e contagem */
 const fim = T.loteFim();
@@ -64,7 +35,7 @@ function pintarPrecos() {
   $('preco-cheio').textContent = brl(PRECO.cheio);
   $('parcelas-txt').textContent = `12× de ${brl(r2(T.parcela(p, 12)))}`;
   $('vista-txt').textContent = `ou ${brl(p)} à vista (${brl(r2(p * (1 - PRECO.pixDesc)))} no Pix)`;
-  $('lote-nome').textContent = encerrado ? 'Lote 2 · valor atual' : 'Lote 1 · vagas com desconto';
+  $('lote-nome').textContent = encerrado ? 'Lote 2' : 'Lote 1';
   $('barra-preco').textContent = brl(p);
   $('barra-parc').textContent = `ou 12× de ${brl(r2(T.parcela(p, 12)))}`;
 }

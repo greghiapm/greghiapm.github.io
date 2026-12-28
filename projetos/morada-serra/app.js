@@ -95,12 +95,12 @@
     const fav = favs().includes(im.id), cmp = cmps().includes(im.id);
     return `<article class="card" data-id="${im.id}"${comId ? ` id="card-${im.id}"` : ''}>
       <div class="foto">${F.foto(im, 0)}</div>
-      <span class="tag">${im.op === 'venda' ? 'Venda' : 'Aluguel'} · ${esc(cap(im.tipo))}</span>
       <button type="button" class="fav" data-id="${im.id}" aria-pressed="${fav}" aria-label="Favoritar ${esc(im.titulo)}">${ICO_CORACAO}</button>
       <div class="corpo">
+        <span class="tag">${esc(cap(im.tipo))} ${im.op === 'venda' ? 'à venda' : 'para alugar'}</span>
         <p class="preco">${precoTxt(im)}</p>
         <h3><a href="#/imovel/${im.id}">${esc(im.titulo)}</a></h3>
-        <p class="loc">${esc(im.bairro)} · ${esc(im.cidade)}</p>
+        <p class="loc">${esc(im.bairro)}, ${esc(im.cidade)}</p>
         <ul class="specs"><li>${num.format(im.area)} m²</li><li>${plural(im.quartos, 'quarto', 'quartos')}</li><li>${plural(im.vagas, 'vaga', 'vagas')}</li>${im.pet ? '<li>Aceita pet</li>' : ''}${im.mobiliado ? '<li>Mobiliado</li>' : ''}</ul>
         <button type="button" class="cmp" data-id="${im.id}" aria-pressed="${cmp}">${cmp ? 'No comparador' : 'Comparar'}</button>
       </div>
@@ -258,7 +258,7 @@
     if (f.p > paginas) f.p = paginas;
     const ini = (f.p - 1) * POR_PAGINA, pag = res.slice(ini, ini + POR_PAGINA);
     $('#contagem').textContent = res.length
-      ? `${plural(res.length, 'imóvel encontrado', 'imóveis encontrados')} para ${f.op === 'alugar' ? 'alugar' : 'comprar'} · mostrando ${ini + 1}–${ini + pag.length}`
+      ? `${plural(res.length, 'imóvel encontrado', 'imóveis encontrados')} para ${f.op === 'alugar' ? 'alugar' : 'comprar'}, mostrando ${ini + 1}–${ini + pag.length}`
       : 'Nenhum imóvel encontrado com esses filtros.';
     $('#lista').innerHTML = pag.length ? pag.map((i) => cartao(i, true)).join('') : vazio('Nenhum imóvel combina com todos os filtros. Tente ampliar a faixa de preço ou remover algum critério.', '<button type="button" class="btn peq" data-acao="limpar">Limpar filtros</button>');
     // pinos: todos os resultados filtrados
@@ -383,7 +383,7 @@
     box.innerHTML = `
       <nav class="migalha" aria-label="Navegação"><a href="${esc(ultimaBusca)}">‹ Voltar à busca</a><span aria-hidden="true">·</span><span>${esc(im.cidade)} › ${esc(im.bairro)}</span></nav>
       <div class="im-topo">
-        <div><p class="kicker">${aluguel ? 'Aluguel' : 'Venda'} · ${esc(cap(im.tipo))} · código ${im.id}</p><h1 id="im-titulo">${esc(im.titulo)}</h1><p class="loc">${esc(im.bairro)}, ${esc(im.cidade)}</p></div>
+        <div><p class="kicker">${esc(cap(im.tipo))} ${aluguel ? 'para alugar' : 'à venda'}, código ${im.id}</p><h1 id="im-titulo">${esc(im.titulo)}</h1><p class="loc">${esc(im.bairro)}, ${esc(im.cidade)}</p></div>
         <div><p class="preco" id="im-preco">${precoTxt(im)}</p>
           <div class="im-acoes">
             <button type="button" class="fav" data-id="${im.id}" aria-pressed="${fav}" aria-label="Favoritar ${esc(im.titulo)}">${ICO_CORACAO}</button>
@@ -393,7 +393,7 @@
       </div>
       <div class="im-grid">
         <div>
-          <div class="galeria" id="galeria" tabindex="0" role="region" aria-roledescription="galeria" aria-label="Fotos ilustradas do imóvel. Use as setas do teclado para navegar.">
+          <div class="galeria" id="galeria" tabindex="0" role="region" aria-roledescription="galeria" aria-label="Fotos do imóvel. Use as setas do teclado para navegar.">
             <div class="palco" id="palco">${F.foto(im, 0, true)}</div>
             <p class="contador" id="gal-cont" aria-live="polite">1 / ${nomes.length} · ${nomes[0]}</p>
             <button type="button" class="gal-seta ant" id="gal-ant" aria-label="Foto anterior">‹</button>
