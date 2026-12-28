@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-eJP9JUvzNfYGXFkt5G/OKLPNRqN49fpq09R72jckF7g=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-X6vpjCQkaGR3/2AQfnsPYkNLEYcBnJiVcDeD9gX5Icw=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site com configurador de produto sob medida | Ateliê Cedro</title>
 <meta name="description" content="Site demonstrativo de uma luthieria fictícia: monte o violão e veja o desenho, o preço e o prazo mudarem na hora.">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--r:6px;--autora-fundo:#33101a;
 --bg:light-dark(#ffffff,#1a0b10);--ink:light-dark(#2a0d15,#f5e6e9);--soft:light-dark(#6e4a53,#c7a7af);
 --wine:light-dark(#5b1526,#33101a);--on:#f8ebd4;--acc:#f2c86b;--card:light-dark(#fbf3f4,#26121a);--line:light-dark(#ead4d9,#3d1e28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -39,8 +39,9 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:var(--wine);color:var(--on);padding:10px max(5vw,16px)}
 nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .logo{font:24px "Young Serif",Georgia,serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
-nav a:not(.logo){text-decoration:none;font-weight:600;padding:10px 2px}
-nav a:not(.logo):hover{color:var(--acc)}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 0}
+nav .links a:hover{color:var(--acc)}
 header{background:var(--wine);color:var(--on)}
 header .lead{color:#e3c6cc}
 .cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);margin-top:32px;align-items:center}
@@ -49,42 +50,44 @@ header .lead{color:#e3c6cc}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 legend{font-weight:700;margin-bottom:8px;font-size:15px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid #8a4352;background:transparent;color:var(--on);font:500 15px Figtree,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center;text-align:left}
+.opts button{min-height:44px;padding:6px 14px;border-radius:var(--r);border:1.5px solid #8a4352;background:transparent;color:var(--on);font:500 15px Figtree,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center;text-align:left}
 .opts button[aria-pressed=true]{background:var(--on);color:#3a0c18;border-color:var(--on)}
 .opts button small{opacity:.75;font-size:13px}
-.sw{width:18px;height:18px;border-radius:5px;flex:none;border:1px solid #0003}
+.sw{width:18px;height:18px;border-radius:var(--r);flex:none;border:1px solid #0003}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .total{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;border-top:1px solid #8a4352;padding-top:18px}
 .total b{font:clamp(32px,4vw,44px) "Young Serif",Georgia,serif;color:var(--acc)}
 .total span{font-size:15px;color:#e3c6cc}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--acc);color:#3a0c18}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r);font:600 16px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--acc);color:#3a0c18}
 .steps{display:grid;gap:12px;margin-top:28px}
 .row{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:16px;align-items:center}
 .row small{display:block;color:var(--soft);font-size:14px}
-.track{position:relative;height:30px;background:var(--card);border-radius:8px}
-.seg{position:absolute;inset-block:0;background:var(--wine);color:var(--on);border-radius:8px;font-size:13px;font-weight:600;display:flex;align-items:center;padding-inline:8px;white-space:nowrap;overflow:hidden}
+.track{position:relative;height:30px;background:var(--card);border-radius:var(--r)}
+.seg{position:absolute;inset-block:0;background:var(--wine);color:var(--on);border-radius:var(--r);font-size:13px;font-weight:600;display:flex;align-items:center;padding-inline:8px;white-space:nowrap;overflow:hidden}
 :root .seg{background:light-dark(#5b1526,#8a3346)}
 .axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-left:calc(min(16em,40%) + 16px);margin-top:6px}
 .alt{background:var(--card)}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
-.svc div{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start}
-.svc p{margin:0;color:var(--soft);font-size:15px}
-.svc b{font:22px "Young Serif",Georgia,serif;color:light-dark(#5b1526,#f2c86b)}
-.queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
-.queue div{border-radius:16px;padding:16px;border:1.5px solid var(--line)}
-.queue .busy{background:var(--card);color:var(--soft)}
-.queue .free{border-color:light-dark(#5b1526,#f2c86b);border-width:2px}
-.queue b{display:block;font:22px "Young Serif",Georgia,serif}
+.svc{margin-top:28px;border-top:1px solid var(--ink)}
+.svc div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(9em,auto);gap:6px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.svc p{margin:0;color:var(--soft)}
+.svc b{font:22px "Young Serif",Georgia,serif;font-weight:400;color:light-dark(#5b1526,#f2c86b);text-align:right}
+.queue{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:28px}
+.queue div{padding:16px 16px 0 0;border-top:3px solid light-dark(#5b1526,#f2c86b)}
+.queue .busy{border-color:var(--line);color:var(--soft)}
+.queue b{display:block;font:22px "Young Serif",Georgia,serif;font-weight:400}
+.vagas{display:flex;gap:6px;margin:10px 0 8px}
+.vagas i{width:18px;height:18px;border-radius:50%;border:2px solid light-dark(#5b1526,#f2c86b)}
+.vagas .cheia{background:var(--soft);border-color:var(--soft)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-form{display:grid;gap:14px;background:var(--card);border-radius:22px;padding:clamp(18px,3vw,30px)}
+form{display:grid;gap:14px;background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,30px)}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
-#resumo{font-size:15px;background:var(--bg);border-radius:12px;padding:12px 14px;border:1px dashed var(--line)}
+input,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+#resumo{font-size:15px;background:var(--bg);border-radius:var(--r);padding:12px 14px;border:1px solid var(--line)}
 #ok{font-size:15px;margin:0}#ok:empty{margin-top:-14px}
 footer{background:var(--wine);color:var(--on)}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer small{font-size:14px;color:#e3c6cc}
-@media(max-width:820px){.cfg,.two{grid-template-columns:minmax(0,1fr)}#gtr{max-height:60vh}.row{grid-template-columns:minmax(0,1fr)}.axis{margin-left:0}nav .links{display:none}}
+@media(max-width:820px){.cfg,.two{grid-template-columns:minmax(0,1fr)}#gtr{max-height:60vh}.row{grid-template-columns:minmax(0,1fr)}.axis{margin-left:0}nav .links{display:none}.svc div{grid-template-columns:minmax(0,1fr)}.svc b{text-align:left}.queue{grid-template-columns:minmax(0,1fr);gap:18px}.queue div{padding-top:12px}}
 </style>
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/luthier/","url":"https://greghi.dev/projetos/luthier/","name":"Modelo de site com configurador de produto sob medida | Ateliê Cedro","description":"Site demonstrativo de uma luthieria fictícia: monte o violão e veja o desenho, o preço e o prazo mudarem na hora.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
@@ -121,7 +124,7 @@ footer small{font-size:14px;color:#e3c6cc}
   <h2>Fila de construção</h2>
   <p class="lead">São quatro instrumentos por trimestre. A reserva garante a vaga e as madeiras; o sinal é de 30% e o restante, na entrega.</p>
   <div class="queue" id="queue"></div>
-  <div class="two" style="margin-top:40px">
+  <div class="two" style="margin-top:56px">
     <div>
       <h3>Reservar a próxima vaga livre</h3>
       <p class="lead">A configuração escolhida lá em cima vem junto. Ela ainda pode mudar na primeira conversa, quando você toca os modelos da oficina.</p>
@@ -224,7 +227,7 @@ const meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','
 const hoje=new Date();let tri=Math.floor(hoje.getMonth()/3),ano=hoje.getFullYear();
 const ocup=[4,4,3,1,0];
 const fila=ocup.map((o,i)=>{const t=(tri+i)%4;return{nome:`${meses[t*3]}–${meses[t*3+2]} ${ano+Math.floor((tri+i)/4)}`,livre:4-o}});
-document.getElementById('queue').innerHTML=fila.map(f=>`<div class="${f.livre?'free':'busy'}"><b>${f.nome}</b>${f.livre?`${f.livre} ${f.livre>1?'vagas livres':'vaga livre'}`:'Fila completa'}</div>`).join('');
+document.getElementById('queue').innerHTML=fila.map(f=>`<div class="${f.livre?'free':'busy'}"><b>${f.nome}</b><span class="vagas" aria-hidden="true">${[0,1,2,3].map(n=>`<i class="${n<4-f.livre?'cheia':''}"></i>`).join('')}</span>${f.livre?`${f.livre} ${f.livre>1?'vagas livres':'vaga livre'}`:'Fila completa'}</div>`).join('');
 
 const ok=document.getElementById('ok');
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();ok.textContent=`Vaga de ${fila.find(f=>f.livre).nome} reservada só nesta demonstração: o site é fictício e nada foi enviado.`;ok.classList.add('on')});
