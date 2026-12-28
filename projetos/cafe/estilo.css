@@ -65,7 +65,7 @@ h1[tabindex]:focus{outline:none}
 .filtros legend,.campo label{font-weight:700;font-size:14px;margin-bottom:4px}
 .campo{display:grid;gap:4px;margin-bottom:12px}
 .campo.inline{display:flex;align-items:center;gap:8px;margin:0}
-.campo.inline label{margin:0}
+.campo.inline label{margin:0;flex:none}
 input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--card);font-size:16px}
 textarea{resize:vertical}
 input[readonly]{background:var(--card2)}
