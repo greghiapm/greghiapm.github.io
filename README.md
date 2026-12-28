@@ -64,6 +64,16 @@ As demos com login ou acesso restrito (`projetos/cafe`, `projetos/curso`, `proje
   cabeçalhos; a CSP em `<meta>` cobre o resto.
 - O PIN do painel da cozinha (6 dígitos) destrava um terminal compartilhado; em produção cada pessoa teria login próprio.
 
+## Pizzaria: ligação entre dois aparelhos
+Em `projetos/delivery`, o mapa do entregador e os avisos de WhatsApp são simulados no navegador (`entrega.js`). Para um pedido feito
+no celular aparecer no painel do computador, o site usa `servidor/pizzaria.js`, que só roda no greghi.dev (Cloudflare), com o banco D1
+`pizzaria-demo`. A ligação com o banco está no `wrangler.jsonc`, e as tabelas são criadas sozinhas no primeiro uso. Sem o servidor
+(no GitHub Pages, por exemplo) os botões de ligar aparelhos não aparecem e o resto funciona igual.
+
+O servidor recebe só número do pedido, códigos dos itens, bairro, forma de pagamento, troco e horários. Nome, telefone, endereço e
+observações não saem do aparelho. Cada código de ligação vale 6 horas; os dados vencidos são apagados quando alguém cria o próximo.
+Testar no computador: `npx wrangler dev`.
+
 ## Publicar na Cloudflare Pages com domínio próprio
 1. Na Cloudflare: Workers & Pages > Create > Pages > Connect to Git, escolha este repositório.
    Framework: None. Build command: `node gerar-cabecalhos.mjs`. Output directory: `/`. Cada envio ao `main` publica sozinho.

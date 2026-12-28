@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- CSP: sem 'unsafe-inline'; Google Fonts é a única origem externa; sem conexões externas (não há senha nova para conferir em vazamentos).
+<!-- CSP: sem 'unsafe-inline'; Google Fonts é a única origem externa; sem conexões externas; a ligação entre aparelhos usa /api/pizzaria, no próprio site (não há senha nova para conferir em vazamentos).
      frame-ancestors não funciona em <meta>: exigiria o cabeçalho HTTP, que o GitHub Pages não permite configurar. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="brasa.css">
+<link rel="stylesheet" href="entrega.css">
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/delivery/","url":"https://greghi.dev/projetos/delivery/","name":"Modelo de cardápio digital para pizzaria e delivery | Brasa & Massa","description":"Cardápio digital da Brasa & Massa, pizzaria e hamburgueria fictícia: pedido online com opções, meio a meio, cupom, taxa por bairro, envio pelo WhatsApp, acompanhamento e painel da cozinha.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
@@ -50,6 +51,7 @@
 </header>
 
 <div id="avisoLoja" class="aviso-loja" role="status" aria-live="polite"></div>
+<div id="avisoSala" class="aviso-sala" hidden><span id="salaTexto" role="status"></span><button type="button" id="btnDesligar">Desligar</button></div>
 
 <main id="conteudo" tabindex="-1">
 
@@ -132,6 +134,7 @@
           <h1 id="tituloPainel">Painel da cozinha</h1>
         </div>
         <div class="painel-acoes">
+          <button type="button" class="btn sec" data-ligar="cliente" hidden>Pedir de outro aparelho</button>
           <button type="button" class="btn sec" id="btnPausar" aria-pressed="false">Pausar loja</button>
           <button type="button" class="btn sec" id="btnSairPainel">Sair do painel</button>
         </div>
@@ -286,7 +289,7 @@
     </div>
     <div class="dlg-corpo">
       <p>Acesso da equipe. Nesta demonstração o PIN de exemplo é <b class="pin-ex">457893</b>.</p>
-      <p class="sutil">Segurança desta demonstração: o PIN fica guardado só como hash PBKDF2 (600 mil iterações), o painel bloqueia por 5 minutos após 5 tentativas erradas e a sessão expira em 15 minutos parada. Os dados ficam só neste navegador. Login por passkey precisa de servidor, por isso não está nesta demo.</p>
+      <p class="sutil">Segurança desta demonstração: o PIN fica guardado só como hash PBKDF2 (600 mil iterações), o painel bloqueia por 5 minutos após 5 tentativas erradas e a sessão expira em 15 minutos parada. Os dados ficam só neste navegador, a não ser que você ligue outro aparelho. Login por passkey precisa de servidor, por isso não está nesta demo.</p>
       <div class="campo"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="pinErro"></div>
       <p id="pinErro" class="erro-msg" role="alert"></p>
     </div>
@@ -294,9 +297,24 @@
   </form>
 </dialog>
 
+<!-- Ligar outro aparelho -->
+<dialog id="dlgSala" aria-labelledby="salaTitulo">
+  <div class="dlg-cab">
+    <h2 id="salaTitulo">Ligar outro aparelho</h2>
+    <button class="x" type="button" data-fechar aria-label="Fechar">×</button>
+  </div>
+  <div class="dlg-corpo">
+    <p id="salaInstrucao"></p>
+    <div class="sala-qr"><div id="salaQr"></div><a id="salaLink" class="sala-link" target="_blank" rel="noopener"></a></div>
+    <p class="sutil">Vão para o servidor só o número do pedido, os itens, o bairro, a forma de pagamento, o troco e os horários. Nome, telefone, endereço e observações ficam no aparelho de quem pede. O código vale por 6 horas.</p>
+  </div>
+  <div class="dlg-rodape"><button type="button" class="btn sec" id="btnCopiarSala">Copiar endereço</button><button type="button" class="btn" data-fechar>Pronto</button></div>
+</dialog>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="../comum/seguranca.js"></script>
+<script src="entrega.js"></script>
 <script src="brasa.js"></script>
 <!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="../../criacao-de-loja-virtual/" target="_top">Criação de loja virtual</a> <a href="../../" target="_top">Ver portfólio</a></p><!-- /gerado:modelo-faixa -->
 </body>

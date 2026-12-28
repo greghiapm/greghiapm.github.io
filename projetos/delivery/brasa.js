@@ -12,6 +12,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const WHATS = '5500900000000'; // número fictício de exemplo
   const WHATS_ROTULO = '(00) 90000-0000';
+  const Entrega = window.BrasaEntrega; // mapa, avisos e ligação entre aparelhos (entrega.js)
 
   function ler(k, padrao) {
     try { const v = localStorage.getItem(P + k); return v == null ? padrao : JSON.parse(v); }
@@ -623,8 +624,7 @@
     gravar('seq', n);
     return 'BM-' + n;
   }
-  function montarPedido({ d, t, troco, meu = true, criadoEm = agora() }) {
-    const id = proximoId();
+  function montarPedido({ d, t, troco, meu = true, criadoEm = agora(), id = proximoId() }) {
     const agendado = d.agenda ? new Date(d.agenda) : null;
     const base = agendado || criadoEm;
     const tempo = t.tempo || RETIRADA;
@@ -682,7 +682,8 @@
       return;
     }
     $('#ckErro').textContent = '';
-    const p = montarPedido(v);
+    const p = montarPedido({ ...v, id: Entrega.novoId() });
+    const sala = Entrega.salaAtual(); if (sala) p.sala = sala;
     const lista = pedidos(); lista.push(p);
     if (!salvarPedidos(lista)) { $('#ckErro').textContent = 'Não foi possível registrar o pedido neste navegador.'; return; }
     if ($('#ckSalvar').checked) {
@@ -693,6 +694,7 @@
     cupomAplicado = ''; $('#ckCupom').value = ''; $('#ckTroco').value = '';
     $('#cupomMsg').textContent = 'Cupons de exemplo: BRASA10, PRIMEIRA, FRETEGRATIS.'; $('#cupomMsg').className = 'sutil';
     fecharDlg('#dlgCheckout');
+    Entrega.enviar(); // antes de abrir o WhatsApp, que pode cobrir esta página
     window.open(linkWhats(p.mensagem), '_blank', 'noopener');
     acompId = p.id;
     mostrar('vAcomp');
@@ -715,8 +717,9 @@
         <div><p class="sobre">Pedido ${esc(p.id)} · ${dataCurta(new Date(p.criadoEm))} às ${hora(new Date(p.criadoEm))}</p>
         <p class="acomp-status" id="acompStatus" aria-live="polite">${esc(statusNome(p.status, p.entrega.tipo))}</p>
         <p id="acompPrev">${prev}</p></div>
-        <div class="acomp-acoes"><button type="button" class="btn" data-repetir="${esc(p.id)}">Pedir de novo</button></div></div>
+        <div class="acomp-acoes">${p.meu ? '<button type="button" class="btn sec" data-ligar="painel" hidden>Abrir o painel em outro aparelho</button>' : ''}<button type="button" class="btn" data-repetir="${esc(p.id)}">Pedir de novo</button></div></div>
       <ol class="passos" aria-label="Andamento do pedido">${STATUS.map((s, i) => `<li class="${i < idx ? 'feito' : i === idx ? 'atual' : ''}"${i === idx ? ' aria-current="step"' : ''}><span class="bola" aria-hidden="true">${i < idx ? '✓' : i + 1}</span><span>${esc(statusNome(s, p.entrega.tipo))}${quando(s) ? `<small>${quando(s)}</small>` : ''}</span></li>`).join('')}</ol>
+      ${Entrega.htmlAcomp(p)}
       <div class="acomp-grade">
         <section class="cartao-info" aria-labelledby="hItensAcomp"><h2 id="hItensAcomp">Itens</h2><ul class="res-itens">${p.itens.map((i) => `<li><span>${i.qtd}× ${esc(i.nome)}${i.desc ? `<small>${esc(i.desc)}</small>` : ''}${i.obs ? `<small>Obs.: ${esc(i.obs)}</small>` : ''}</span><span>${fmt(i.total)}</span></li>`).join('')}</ul>
           <dl class="res-tot"><div><dt>Subtotal</dt><dd>${fmt(p.subtotal)}</dd></div>${p.desconto ? `<div class="desc"><dt>Desconto (${esc(p.cupom)})</dt><dd>− ${fmt(p.desconto)}</dd></div>` : ''}<div><dt>${p.entrega.tipo === 'entrega' ? 'Entrega' : 'Retirada'}</dt><dd>${p.entrega.tipo === 'entrega' ? fmt(p.taxa) : 'Grátis'}</dd></div><div class="total"><dt>Total</dt><dd>${fmt(p.total)}</dd></div></dl></section>
@@ -728,6 +731,7 @@
           <p class="sutil">Número de exemplo ${WHATS_ROTULO}: nada é enviado de verdade.</p></details>` : ''}</section>
       </div>`;
     ultimoStatus[p.id] = p.status;
+    Entrega.faixa();
   }
 
   /* ---------- meus pedidos ---------- */
@@ -860,6 +864,8 @@
     p.status = STATUS[i + 1];
     p.historico.push({ status: p.status, em: agora().toISOString() });
     salvarPedidos(lista);
+    Entrega.enviar();
+    toast(`Aviso ao cliente (simulado): “${Entrega.aviso(p, p.status)}”`);
     $('#painelAviso').textContent = `${p.id} agora está em ${statusNome(p.status, p.entrega.tipo)}.`;
     renderPainel();
     const btn = $(`[data-pedido="${id}"] button`); if (btn) btn.focus();
@@ -898,6 +904,20 @@
       lista.push(p);
     }
     salvarPedidos(lista);
+  }
+
+  /* ---------- pedido que veio de outro aparelho ---------- */
+  function reconstruir(id, d) {
+    try {
+      if (!d.itens.every((i) => Object.hasOwn(ITEM, i.itemId) && (!i.metade || Object.hasOwn(ITEM, i.metade)))) return null;
+      const linhas = d.itens.map((i) => ({ uid: i.itemId, itemId: i.itemId, esc: { tam: i.tam, metade: i.metade, obs: '', sel: i.sel, qtd: i.qtd } }));
+      const t = totais(linhas, d.tipo, d.bairro, d.cupom);
+      if (d.tipo === 'entrega' && !t.bairro) return null;
+      const p = montarPedido({ id, t, troco: d.troco, meu: false, criadoEm: new Date(d.criadoEm),
+        d: { nome: 'Cliente em outro aparelho', tel: '', tipo: d.tipo, rua: '', numero: '', pag: d.pag, agenda: d.agenda ? new Date(d.agenda).toISOString() : '' } });
+      if (t.bairro) p.entrega.endereco = `${t.bairro.nome} (rua e número ficam só no aparelho do cliente)`;
+      return p;
+    } catch (e) { return null; }
   }
 
   /* ---------- diálogos ---------- */
@@ -995,6 +1015,11 @@
     renderStatus();
     renderCardapio();
     atualizarContador();
+    Entrega.iniciar({
+      ler, gravar, apagar: (k) => { try { localStorage.removeItem(P + k); } catch (e) { /* ok */ } }, toast, agora, hora, pedidos, salvarPedidos, mostrar, reconstruir,
+      atualizarTela: () => sincronizar(), pedidoAtual: () => pedidos().find((x) => x.id === acompId),
+      bairroId: (p) => BAIRROS.find((b) => b.nome === p.entrega.bairro)?.id || '',
+    });
     setInterval(() => { renderStatus(); if ($('#dlgCheckout').open) renderAgenda(); }, 30000);
   }
 

@@ -1,0 +1,28 @@
+/* Entrega ao vivo: mapa simulado, avisos simulados e ligação entre dois aparelhos. */
+.acomp-extra{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-bottom:14px;align-items:start}
+.acomp-extra.so-avisos{grid-template-columns:1fr}
+.mapa svg{display:block;width:100%;height:auto;border-radius:14px;background:light-dark(#f1e6d8,#2a221c)}
+.mapa-rua{stroke:light-dark(#ffffff,#40352c);stroke-width:14;fill:none;stroke-linecap:round}
+.mapa-parque{fill:light-dark(#cfe6c5,#22351f)}
+.mapa-lago{fill:light-dark(#c4dff0,#1a3142)}
+.mapa-rota{stroke:light-dark(#e7a37f,#7c3f1a);stroke-width:6;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 10}
+.mapa-feito{stroke:var(--brasa);stroke-width:6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.mapa-ponto{fill:var(--carvao);stroke:#fff;stroke-width:3}
+.mapa-casa{fill:var(--ok);stroke:var(--papel);stroke-width:3}
+.mapa-txt{font:700 16px "DM Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#fff8ef,#15110e);stroke-width:5;stroke-linejoin:round}
+.mapa-moto{transition:transform 1s linear}
+.mapa-moto circle{fill:var(--mel);stroke:var(--carvao);stroke-width:2.5}
+.mapa-moto path{fill:none;stroke:var(--carvao);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mapa-status{font-weight:700;font-size:18px;margin:12px 0 2px}
+.simulado{font-size:13px;color:var(--soft);margin:8px 0 0}
+.zap{list-style:none;margin:0;padding:12px;display:grid;gap:8px;border-radius:14px;background:light-dark(#e9f7ef,#12261a)}
+.zap li{background:var(--papel);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:15px;box-shadow:0 1px 1px rgb(0 0 0 / .08)}
+.zap time{display:block;text-align:right;font-size:12px;color:var(--soft)}
+.aviso-sala{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;align-items:center;padding:6px 16px;background:var(--ok-bg);color:var(--ink);font-size:14px;font-weight:600}
+.aviso-sala.falha{background:var(--alerta-bg)}
+.aviso-sala button{background:none;border:0;padding:8px 4px;min-height:40px;text-decoration:underline;cursor:pointer;font-weight:700}
+.sala-qr{display:grid;justify-items:center;gap:8px;text-align:center}
+.sala-qr svg{width:min(220px,60vw);height:auto;background:#fff;border-radius:14px}
+.sala-link{word-break:break-all;font-size:14px}
+@media (max-width:900px){.acomp-extra{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.mapa-moto{transition:none}}
