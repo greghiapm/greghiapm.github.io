@@ -95,7 +95,9 @@ input[readonly]{background:var(--card2)}
 .aval small{color:var(--soft)}
 .pr{font:700 21px Fraunces,serif}.pr small{font:500 13px Manrope,sans-serif;color:var(--soft)}
 .pr s{font-size:15px;color:var(--soft);font-weight:400}
-.membro{color:var(--verde);font-weight:700;font-size:13px}.membro-dica{color:var(--soft);font-size:13px}
+.membro{color:var(--verde);font-weight:700;font-size:13px}.pr-clube{display:grid;color:var(--verde)}.pr-clube small{font-weight:600;font-size:13px}.pr-clube .pr{font-size:25px;line-height:1.2}
+.pr-avulso{color:var(--ink);font-size:14px}
+.preco-clube{margin:8px 0 0;font-size:15px}.preco-clube b{color:var(--verde)}.preco-clube:empty{display:none}
 .vazio-li{grid-column:1/-1;text-align:center;padding:40px 16px;border:1px solid var(--line);border-radius:var(--r)}
 .faixa-info{background:var(--card2)}
 .rotina{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:start}
@@ -226,9 +228,8 @@ dialog::backdrop{background:#1a0d06aa}
 .confirmado{text-align:center;display:grid;justify-items:center}
 .confirmado .tempo{width:100%;text-align:left}
 /* clube */
-.planos{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
-.plano{padding:26px 24px;display:grid;gap:6px;align-content:start}
-.plano+.plano{border-left:1px solid var(--line)}
+.planos{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plano{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;display:grid;gap:6px;grid-template-rows:auto auto auto 1fr auto}
 .preco-plano b{font:700 34px Fraunces,serif}
 .plano .btn{margin-top:10px}
 .bloqueada{text-align:center;display:grid;justify-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:40px 20px}
@@ -289,7 +290,6 @@ footer .btn.ghost{color:#e8d6c2;border-color:#e8d6c255}
   .filtros,.menu-conta,.resumo-ck,.pic.grande{position:static}
   .filtros fieldset{display:flex;flex-wrap:wrap;gap:0 18px}.filtros legend{float:left;width:100%}
   .planos,.rotina{grid-template-columns:minmax(0,1fr)}
-  .plano+.plano{border-left:0;border-top:1px solid var(--line)}
   .hero .in{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}.hero-foto{position:static;order:-1;width:100vw;max-width:none;height:62vw;max-height:360px;margin-inline:calc(50% - 50vw)}
 }
 @media (max-width:560px){

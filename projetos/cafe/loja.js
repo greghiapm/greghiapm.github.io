@@ -102,7 +102,9 @@
     const esg = G.estoqueTotal(p) === 0;
     const precoLinha = p.tipo === 'cafe' && membro
       ? `<span class="pr"><s>${G.dinheiro(menor)}</s> ${G.dinheiro(G.precoMembro(menor))}</span><small class="membro">preço de membro</small>`
-      : `<span class="pr">${p.variantes.length > 1 ? '<small>a partir de</small> ' : ''}${G.dinheiro(menor)}</span>${p.tipo === 'cafe' ? `<small class="membro-dica">${G.dinheiro(G.precoMembro(menor))} para assinantes</small>` : ''}`;
+      : p.tipo === 'cafe'
+        ? `<span class="pr-clube"><small>Assinante paga${p.variantes.length > 1 ? ' a partir de' : ''}</small><span class="pr">${G.dinheiro(G.precoMembro(menor))}</span></span><span class="pr-avulso">${G.dinheiro(menor)} sem assinatura</span>`
+        : `<span class="pr">${p.variantes.length > 1 ? '<small>a partir de</small> ' : ''}${G.dinheiro(menor)}</span>`;
     return `<li class="card${esg ? ' esgotado' : ''}" data-id="${p.id}"><a href="#/produto/${p.id}" class="card-link">
       <div class="pic">${G.fotoProduto(p, '')}${esg ? '<span class="tag">Esgotado</span>' : ''}</div>
       <span class="meta">${p.tipo === 'cafe' ? esc(p.origem) + ', ' + TORRA[p.torra].toLowerCase() : esc(p.categoria)}</span>
@@ -146,6 +148,7 @@
               <div class="qtd" role="group" aria-label="Quantidade"><button type="button" class="qb" data-q="-1" aria-label="Diminuir quantidade">−</button><label class="sr" for="qtd">Quantidade</label><input id="qtd" type="number" inputmode="numeric" min="1" value="1"><button type="button" class="qb" data-q="1" aria-label="Aumentar quantidade">+</button></div>
               <p class="preco-atual" id="preco-atual" aria-live="polite"></p>
             </div>
+            <p id="preco-clube" class="preco-clube" aria-live="polite"></p>
             <p id="estoque" class="estoque" aria-live="polite"></p>
             <div class="acoes"><button class="btn" type="submit" id="add">Adicionar ao carrinho</button>
             <button class="btn ghost" type="button" id="fav" aria-pressed="${fav}">${fav ? '♥ Nos favoritos' : '♡ Favoritar'}</button></div>
@@ -163,7 +166,7 @@
     const atualizar = () => {
       const va = variante();
       const est = $('#estoque'); const add = $('#add');
-      if (!va || va.estoque === 0) { est.textContent = 'Esgotado nesta opção.'; est.className = 'estoque fora'; add.disabled = true; $('#preco-atual').textContent = ''; return; }
+      if (!va || va.estoque === 0) { est.textContent = 'Esgotado nesta opção.'; est.className = 'estoque fora'; add.disabled = true; $('#preco-atual').textContent = ''; $('#preco-clube').textContent = ''; return; }
       const cabe = Math.max(0, va.estoque - G.noCarrinho(G.carrinho(), p.id, va.id));
       qtd.max = Math.max(1, cabe);
       if (+qtd.value > cabe && cabe > 0) qtd.value = cabe;
@@ -173,6 +176,8 @@
       est.textContent = cabe === 0 ? `Todo o estoque desta opção (${va.estoque}) já está no seu carrinho.` : va.estoque <= 5 ? `Últimas ${va.estoque} unidades em estoque.` : `${va.estoque} unidades em estoque.`;
       const pu = G.precoUnit(p, va);
       $('#preco-atual').innerHTML = `${G.dinheiro(pu * +qtd.value)}${pu !== va.preco ? ` <small><s>${G.dinheiro(va.preco * +qtd.value)}</s> preço de membro</small>` : ''}`;
+      // quem ainda não assina vê aqui o preço de assinante que a vitrine destaca
+      $('#preco-clube').innerHTML = p.tipo === 'cafe' && pu === va.preco ? `Assinante paga <b>${G.dinheiro(G.precoMembro(va.preco) * +qtd.value)}</b>. <a href="#/clube">Conhecer o clube</a>` : '';
     };
     form.addEventListener('change', atualizar);
     qtd.addEventListener('input', atualizar);
