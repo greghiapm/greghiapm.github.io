@@ -1,3 +1,7 @@
+/* fontes no próprio site: sem depender do Google para desenhar o texto (licença em assets/fontes) */
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url("assets/fontes/manrope.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 100 1000; font-display: swap; src: url("assets/fontes/dm-sans.woff2") format("woff2"); }
+
 /* Página inicial e páginas por tipo de cliente. Cores e fontes ficam todas nas variáveis abaixo. */
 :root {
   --fundo: #faf9f6;
@@ -142,15 +146,17 @@ html:not(.js) .palco-controles button { display: none; }
 .card h3 { font-family: var(--titulos); font-weight: 700; font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.015em; }
 .card-tipo { color: var(--suave); font-size: 0.93rem; margin-top: -0.25rem; }
 .card-texto { font-size: 0.97rem; max-width: 54ch; }
+.card-ideal { color: var(--suave); font-size: 0.93rem; }
 .card-aviso { color: var(--suave); font-size: 0.88rem; line-height: 1.5; }
 .card-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem; margin-top: auto; padding-top: 0.7rem; }
 .card-acoes .btn { min-height: 44px; padding: 0.5rem 1rem; font-size: 0.92rem; }
-.card-pedir { display: inline-flex; align-items: center; min-height: 44px; color: var(--suave); font-size: 0.93rem; }
+.card-pedir { display: inline-flex; align-items: center; min-height: 44px; color: var(--texto); font-weight: 600; font-size: 0.93rem; }
 .card-pedir:hover { color: var(--texto); }
 .ver-todos { display: flex; margin: 3.5rem auto 0; }
 html:not(.js) .ver-todos { display: none; }
 .oferta-outro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; margin-top: 4.5rem; padding-top: 2rem; border-top: 1px solid var(--borda); }
 .oferta-outro p { font-family: var(--titulos); font-size: 1.15rem; font-weight: 700; max-width: 46ch; }
+.oferta-outro + .oferta-outro { margin-top: 2rem; }
 .sv-outros { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; color: var(--suave); font-size: 0.95rem; }
 
 /* ---------- como funciona ---------- */
@@ -164,6 +170,17 @@ html:not(.js) .ver-todos { display: none; }
 .itens { list-style: none; display: grid; gap: 0.7rem; color: var(--suave); font-size: 0.97rem; }
 .itens li { padding-left: 1.6rem; position: relative; }
 .itens li::before { content: "✓"; position: absolute; left: 0; color: var(--acento); font-weight: 700; }
+
+/* ---------- planos ---------- */
+.planos-topo { margin-top: 5rem; padding-top: 4rem; border-top: 1px solid var(--borda); }
+.planos-topo .titulo { margin-bottom: 0.5rem; }
+.planos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--borda); border-radius: var(--raio); background: var(--superficie); }
+.plano { display: flex; flex-direction: column; align-items: flex-start; padding: 1.75rem; }
+.plano + .plano { border-left: 1px solid var(--borda); }
+.plano h3 { font-family: var(--titulos); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+.plano .itens { margin-block: 1.25rem 1.75rem; }
+.plano .btn { margin-top: auto; }
+.planos-nota { color: var(--suave); margin-top: 1.25rem; max-width: 72ch; }
 
 /* ---------- dúvidas ---------- */
 .duvidas { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1rem 3rem; }
@@ -210,12 +227,17 @@ html:not(.js) .ver-todos { display: none; }
 .sv-outros { justify-content: center; margin-top: 2.5rem; }
 .pagina-servico .rodape { text-align: center; padding-inline: 4%; }
 
+/* ---------- botão fixo (só no celular) ---------- */
+.barra-pedir { display: none; }
+
 /* ---------- telas menores ---------- */
 @media (max-width: 1000px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-block: 3.5rem 4.5rem; }
   .palco { margin-right: 0; }
   .projetos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .como { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .planos { grid-template-columns: minmax(0, 1fr); }
+  .plano + .plano { border-left: 0; border-top: 1px solid var(--borda); }
   .duvidas { grid-template-columns: minmax(0, 1fr); }
   .duvidas .titulo { margin-bottom: 1rem; }
 }
@@ -233,6 +255,13 @@ html:not(.js) .ver-todos { display: none; }
   .nav { gap: 0.6rem; }
   .btn-nav { padding: 0.5rem 0.8rem; font-size: 0.88rem; }
   .palco-tela { aspect-ratio: 3 / 4; }
+  /* o pedido fica ao alcance do polegar, e o topo perde o botão repetido */
+  .js .btn-nav { display: none; }
+  .js .btn-nav + .menu-btn { margin-left: auto; }
+  .hero .btn-texto { padding-inline: 0; }
+  .barra-pedir { display: block; position: fixed; inset: auto 0 0; z-index: 15; padding: 0.7rem 4% calc(0.7rem + env(safe-area-inset-bottom)); background: var(--fundo); border-top: 1px solid var(--borda); }
+  .barra-pedir .btn { width: 100%; min-height: 50px; }
+  html { scroll-padding-bottom: 90px; }
   .palco-controles { width: 100%; justify-content: space-between; }
   .rodape-colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rodape-colunas .logo { grid-column: 1 / -1; }
@@ -248,10 +277,3 @@ html:not(.js) .ver-todos { display: none; }
   html { scroll-behavior: auto; }
   .btn, .palco-tela iframe { transition: none; }
 }
-
-/* ---------- projeto único ou mensal ---------- */
-.formatos { display: grid; grid-template-columns: minmax(0, 4fr) repeat(2, minmax(0, 4fr)); gap: 1.5rem 3rem; margin-top: 5rem; padding-top: 2.5rem; border-top: 1px solid var(--borda); }
-.formatos .titulo { font-size: 1.5rem; margin: 0; }
-.formatos h3 { font-family: var(--titulos); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.35rem; }
-.formatos p { color: var(--suave); font-size: 0.97rem; }
-@media (max-width: 800px) { .formatos { grid-template-columns: minmax(0, 1fr); margin-top: 3.5rem; } }

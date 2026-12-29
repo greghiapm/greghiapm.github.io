@@ -83,10 +83,14 @@ function gerar(arqDados, arqHtml) {
   const fone = (d.contato.telefone || "").replace(/\D/g, "");
   const c = d.contato;
   const zap = (texto) => `https://wa.me/55${fone}?text=${encodeURIComponent(texto)}`;
-  const pedir = (p) => esc(zap(d.mensagens.modelo.replace("{modelo}", p.modelo)));
+  const pedir = (p) => esc(zap(d.mensagens.modelo.replace("{modelo}", p.modelo).replace("{nome}", nomeDe(p))));
+  // data-ev: o que o contador de cliques registra (script.js e servidor/cliques.js): "evento|alvo"
+  const ev = (evento, alvo) => `data-ev="${evento}|${alvo}"`;
+  const slug = (p) => ancora(nomeDe(p)).slice(2);
   const cartao = (p) => {
+    if (!p.ideal) throw new Error(`"${nomeDe(p)}" precisa de "ideal" em ${arqDados}`);
     const nome = `${maiuscula(p.modelo)}, ${r.modeloNome.toLowerCase()} ${nomeDe(p)}`;
-    return `<article class="card" id="${ancora(p.titulo)}" data-tipo="${tipoDe(p)}"><a class="card-tela" href="${esc(p.demo)}" ${externo} tabindex="-1" aria-hidden="true"><img src="${esc(p.imagem)}" alt="" loading="lazy" width="1280" height="800"></a><div class="card-corpo"><h3>${esc(maiuscula(p.modelo))}</h3><p class="card-tipo">${esc(`${r.modeloNome} ${nomeDe(p)}`)}</p><p class="card-texto">${esc(p.descricao)}</p>${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}<div class="card-acoes"><a class="btn btn-sec" href="${esc(p.demo)}" ${externo} aria-label="${esc(`${r.testar}: ${nome}`)}">${esc(r.testar)}</a><a class="card-pedir" href="${pedir(p)}" ${externo} aria-label="${esc(`${r.similar}: ${nome}`)}">${esc(r.similar)}</a></div></div></article>`;
+    return `<article class="card" id="${ancora(p.titulo)}" data-tipo="${tipoDe(p)}"><a class="card-tela" href="${esc(p.demo)}" ${externo} ${ev("testar", slug(p))} tabindex="-1" aria-hidden="true"><img src="${esc(p.imagem)}" alt="" loading="lazy" width="960" height="600"></a><div class="card-corpo"><h3>${esc(maiuscula(p.modelo))}</h3><p class="card-tipo">${esc(`${r.modeloNome} ${nomeDe(p)}`)}</p><p class="card-texto">${esc(p.descricao)}</p><p class="card-ideal">${esc(`${r.ideal}: ${p.ideal}.`)}</p>${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}<div class="card-acoes"><a class="btn btn-sec" href="${esc(p.demo)}" ${externo} ${ev("testar", slug(p))} aria-label="${esc(`${r.testar}: ${nome}`)}">${esc(r.testar)}</a><a class="card-pedir" href="${pedir(p)}" ${externo} ${ev("pedir", slug(p))} aria-label="${esc(`${r.similar}: ${nome}`)}">${esc(r.similar)}</a></div></div></article>`;
   };
   const o = d.ofertas;
   const linksServico = (quais) => PUBLICOS.filter(quais).map((s) => `<li><a href="${s.pasta}/">${esc(s.menu)}</a></li>`).join("");
@@ -108,21 +112,23 @@ function gerar(arqDados, arqHtml) {
     chamada: esc(d.chamada),
     resumo: esc(comTotal(d.resumo)),
     selo: esc(d.selo),
-    palcoAbas: vitrine.map((p, i) => `<a href="${esc(p.demo)}" data-img="${esc(p.imagem)}" data-pedir="${pedir(p)}"${i ? "" : ' aria-current="true"'}>${esc(p.vitrine)}</a>`).join(""),
+    acoesAbertura: `<a href="#projetos" class="btn">${esc(r.escolher)}</a><a href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "abertura")} class="btn btn-texto">${esc(r.falar)}</a>`,
+    barraPedir: `<a class="btn" href="${esc(zap(d.mensagens.orcamento))}" ${externo} ${ev("whatsapp", "barra")}>${esc(r.pedirZap)}</a>`,
+    palcoAbas: vitrine.map((p, i) => `<a href="${esc(p.demo)}" data-img="${esc(p.imagem)}" data-pedir="${pedir(p)}" ${ev("testar", slug(p))}${i ? "" : ' aria-current="true"'}>${esc(p.vitrine)}</a>`).join(""),
     palcoPoster: `<img src="${esc(vitrine[0].imagem)}" alt="">`,
-    palcoLink: `<a id="palcoAbrir" ${externo} href="${esc(vitrine[0].demo)}">${esc(r.telaCheia)}</a><a id="palcoPedir" ${externo} href="${pedir(vitrine[0])}">${esc(r.pedir)}</a>`,
-    tipos: `<h2 class="titulo">${esc(o.titulo)}</h2><p class="tipos-intro">${esc(o.intro)}</p><div class="tipos" id="tipos">${o.itens.map((t, i) => `<button type="button" class="tipo" data-tipo="${i}" aria-pressed="false" aria-controls="listaProjetos">${icone(t.icone)}<strong>${esc(t.titulo)}</strong><span class="tipo-qtd" aria-hidden="true">${t.modelos.length}</span></button>`).join("")}</div><div class="resultado" id="resultado"><div id="tipoTextos" aria-live="polite">${o.itens.map((t, i) => `<div class="tipo-texto" data-tipo="${i}"><h3>${esc(t.tipo)}</h3><p>${esc(t.texto)}</p><p>${esc(o.para)}: ${esc(t.para)}.</p></div>`).join("")}<p class="contagem" id="contagem" data-texto="${esc(comTotal(o.contagem))}"></p></div><button type="button" class="btn btn-sec" id="limpar" hidden>${esc(o.limpar)}</button></div>`,
+    palcoLink: `<a id="palcoAbrir" ${externo} ${ev("testar", slug(vitrine[0]))} href="${esc(vitrine[0].demo)}">${esc(r.telaCheia)}</a><a id="palcoPedir" ${externo} ${ev("pedir", slug(vitrine[0]))} href="${pedir(vitrine[0])}">${esc(r.pedir)}</a>`,
+    tipos: `<h2 class="titulo">${esc(o.titulo)}</h2><p class="tipos-intro">${esc(o.intro)}</p><div class="tipos" id="tipos">${o.itens.map((t, i) => `<button type="button" class="tipo" ${ev("filtro", t.icone)} data-tipo="${i}" aria-pressed="false" aria-controls="listaProjetos">${icone(t.icone)}<strong>${esc(t.titulo)}</strong><span class="tipo-qtd" aria-hidden="true">${t.modelos.length}</span></button>`).join("")}</div><div class="resultado" id="resultado"><div id="tipoTextos" aria-live="polite">${o.itens.map((t, i) => `<div class="tipo-texto" data-tipo="${i}"><h3>${esc(t.tipo)}</h3><p>${esc(t.texto)}</p><p>${esc(o.para)}: ${esc(t.para)}.</p></div>`).join("")}<p class="contagem" id="contagem" data-texto="${esc(comTotal(o.contagem))}"></p></div><button type="button" class="btn btn-sec" id="limpar" hidden>${esc(o.limpar)}</button></div>`,
     listaProjetos: modelos.map(cartao).join("\n"),
-    verTodos: `<button type="button" class="btn btn-sec ver-todos" id="verTodos">${esc(comTotal(r.verTodos))}</button><div class="oferta-outro"><p>${esc(o.outro)}</p><a class="btn btn-sec" href="${esc(zap(d.mensagens.geral))}" ${externo}>${esc(o.botao)}</a></div>`,
-    comoFunciona: `<h2 class="titulo">${esc(d.comoFunciona.titulo)}</h2><div class="como"><ol class="etapas">${d.comoFunciona.passos.map(([t, x]) => `<li><h3>${esc(t)}</h3><p>${esc(x)}</p></li>`).join("")}</ol><div class="recebe"><h3>${esc(d.comoFunciona.tituloInclui)}</h3><ul class="itens">${d.comoFunciona.inclui.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div><div class="formatos"><h2 class="titulo">${esc(d.formatos.titulo)}</h2>${d.formatos.itens.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div>`,
+    verTodos: `<button type="button" class="btn btn-sec ver-todos" id="verTodos">${esc(comTotal(r.verTodos))}</button><div class="oferta-outro"><p>${esc(o.outro)}</p><a class="btn btn-sec" href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "do-zero")}>${esc(o.botao)}</a></div><div class="oferta-outro"><p>${esc(o.diagnostico)}</p><a class="btn btn-sec" href="${esc(zap(d.mensagens.diagnostico))}" ${externo} ${ev("diagnostico", "modelos")}>${esc(o.botaoDiagnostico)}</a></div>`,
+    comoFunciona: `<h2 class="titulo">${esc(d.comoFunciona.titulo)}</h2><div class="como"><ol class="etapas">${d.comoFunciona.passos.map(([t, x]) => `<li><h3>${esc(t)}</h3><p>${esc(x)}</p></li>`).join("")}</ol><div class="recebe"><h3>${esc(d.comoFunciona.tituloInclui)}</h3><ul class="itens">${d.comoFunciona.inclui.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div><div class="planos-topo" id="planos"><h2 class="titulo">${esc(d.planos.titulo)}</h2><p class="tipos-intro">${esc(d.planos.intro)}</p></div><div class="planos">${d.planos.itens.map((p) => `<div class="plano"><h3>${esc(p.nome)}</h3><p>${esc(p.para)}</p><ul class="itens">${p.inclui.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><a class="btn btn-sec" href="${esc(zap(d.planos.mensagem.replace("{plano}", p.nome)))}" ${externo} ${ev("pedir", "plano-" + ancora(p.nome).slice(2))} aria-label="${esc(`${d.planos.botao}: ${p.nome}`)}">${esc(d.planos.botao)}</a></div>`).join("")}</div><p class="planos-nota">${esc(d.planos.nota)}</p>`,
     duvidas: `<h2 class="titulo">${esc(d.duvidas.titulo)}</h2><div class="sv-perguntas">${d.duvidas.itens.map(([a, z], i) => `<details${i < 2 ? " open" : ""}><summary>${esc(a)}</summary><p>${esc(z)}</p></details>`).join("")}</div>`,
     pedido: `<h2 class="titulo">${esc(d.pedido.titulo)}</h2><p>${esc(d.pedido.texto)}</p>`,
     servicos: `<h2>${esc(d.rodape.negocios)}</h2><ul>${linksServico((s) => !s.geral)}</ul>`,
     servicosGerais: `<h2>${esc(d.rodape.servicos)}</h2><ul>${linksServico((s) => s.geral)}</ul>`,
-    rodapeContato: `<h2>${esc(d.rodape.contato)}</h2><ul><li><a href="${esc(zap(d.mensagens.geral))}" ${externo}>WhatsApp</a></li><li><a href="tel:+55${fone}">${esc(c.telefone)}</a></li><li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li></ul>`,
+    rodapeContato: `<h2>${esc(d.rodape.contato)}</h2><ul><li><a href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "rodape")}>WhatsApp</a></li><li><a href="tel:+55${fone}" ${ev("telefone", "rodape")}>${esc(c.telefone)}</a></li><li><a href="mailto:${esc(c.email)}" ${ev("email", "rodape")}>${esc(c.email)}</a></li></ul>`,
     listaContato: [
-      `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>WhatsApp</a>`,
-      `<a class="btn btn-sec" href="mailto:${esc(c.email)}">E-mail</a>`,
+      `<a class="btn" href="${esc(zap(d.mensagens.orcamento))}" ${externo} ${ev("whatsapp", "final")}>${esc(r.pedirZap)}</a>`,
+      `<a class="btn btn-sec" href="mailto:${esc(c.email)}" ${ev("email", "final")}>E-mail</a>`,
     ].join("\n"),
     ano: new Date().getFullYear(),
     nomeRodape: esc(d.nome),
@@ -156,7 +162,7 @@ function gerarServico(s, d) {
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(s.titulo)}</title>
   <meta name="description" content="${esc(s.descricao)}">
@@ -172,9 +178,8 @@ function gerarServico(s, d) {
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@500..800&display=swap">
+  <link rel="preload" href="../assets/fontes/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fontes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
   <script>
     (function () {

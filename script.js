@@ -33,6 +33,8 @@ function interacoes() {
 
   palco();
   filtro();
+  barraPedir();
+  contarCliques();
 }
 
 // Botões de tipo: mostram só os modelos daquele tipo; clicar de novo volta para todos.
@@ -82,6 +84,27 @@ function filtro() {
   if (alvo) { lista.classList.add("todos"); filtrar(null); alvo.scrollIntoView(); }
 }
 
+// Celular: botão fixo no rodapé, entre a abertura e o pedido final (que já têm o próprio botão).
+function barraPedir() {
+  const abertura = document.querySelector(".hero .acoes"), final = $("contato");
+  const passou = new Map([[abertura, false], [final, false]]);
+  const ver = new IntersectionObserver((lista) => {
+    lista.forEach((e) => passou.set(e.target, e.boundingClientRect.top < 0 || (e.target === final && e.isIntersecting)));
+    $("barraPedir").hidden = !passou.get(abertura) || passou.get(final);
+  });
+  passou.forEach((_, alvo) => ver.observe(alvo));
+}
+
+// Conta os cliques por botão e por modelo, sem cookie e sem dado de quem clicou (servidor/cliques.js).
+function contarCliques() {
+  if (!/(^|\.)greghi\.dev$/.test(location.hostname)) return; // só o greghi.dev tem o servidor
+  const idioma = document.documentElement.lang.slice(0, 2);
+  document.addEventListener("click", (e) => {
+    const alvo = e.target.closest("[data-ev]");
+    if (alvo) navigator.sendBeacon("/api/clique", idioma + "|" + alvo.dataset.ev);
+  }, true);
+}
+
 // Palco da abertura: carrega a demonstração de verdade num quadro, em tamanho de computador ou de celular.
 function palco() {
   const tela = $("palcoTela"), abas = $("palcoAbas");
@@ -117,6 +140,8 @@ function palco() {
     if (capa && aba.dataset.img) capa.src = aba.dataset.img;
     $("palcoAbrir").href = aba.href;
     $("palcoPedir").href = aba.dataset.pedir;
+    $("palcoAbrir").dataset.ev = aba.dataset.ev;
+    $("palcoPedir").dataset.ev = aba.dataset.ev.replace("testar", "pedir");
     quadro.classList.remove("pronto");
     quadro.src = aba.href;
   };
