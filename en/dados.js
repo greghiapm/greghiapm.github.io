@@ -82,8 +82,8 @@ const DADOS = {
         icone: "prancheta",
         tipo: "Custom web system",
         texto: "Customers follow the job and approve the quote on the website, without calling to ask if it is ready.",
-        para: "repair shops, workshops, studios, schools, multi-step services",
-        modelos: ["Ponteiro"],
+        para: "repair shops, workshops, studios, schools, IT support, multi-step services",
+        modelos: ["Ponteiro", "Chamados"],
       },
     ],
     outro: "Can't find your type of business? Your site can be built from scratch. Tell me how your business works today.",
@@ -385,6 +385,16 @@ const DADOS = {
       demo: "../projetos/festival/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/festival",
       imagem: "../assets/modelos/festival.jpg",
+    },
+    {
+      titulo: "Chamados · IT support for a hotel",
+      modelo: "IT help desk system",
+      descricao:
+        "Staff open a ticket, technicians work through the queue and the administrator follows the summary. Enter any profile with one click. Fictional hotel.",
+      // opens in a new tab only: the server refuses to be shown in an iframe, so don't use "vitrine" here
+      demo: "https://chamados-vitrine.onrender.com",
+      aviso: "Free hosting: the first visit may take about a minute to load. Test data resets every hour.",
+      imagem: "../assets/modelos/chamados.jpg",
     },
     {
       titulo: "Ponteiro · Customer portal",
