@@ -64,8 +64,8 @@ const DADOS = {
         icone: "calendario",
         tipo: "Agendamento online",
         texto: "O cliente vê os horários ou as datas livres, sabe o preço e faz o pedido a qualquer hora, sem esperar a sua resposta.",
-        para: "clínica, salão, barbearia, estúdio, aulas particulares, pousada",
-        modelos: ["Acolher", "Pousada Remanso", "Lá 440"],
+        para: "clínica, consultório, salão, barbearia, estúdio, aulas particulares, pousada",
+        modelos: ["Acolher", "Tez", "Prumo", "Pousada Remanso", "Lá 440"],
       },
       {
         titulo: "Apresentar o seu trabalho",
@@ -188,9 +188,9 @@ const DADOS = {
     {
       titulo: "Acolher · Clínica com agendamento online",
       modelo: "site de clínica com agendamento",
-      ideal: "clínicas e consultórios",
+      ideal: "clínicas de psicologia, fisioterapia e estética",
       descricao:
-        "O paciente marca o horário sozinho e dois não caem na mesma vaga. Clínica fictícia.",
+        "O paciente marca o horário sozinho e dois não caem na mesma vaga. No topo do modelo você troca a área: psicologia, fisioterapia ou estética. Clínica fictícia.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
       demo: "https://greghiapm.github.io/clinica-psicologia/",
       codigo: "https://github.com/greghiapm/clinica-psicologia",
@@ -200,6 +200,28 @@ const DADOS = {
       ],
       aviso: "Hospedagem gratuita: a agenda pode levar cerca de 1 minuto para responder na primeira visita.",
       imagem: "assets/modelos/acolher.webp",
+    },
+    {
+      titulo: "Tez · Clínica de estética",
+      modelo: "site de clínica de estética",
+      ideal: "clínicas de estética, salões e estúdios de beleza",
+      descricao:
+        "A cliente junta os tratamentos, vê o tempo e o valor da visita e marca um horário em que tudo cabe. O lembrete do WhatsApp já sai com o preparo. Clínica fictícia.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Google Agenda", "WhatsApp"],
+      demo: "projetos/estetica/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/estetica",
+      imagem: "assets/modelos/estetica.webp",
+    },
+    {
+      titulo: "Prumo · Clínica de fisioterapia",
+      modelo: "site de clínica de fisioterapia",
+      ideal: "fisioterapeutas, estúdios de pilates e atendimentos em série",
+      descricao:
+        "O paciente diz onde dói e marca a avaliação ou a série inteira de sessões. O site pula feriados e avisa quando um horário está ocupado. Clínica fictícia.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Google Agenda", "WhatsApp"],
+      demo: "projetos/fisioterapia/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/fisioterapia",
+      imagem: "assets/modelos/fisioterapia.webp",
     },
     {
       titulo: "Trilha Aquarela · Landing page de curso e área de membros",

@@ -61,7 +61,7 @@ const DADOS = {
         tipo: "Online booking",
         texto: "Customers see the open times or dates, know the price and send their request at any hour, without waiting for your reply.",
         para: "clinics, hair salons, barbershops, studios, private lessons, inns",
-        modelos: ["Acolher", "Pousada Remanso", "Lá 440"],
+        modelos: ["Acolher", "Tez", "Prumo", "Pousada Remanso", "Lá 440"],
       },
       {
         titulo: "Show your work",
@@ -182,7 +182,7 @@ const DADOS = {
     {
       titulo: "Acolher · Clinic with online booking",
       modelo: "clinic website with booking",
-      ideal: "clinics and private practices",
+      ideal: "psychology, physiotherapy and beauty clinics",
       descricao:
         "Patients book on their own and two never land on the same slot. Fictional clinic.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
@@ -194,6 +194,28 @@ const DADOS = {
       ],
       aviso: "Free hosting: the schedule may take about a minute to answer on the first visit.",
       imagem: "../assets/modelos/acolher-en.webp",
+    },
+    {
+      titulo: "Tez · Beauty clinic",
+      modelo: "beauty clinic website",
+      ideal: "beauty clinics, salons and studios",
+      descricao:
+        "Clients combine treatments, see the time and price of the visit, and book a slot where everything fits. The WhatsApp reminder already includes how to prepare. Fictional clinic, in Portuguese.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Google Agenda", "WhatsApp"],
+      demo: "../projetos/estetica/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/estetica",
+      imagem: "../assets/modelos/estetica.webp",
+    },
+    {
+      titulo: "Prumo · Physiotherapy clinic",
+      modelo: "physiotherapy clinic website",
+      ideal: "physiotherapists, Pilates studios and recurring appointments",
+      descricao:
+        "Patients say where it hurts and book an assessment or the whole series of sessions. The site skips holidays and points out when a slot is taken. Fictional clinic, in Portuguese.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Google Agenda", "WhatsApp"],
+      demo: "../projetos/fisioterapia/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/fisioterapia",
+      imagem: "../assets/modelos/fisioterapia.webp",
     },
     {
       titulo: "Trilha Aquarela · Course landing page and members area",

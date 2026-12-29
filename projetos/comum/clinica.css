@@ -1,0 +1,48 @@
+/* Faixa que alterna site e tela da clínica, e a tela da clínica (clinica.js). Cores e letras vêm de cada projeto:
+   --cl-tinta, --cl-cor (botões), --cl-sobre (texto do botão), --cl-claro (fundo suave), --cl-linha, --cl-titulo (fonte). */
+.modo { background: var(--cl-tinta); color: #fff; display: flex; flex-wrap: wrap; gap: 0 1.4rem; align-items: center; justify-content: center; padding: .2rem 1rem; font-size: .95rem; line-height: 1.4; }
+.modo a { color: #fff; padding: .6rem .2rem; text-decoration: none; border-bottom: 3px solid transparent; }
+.modo a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.modo a[aria-current] { font-weight: 700; border-color: var(--cl-destaque, #fff); text-decoration: none; }
+[hidden] { display: none !important; }
+.cl { max-width: 1180px; margin: 0 auto; padding: 2.5rem max(5vw, 1rem) 4rem; color: var(--cl-tinta); }
+.cl :focus-visible, .modo :focus-visible { outline: 3px solid var(--cl-foco, currentColor); outline-offset: 2px; }
+.cl-titulo { font-family: var(--cl-titulo); font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; margin: 0 0 .5rem; outline: none; }
+.cl-intro { margin: 0 0 1.6rem; max-width: 62ch; }
+.cl-modo { border: 0; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 2rem; }
+.cl-modo legend { font-weight: 700; margin-bottom: .6rem; padding: 0; }
+.cl-modo label { display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; padding: .4rem 0; }
+.cl-modo input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: .15rem 0 0; flex: none; accent-color: var(--cl-tinta); }
+.cl-modo b { display: block; }
+.cl-dia { display: flex; align-items: center; gap: .8rem; border-top: 2px solid var(--cl-tinta); padding: .9rem 0; }
+.cl-dia h2 { font-family: var(--cl-titulo); font-size: 1.4rem; margin: 0; line-height: 1.2; }
+.cl-dia h2::first-letter { text-transform: uppercase; }
+.cl-dia button { width: 2.75rem; height: 2.75rem; font-size: 1.4rem; border: 1px solid var(--cl-linha); background: #fff; color: inherit; border-radius: 4px; cursor: pointer; }
+.cl-dia button:disabled { opacity: .35; cursor: default; }
+.cl-colunas { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.cl-lista { list-style: none; margin: 0; padding: 0; }
+.cl-lista li { border-bottom: 1px solid var(--cl-linha); }
+.cl-lista button { width: 100%; display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 9.5rem); gap: .8rem; align-items: start; text-align: left; font: inherit; line-height: 1.4; color: inherit; background: none; border: 0; padding: .8rem .7rem; cursor: pointer; }
+.cl-lista button:hover { background: var(--cl-claro); }
+.cl-lista button[aria-pressed=true] { background: var(--cl-claro); box-shadow: inset 5px 0 0 var(--cl-cor); }
+.cl-hora { font-weight: 700; padding-left: .3rem; }
+.cl-lista em { font-style: normal; font-weight: 700; background: var(--cl-cor); color: var(--cl-sobre); padding: 0 .35rem; }
+.cl-sit { font-size: .92rem; }
+.cl-sit[data-ok=true] { font-weight: 700; }
+.cl-vazio { padding: 1rem 0; }
+.cl-ficha { background: var(--cl-claro); padding: 1.3rem 1.3rem 1.4rem; scroll-margin-top: 1rem; }
+.cl-ficha h3 { font-family: var(--cl-titulo); font-size: 1.35rem; margin: 0 0 .2rem; }
+.cl-ficha p { margin: 0 0 1rem; }
+.cl-ficha .cl-alerta { background: #fff; border-left: 5px solid var(--cl-cor); padding: .7rem .9rem; }
+.cl-ficha label { display: block; font-weight: 700; margin-bottom: .35rem; }
+.cl-ficha textarea { width: 100%; font: inherit; line-height: 1.45; color: inherit; background: #fff; border: 1px solid var(--cl-linha); border-radius: 4px; padding: .7rem .8rem; resize: vertical; }
+.cl-acoes { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.cl-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.1rem; font: inherit; font-weight: 700; text-decoration: none; border: 2px solid var(--cl-cor); background: var(--cl-cor); color: var(--cl-sobre); border-radius: 4px; cursor: pointer; }
+.cl-btn2 { background: none; color: inherit; border-color: currentColor; }
+.cl-btn:disabled { opacity: .5; cursor: default; }
+.cl-ficha .cl-nota { font-size: .95rem; margin: 0; }
+@media (max-width: 860px) {
+  .cl-modo, .cl-colunas { grid-template-columns: minmax(0, 1fr); }
+  .cl-lista button { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  .cl-sit { grid-column: 2; }
+}

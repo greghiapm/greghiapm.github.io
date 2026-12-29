@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-p+jD6ErzvOShfNSjjyDicwQIDX3ohwS8litB0hcK36A=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de site para clínica de estética com agendamento online | Tez</title>
+<meta name="description" content="Site demonstrativo de uma clínica de estética fictícia: a cliente junta os tratamentos, vê o tempo e o valor da visita e marca o horário.">
+<link rel="canonical" href="https://greghi.dev/projetos/estetica/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://greghi.dev/projetos/estetica/">
+<meta property="og:title" content="Modelo de site para clínica de estética com agendamento online | Tez">
+<meta property="og:description" content="Site demonstrativo de uma clínica de estética fictícia, com montagem da visita, agenda online e lembrete pelo WhatsApp.">
+<meta property="og:image" content="https://greghi.dev/assets/previas/estetica.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b4650'/><rect x='5' y='6' width='22' height='6' rx='3' fill='%23f3ae73'/><rect x='5' y='13' width='22' height='6' rx='3' fill='%23fff'/><rect x='5' y='20' width='22' height='6' rx='3' fill='%23f3ae73'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Hedvig+Letters+Serif:opsz@12..24&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/clinica.css">
+<style>
+:root{color-scheme:light;--petroleo:#0b4650;--tinta:#10292e;--damasco:#f3ae73;--claro:#fbe6d3;--linha:#c9d6d7;--suave:#47606599;
+--serifa:"Hedvig Letters Serif",Georgia,serif;--autora-fundo:#10292e;
+--cl-tinta:#10292e;--cl-cor:#f3ae73;--cl-sobre:#10292e;--cl-claro:#fbeee2;--cl-linha:#c9d6d7;--cl-titulo:var(--serifa);--cl-destaque:#f3ae73}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--tinta);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6vw,5rem);letter-spacing:-.02em}
+h2{font-size:clamp(2rem,3.6vw,3rem);letter-spacing:-.01em}
+h3{font-size:1.45rem}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--petroleo);outline-offset:3px}
+.larg{max-width:1240px;margin:0 auto;padding-inline:max(5vw,1rem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;background:var(--damasco);color:var(--tinta);font-weight:700;text-decoration:none;border:0;border-radius:26px;cursor:pointer}
+.btn:hover{background:#f8c193}
+.btn-esc{background:var(--petroleo);color:#fff}.btn-esc:hover{background:#0f5a66}
+.btn-lin{background:none;box-shadow:inset 0 0 0 2px var(--petroleo)}.btn-lin:hover{background:var(--claro)}
+/* abertura */
+.abre{background:var(--petroleo);color:#fff}
+.abre :focus-visible{outline-color:var(--damasco)}
+.abre .larg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:stretch}
+.abre .txt{display:flex;flex-direction:column;justify-content:space-between;gap:3rem;padding-block:1.4rem clamp(2.5rem,6vw,5rem)}
+.topo{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
+.marca{font:400 2.3rem/1 var(--serifa);text-decoration:none;margin-right:auto}
+.topo a:not(.marca){text-decoration:none;padding:.6rem 0}.topo a:not(.marca):hover{text-decoration:underline;text-underline-offset:4px}
+.abre p{font-size:1.2rem;max-width:40ch;margin:1.4rem 0 2rem;color:#dcebec}
+.abre figure{margin:0 calc(-1*max(5vw,(100vw - 1240px)/2 + 5vw)) 0 0;min-height:640px;position:relative}
+.abre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+/* montar a visita */
+.sec{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.sec>.larg>p:first-of-type,.sub{max-width:58ch;margin-top:.8rem}
+.montar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(2rem,6vw,5.5rem);align-items:start;margin-top:2.5rem}
+.menu h3{margin:2.2rem 0 .3rem;color:var(--petroleo)}.menu h3:first-child{margin-top:0}
+.item{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:.2rem 1rem;padding:1rem 0;border-bottom:1px solid var(--linha);cursor:pointer;align-items:start}
+.item input{width:1.5rem;height:1.5rem;margin:.1rem 0 0;accent-color:var(--petroleo)}
+.item b{font-size:1.15rem;font-weight:600}
+.item small{grid-column:2;font-size:1rem;color:#47606a}
+.item .preco{text-align:right;white-space:nowrap}
+.item:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pilha-lado{position:sticky;top:1.5rem}
+.pilha{display:flex;flex-direction:column-reverse;gap:4px;min-height:300px;border-bottom:10px solid var(--tinta);padding:0 1.2rem}
+.pilha .vazia{margin:auto;text-align:center;max-width:24ch;color:#47606a}
+.toalha{--c:#f3ae73;--d:#d98e50;position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:calc(var(--m)*.95px + 18px);padding:0 1.6rem 0 1.3rem;background:linear-gradient(var(--c) 0 0);border-radius:10px 40px 40px 10px;border-right:7px solid var(--d);font-weight:600;line-height:1.2;color:var(--tinta)}
+.toalha::before{content:"";position:absolute;left:0;right:10px;top:50%;border-top:2px solid var(--d);opacity:.55;z-index:0}
+.toalha span{position:relative;background:var(--c);padding:0 .4rem}
+.toalha:nth-child(even){--c:#1d6f7c;--d:#0b4650;color:#fff;border-radius:40px 10px 10px 40px;border-right:0;border-left:7px solid var(--d);padding:0 1.3rem 0 1.6rem}
+.toalha.cai{animation:cai .38s cubic-bezier(.3,.9,.4,1)}
+@keyframes cai{from{transform:translateY(-70px);opacity:0}}
+.soma{display:flex;justify-content:space-between;gap:1rem;font:400 1.7rem/1.2 var(--serifa);margin:1rem 0 1.2rem}
+.pilha-lado .btn{width:100%}
+.limite{margin-top:.8rem;font-weight:600}
+/* agendar */
+.agendar{background:var(--claro)}
+.agendar :disabled{opacity:.5;cursor:default}
+.passo{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1rem clamp(1.5rem,5vw,4rem);padding:2rem 0;border-top:1px solid #dcb898;border-inline:0;border-bottom:0;margin:0}
+.passo:first-of-type{margin-top:2.2rem}
+.passo h3{font-size:1.5rem}
+.passo p{margin:.3rem 0 0}
+.marcas{display:grid;gap:.2rem}
+.marcas label{display:flex;gap:.8rem;align-items:flex-start;padding:.45rem 0;cursor:pointer}
+.marcas input{width:1.4rem;height:1.4rem;flex:none;margin:.12rem 0 0;accent-color:var(--petroleo)}
+.recado{background:#fff;border-left:6px solid var(--damasco);padding:.9rem 1.1rem;margin-top:.8rem!important}
+.dias{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem}
+.dias button,.horas button,.quem button{min-height:48px;background:#fff;border:1.5px solid #dcb898;border-radius:10px;cursor:pointer;padding:.3rem .5rem;line-height:1.25}
+.dias button b{display:block;font-size:1.15rem}
+.dias button:hover:enabled,.horas button:hover,.quem button:hover{border-color:var(--petroleo)}
+#form [aria-pressed=true]{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
+.quem{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem}.quem button{padding:.3rem 1.1rem}
+.horas h4{margin:1.2rem 0 .5rem;font-size:1.05rem;font-weight:600}
+.horas div{display:flex;flex-wrap:wrap;gap:.5rem}.horas button{min-width:5rem;font-weight:600}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.campos label{font-weight:600;display:grid;gap:.35rem;align-content:start}
+.campos input[type=text],.campos input[type=tel]{width:100%;min-height:50px;padding:0 .9rem;background:#fff;border:1.5px solid #b98d68;border-radius:10px}
+.campos .ok{grid-column:1/-1;display:flex;gap:.8rem;font-weight:400}
+.campos .ok input{width:1.4rem;height:1.4rem;flex:none;margin:.12rem 0 0;accent-color:var(--petroleo)}
+.campos .btn{grid-column:1/-1;justify-self:start}
+.erro{grid-column:1/-1;font-weight:600;color:#8c1d18;margin:0!important}
+.erro:empty{display:none}
+.pronto{background:#fff;padding:clamp(1.4rem,4vw,3rem);margin-top:2.2rem;border-radius:10px 60px 60px 10px;border-right:12px solid var(--damasco);outline:none}
+.pronto ul{padding-left:1.2rem;margin:.5rem 0 1.4rem}
+.pronto h4{font-size:1.1rem;margin:1.4rem 0 0}
+.pronto .acoes{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.liga{background:none;border:0;padding:.6rem 0;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pronto .nota{margin-top:1.1rem;color:#47606a}
+/* casa */
+.casa .larg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6rem);align-items:end}
+.casa img{width:100%;height:auto;display:block}
+.gente{margin:2rem 0 0}
+.gente dt{font:400 1.45rem/1.2 var(--serifa);padding-top:1.3rem}
+.gente dd{margin:.3rem 0 0;max-width:46ch}
+.creme{background:#33343a;color:#fff}
+.creme .larg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.creme .caixa{padding-block:clamp(3rem,6vw,5rem)}
+.creme img{display:block;width:calc(100% + max(5vw,(100vw - 1240px)/2 + 5vw));height:100%;min-height:560px;object-fit:cover;object-position:40% 50%}
+.creme details{border-top:1px solid #ffffff70;padding:.95rem 0}.creme details:last-child{border-bottom:1px solid #ffffff70}
+.creme summary{cursor:pointer;font-weight:600;font-size:1.1rem}.creme details p{margin-top:.5rem}
+.creme h2{margin-bottom:1.5rem}.creme :focus-visible{outline-color:var(--damasco)}
+footer .larg{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2rem;padding-block:3rem}
+footer .marca{color:var(--petroleo)}
+@media(max-width:860px){
+ .abre .larg,.montar,.passo,.casa .larg{grid-template-columns:minmax(0,1fr)}
+ .abre .larg{gap:0}.abre .txt{gap:2.2rem;padding-bottom:2.2rem}
+ .abre figure{margin-inline:calc(-1*max(5vw,1rem));min-height:62vw}
+ .topo a:not(.marca):not(.fica){display:none}
+ .pilha-lado{position:static}.pilha{min-height:190px}
+ .dias{grid-template-columns:repeat(3,minmax(0,1fr))}.campos{grid-template-columns:minmax(0,1fr)}
+ .passo{gap:.9rem}
+ .creme .larg{grid-template-columns:minmax(0,1fr);gap:0}.creme img{order:-1;width:calc(100% + 2*max(5vw,1rem));margin-inline:calc(-1*max(5vw,1rem));min-height:0;height:62vw}.creme .caixa{padding-top:2.2rem}
+ footer .larg{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.toalha.cai{animation:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://greghi.dev/projetos/estetica/","url":"https://greghi.dev/projetos/estetica/","name":"Modelo de site para clínica de estética com agendamento online | Tez","description":"Site demonstrativo de uma clínica de estética fictícia: a cliente junta os tratamentos, vê o tempo e o valor da visita e marca o horário.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
+</head>
+<body>
+<nav class="modo" aria-label="Demonstração"><span>Clínica fictícia. Você está vendo:</span><a href="#inicio">o site da cliente</a><a href="#clinica">a tela da clínica</a></nav>
+<div id="site">
+<header class="abre" id="inicio"><div class="larg">
+  <div class="txt">
+    <div class="topo"><a class="marca" href="#inicio">Tez</a><a href="#visita">Tratamentos</a><a href="#casa">A clínica</a><a class="fica" href="#agendar">Marcar horário</a></div>
+    <div>
+      <h1>Junte os tratamentos em uma visita só</h1>
+      <p>Clínica de estética em Ribeirão Preto. Você monta a visita, vê quanto tempo leva e quanto custa, e escolhe um horário em que tudo cabe.</p>
+      <a class="btn" href="#visita">Montar minha visita</a>
+    </div>
+  </div>
+  <figure><img src="fotos/toalhas.webp" width="768" height="1024" alt="Duas pilhas de toalhas dobradas, uma cor de damasco e outra azul-petróleo"></figure>
+</div></header>
+
+<main>
+<section class="sec" id="visita"><div class="larg">
+  <h2>O que você quer fazer?</h2>
+  <p>Marque um ou mais. Cada tratamento vira uma toalha na pilha, com a altura do tempo que ele leva.</p>
+  <div class="montar">
+    <div class="menu" id="menu"></div>
+    <div class="pilha-lado">
+      <div class="pilha" id="pilha" aria-hidden="true"></div>
+      <p class="soma" id="soma" role="status"></p>
+      <a class="btn btn-esc" href="#agendar" id="ir">Ver os horários</a>
+      <p class="limite" id="limite" role="alert"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec agendar" id="agendar"><div class="larg">
+  <h2>Escolha o horário</h2>
+  <div id="form"></div>
+</div></section>
+
+<section class="sec casa" id="casa"><div class="larg">
+  <div>
+    <h2>Duas profissionais, uma cliente por vez</h2>
+    <dl class="gente">
+      <dt>Renata Vilela</dt><dd>Esteticista e cosmetóloga. Cuida da avaliação de pele e começa toda primeira visita com uma conversa sobre a sua rotina.</dd>
+      <dt>Joyce Matos</dt><dd>Esteticista. Faz drenagem, massagem e laser, e ajusta a pressão e o ritmo com você.</dd>
+    </dl>
+  </div>
+  <img src="fotos/massagem.webp" width="681" height="984" loading="lazy" alt="Profissional de camisa verde faz massagem nas costas de uma cliente deitada">
+</div></section>
+
+<section class="creme" id="duvidas"><div class="larg"><div class="caixa">
+  <h2>Antes de vir</h2>
+  <details open><summary>Nunca fiz. Por onde começo?</summary><p>Pela limpeza de pele. No começo dela a Renata avalia a sua pele e diz o que faz sentido, ou não, para depois.</p></details>
+  <details><summary>Preciso pagar para reservar?</summary><p>Não. Você paga na clínica, no dia, por Pix, cartão ou dinheiro.</p></details>
+  <details><summary>E se eu precisar remarcar?</summary><p>Responda ao lembrete que chega pelo WhatsApp na véspera, ou ligue. Não há cobrança por remarcar.</p></details>
+  <details><summary>Vocês aplicam toxina ou preenchimento?</summary><p>Não. Aqui não fazemos procedimentos injetáveis.</p></details>
+</div><img src="fotos/creme.webp" width="1024" height="630" loading="lazy" alt="Pote aberto com creme branco batido, visto de cima"></div></section>
+</main>
+<footer><div class="larg">
+  <p class="marca">Tez</p>
+  <p>Rua das Acácias, 210, Ribeirão Preto, SP<br>Segunda a sexta, 9h às 19h. Sábado, 9h às 13h</p>
+  <p>(16) 90000-0000<br><a href="../comum/creditos.html#estetica">Créditos das fotos</a></p>
+</div></footer>
+</div>
+<div id="clinica" class="cl" hidden></div>
+<script src="../comum/clinica.js"></script>
+<script>
+(function(){
+const C=Clinica,esc=C.esc,$=id=>document.getElementById(id),real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0});
+const TRAT=[
+ {id:'limpeza',g:'Rosto',n:'Limpeza de pele',t:'Com avaliação, extração e máscara calmante.',min:75,v:160,p:'Se puder, venha sem maquiagem.'},
+ {id:'hidratacao',g:'Rosto',n:'Hidratação facial',t:'Para pele repuxando ou opaca, com massagem no rosto.',min:45,v:130,p:'Se puder, venha sem maquiagem.'},
+ {id:'peeling',g:'Rosto',n:'Peeling de diamante',t:'Esfoliação com ponteira, para textura e poros.',min:40,v:150,p:'Traga o seu protetor solar para usar na saída.',cuida:['acido','sol','gestante']},
+ {id:'sobrancelha',g:'Rosto',n:'Design de sobrancelha',t:'Com pinça e linha.',min:30,v:60,p:''},
+ {id:'drenagem',g:'Corpo',n:'Drenagem linfática',t:'Toque leve e ritmo lento, no corpo inteiro.',min:60,v:150,p:'Venha com roupa confortável.',cuida:['gestante','circulacao']},
+ {id:'modeladora',g:'Corpo',n:'Massagem modeladora',t:'Pressão firme em pernas, quadril e abdome.',min:50,v:140,p:'Venha com roupa confortável.',cuida:['gestante','circulacao']},
+ {id:'axilas',g:'Laser',n:'Depilação a laser, axilas',t:'Uma sessão. O número de sessões é combinado na avaliação.',min:20,v:90,p:'Passe a lâmina na área na véspera e não use desodorante no dia.',cuida:['acido','sol','gestante']},
+ {id:'pernas',g:'Laser',n:'Depilação a laser, meia perna',t:'Do joelho ao tornozelo.',min:40,v:180,p:'Passe a lâmina na área na véspera.',cuida:['acido','sol','gestante']}
+];
+const COND={acido:'Uso ácido na pele ou tomo isotretinoína',sol:'Tomei sol forte nos últimos dias',gestante:'Estou grávida ou amamentando',circulacao:'Tenho ou tive trombose, ou trato problema de circulação'};
+const FICHA={acido:'usa ácido na pele ou toma isotretinoína',sol:'tomou sol forte nos últimos dias',gestante:'está grávida ou amamentando',circulacao:'tem ou teve trombose, ou trata problema de circulação'};
+const M=h=>h*60,semana=[[M(9),M(12)],[M(13),M(19)]];
+const clinica=C.criar({nome:'Tez',endereco:'Rua das Acácias, 210, Ribeirão Preto, SP',antecedencia:180,dias:28,passo:30,
+ equipe:[{id:'renata',nome:'Renata Vilela'},{id:'joyce',nome:'Joyce Matos'}],
+ expediente:{1:semana,2:semana,3:semana,4:semana,5:semana,6:[[M(9),M(13)]]},
+ exemplos:TRAT.map(t=>({titulo:t.n,min:t.min,preparo:t.p})),
+ lembrete:r=>`Oi, ${r.paciente.split(' ')[0]}! Aqui é da Tez. Seu horário é ${C.diaLongo(r.data)}, às ${C.hora(r.inicio)}, com ${clinica.equipe(r.prof).nome.split(' ')[0]}.${r.preparo?`\n\nPara o dia: ${r.preparo}`:''}\n\nResponda SIM para confirmar, ou me diga se prefere outro horário.`});
+const troca=clinica.alternar($('site'),$('clinica'));
+
+const e={sel:['limpeza'],cond:new Set(),quem:'',dia:'',hora:null,prof:'',nome:'',fone:'',aceite:false};
+const LIMITE=180,escolhidos=()=>e.sel.map(id=>TRAT.find(t=>t.id===id)),min=()=>escolhidos().reduce((s,t)=>s+t.min,0),valor=()=>escolhidos().reduce((s,t)=>s+t.v,0);
+const alertas=()=>escolhidos().filter(t=>(t.cuida||[]).some(c=>e.cond.has(c)));
+
+$('menu').innerHTML=['Rosto','Corpo','Laser'].map(g=>`<h3>${g}</h3>`+TRAT.filter(t=>t.g===g).map(t=>`<label class="item"><input type="checkbox" value="${t.id}"${e.sel.includes(t.id)?' checked':''}><b>${t.n}</b><span class="preco">${real(t.v)}, ${C.duracao(t.min)}</span><small>${t.t}</small></label>`).join('')).join('');
+function pilha(nova){
+ const l=escolhidos();
+ $('pilha').innerHTML=l.map(t=>`<div class="toalha${t.id===nova?' cai':''}" style="--m:${t.min}"><span>${t.n}</span><span>${C.duracao(t.min)}</span></div>`).join('')||'<p class="vazia">Sua pilha está vazia. Marque um tratamento na lista.</p>';
+ $('soma').innerHTML=l.length?`<span>${C.duracao(min())} de visita</span><span>${real(valor())}</span>`:'';
+ $('ir').hidden=!l.length;$('limite').textContent='';
+}
+$('menu').addEventListener('change',ev=>{
+ const id=ev.target.value;
+ if(ev.target.checked){
+  if(min()+TRAT.find(t=>t.id===id).min>LIMITE){ev.target.checked=false;$('limite').textContent='Uma visita vai até 3 horas. Tire um tratamento da pilha ou marque outro dia para este.';return}
+  e.sel.push(id)
+ }else e.sel=e.sel.filter(x=>x!==id);
+ pilha(ev.target.checked?id:null);if($('form').dataset.pronto)delete $('form').dataset.pronto;desenhar();
+});
+
+function vagas(s){return clinica.equipe&&['renata','joyce'].filter(p=>!e.quem||p===e.quem).map(p=>[p,clinica.horarios(p,s,min())]).filter(x=>x[1].length)}
+function desenhar(foco){
+ const f=$('form');
+ if(!e.sel.length){f.innerHTML='<p class="sub">Primeiro monte a sua visita: marque pelo menos um <a href="#visita">tratamento</a>.</p>';return}
+ const dias=clinica.dias().slice(0,12),v=e.dia?vagas(e.dia):[];
+ if(e.hora!==null&&!v.some(([p,h])=>p===e.prof&&h.includes(e.hora)))e.hora=null;
+ const al=alertas();
+ f.innerHTML=`
+ <fieldset class="passo"><div><h3 id="t1">Algo disto vale para você?</h3><p>Se nada valer, siga em frente.</p></div><div><div class="marcas" role="group" aria-labelledby="t1">${Object.entries(COND).map(([k,t])=>`<label><input type="checkbox" data-cond="${k}"${e.cond.has(k)?' checked':''}>${t}</label>`).join('')}</div>
+ ${al.length?`<p class="recado" role="status"><b>${al.map(t=>t.n).join(' e ')}:</b> isso pede uma conversa antes. Você reserva o horário, e a clínica confirma pelo WhatsApp se dá para fazer ou se é melhor trocar.</p>`:''}</div></fieldset>
+ <fieldset class="passo"><div><h3>Dia e hora</h3><p>Só aparecem horários em que cabem os ${C.duracao(min())} da sua visita.</p></div><div>
+ <div class="quem" role="group" aria-label="Com quem">${[['','Tanto faz com quem'],['renata','Renata'],['joyce','Joyce']].map(([k,t])=>`<button type="button" data-quem="${k}" aria-pressed="${e.quem===k}">${t}</button>`).join('')}</div>
+ <div class="dias" role="group" aria-label="Dia">${dias.map(s=>{const n=vagas(s).length;return `<button type="button" data-dia="${s}" aria-pressed="${e.dia===s}"${n?'':' disabled'}>${C.SEMANA[C.deIso(s).getDay()]}<b>${C.diaCurto(s)}</b>${n?'':'sem vaga'}</button>`}).join('')}</div>
+ ${e.dia?`<div class="horas">${v.map(([p,h])=>`<h4>Com ${clinica.equipe(p).nome}</h4><div>${h.map(t=>`<button type="button" data-hora="${t}" data-prof="${p}" aria-pressed="${e.hora===t&&e.prof===p}">${C.hora(t)}</button>`).join('')}</div>`).join('')||'<p>Sem vaga neste dia. Escolha outro.</p>'}</div>`:''}</div></fieldset>
+ ${e.hora!==null?`<form class="passo" id="dados" novalidate><div><h3>Seus dados</h3><p>${C.diaLongo(e.dia)}, às ${C.hora(e.hora)}, com ${clinica.equipe(e.prof).nome.split(' ')[0]}. Total de ${real(valor())}.</p></div><div class="campos">
+ <label>Nome<input type="text" id="nome" autocomplete="name" maxlength="60" value="${esc(e.nome)}"></label><label>WhatsApp com DDD<input type="tel" id="fone" autocomplete="tel" maxlength="20" value="${esc(e.fone)}"></label>
+ <label class="ok"><input type="checkbox" id="aceite"${e.aceite?' checked':''}><span>A clínica pode usar estes dados para cuidar deste agendamento. Nesta demonstração, eles não saem do seu navegador.</span></label>
+ <p class="erro" id="erro" role="alert"></p><button class="btn btn-esc">${al.length?'Reservar e pedir confirmação':'Marcar horário'}</button></div></form>`:''}`;
+ if(foco){const a=f.querySelector(foco);if(a)a.focus({preventScroll:true})}
+}
+$('form').addEventListener('change',ev=>{const k=ev.target.dataset.cond;if(k){ev.target.checked?e.cond.add(k):e.cond.delete(k);desenhar(`[data-cond="${k}"]`)}else if(ev.target.id==='aceite')e.aceite=ev.target.checked});
+$('form').addEventListener('input',ev=>{if(ev.target.id==='nome')e.nome=ev.target.value;if(ev.target.id==='fone')e.fone=ev.target.value});
+$('form').addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if('quem' in d){e.quem=d.quem;desenhar(`[data-quem="${d.quem}"]`)}
+ else if(d.dia){e.dia=d.dia;e.hora=null;desenhar(`[data-dia="${d.dia}"]`)}
+ else if(d.hora){e.hora=Number(d.hora);e.prof=d.prof;desenhar(`[data-hora="${d.hora}"][data-prof="${d.prof}"]`)}
+ else if(b.id==='outra'){e.sel=[];e.dia='';e.hora=null;e.cond.clear();$('menu').querySelectorAll('input').forEach(i=>i.checked=false);pilha();desenhar();$('visita').scrollIntoView()}
+});
+$('form').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const erro=(t,id)=>{$('erro').textContent=t;$(id).focus()};
+ if(e.nome.trim().length<2)return erro('Escreva o seu nome.','nome');
+ if(!/^\d{10,11}$/.test(e.fone.replace(/\D/g,'')))return erro('Escreva o WhatsApp com DDD, como (16) 90000-0000.','fone');
+ if(!e.aceite)return erro('Marque a autorização para continuar.','aceite');
+ const l=escolhidos(),al=alertas(),prep=[...new Set(l.map(t=>t.p).filter(Boolean))];
+ const r=clinica.reservar({prof:e.prof,data:e.dia,inicio:e.hora,min:min(),titulo:l.map(t=>t.n).join(' + '),paciente:e.nome.trim(),preparo:prep.join(' '),
+  alerta:al.length?`Conferir antes de confirmar: ${[...e.cond].filter(c=>al.some(t=>t.cuida.includes(c))).map(c=>FICHA[c]).join('; ')}. Tratamento: ${al.map(t=>t.n).join(', ')}.`:''});
+ if(!r){desenhar();return}
+ troca.mostrar(r);
+ $('form').innerHTML=`<div class="pronto" tabindex="-1"><h3>${al.length?'Horário reservado, falta a clínica confirmar':'Horário marcado'}</h3>
+ <p class="sub">${esc(r.paciente.split(' ')[0])}, esperamos você ${C.diaLongo(r.data)}, às ${C.hora(r.inicio)}, com ${clinica.equipe(r.prof).nome}. A visita termina por volta das ${C.hora(r.inicio+r.min)}.</p>
+ ${prep.length?`<h4>Para o dia</h4><ul>${prep.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}
+ <div class="acoes"><a class="btn" target="_blank" rel="noopener" href="${esc(clinica.google(r))}">Salvar no Google Agenda</a><button type="button" class="btn btn-lin" id="ics">Baixar para outra agenda</button><a class="btn btn-lin" href="#clinica">Ver como a clínica recebe</a></div>
+ <p class="nota">Demonstração: nenhum horário foi marcado de verdade.</p><button type="button" class="liga" id="outra">Montar outra visita</button></div>`;
+ $('ics').onclick=()=>clinica.baixarIcs([r],'horario-tez.ics');
+ e.hora=null;const p=$('form').firstElementChild;p.focus({preventScroll:true});$('agendar').scrollIntoView();
+});
+pilha();desenhar();
+})();
+</script>
+<!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="../../criacao-de-sites/" target="_top">Criação de sites</a> <a href="../../#projetos" target="_top">Ver todos os modelos</a></p><!-- /gerado:modelo-faixa -->
+</body>
+</html>
