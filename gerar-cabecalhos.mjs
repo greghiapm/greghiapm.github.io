@@ -68,7 +68,7 @@ function percorrer(pasta) {
     if (!nome.endsWith(".html")) continue;
     const chave = pasta === "." ? "" : pasta.split("\\").join("/");
     const html = readFileSync(caminho, "utf8");
-    if (!html.trim()) continue; // arquivos vazios de verificação do Google
+    if (/^\s*(google-site-verification:|$)/.test(html)) continue; // arquivos de verificação do Google: não são páginas
     if (!metaCsp(html)) semCsp.push(caminho);
     for (const m of html.matchAll(/data-ev="([a-z]+\|[a-z0-9-]{1,40})"/g)) alvos.add(m[1]);
     const conjunto = porPasta.get(chave) || { hashes: new Set(), conexoes: new Set(), estilos: [] };
