@@ -1,0 +1,13 @@
+{
+  "name": "greghi-dev",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "gerar": "node gerar.mjs && node gerar-cabecalhos.mjs",
+    "conferir": "node gerar-cabecalhos.mjs --conferir",
+    "dev": "wrangler dev",
+    "publicar": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

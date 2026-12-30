@@ -8,7 +8,10 @@
    GET  /api/pizzaria/salas/CODIGO             -> { expiraEm, pedidos: [{ id, dados, etapa, em }] }
    PUT  /api/pizzaria/salas/CODIGO/pedidos/ID  -> grava o pedido, ou avança a etapa (nunca volta) */
 
+import { dentroDoLimite, lerAte } from './comum.js';
+
 const VALIDADE = 6 * 3600 * 1000;
+const SEM_USO = 15 * 60 * 1000; // sala sem pedido há mais que isso pode dar lugar a outra quando lotar
 const MAX_SALAS = 500;
 const MAX_PEDIDOS = 30;
 const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 símbolos, sem I, O, 0 e 1
@@ -76,6 +79,13 @@ async function atender(request, env) {
   // gravação só a partir do próprio site
   if (metodo !== 'GET' && request.headers.get('Origin') !== url.origin) return erro(403, 'origem');
 
+  // criar sala pesa mais: são 5 por minuto e por endereço, contra 30 gravações de pedido
+  const criando = metodo === 'POST';
+  const cabe = metodo === 'GET'
+    ? await dentroDoLimite(env.LIMITE_LEITURA, request, 'pizzaria')
+    : await dentroDoLimite(env.LIMITE_ESCRITA, request, criando ? 'sala' : 'pedido', { peso: criando ? 6 : 1 });
+  if (!cabe) return erro(429, 'muitos-pedidos');
+
   if (!rota.length) return metodo === 'GET' ? json({ ok: true }) : erro(405, 'metodo');
   if (rota[0] !== 'salas') return erro(404, 'rota');
   const agora = Date.now();
@@ -89,8 +99,13 @@ async function atender(request, env) {
       bd.prepare('DELETE FROM salas WHERE criada < ?').bind(limite),
     ]);
     const codigo = novoCodigo();
-    const r = await bd.prepare('INSERT INTO salas (codigo, criada) SELECT ?1, ?2 WHERE (SELECT COUNT(*) FROM salas) < ?3')
+    const criar = () => bd.prepare('INSERT INTO salas (codigo, criada) SELECT ?1, ?2 WHERE (SELECT COUNT(*) FROM salas) < ?3')
       .bind(codigo, agora, MAX_SALAS).run();
+    let r = await criar();
+    if (!r.meta.changes) { // lotou: abre espaço tirando as salas paradas e sem nenhum pedido
+      await bd.prepare('DELETE FROM salas WHERE criada < ? AND codigo NOT IN (SELECT sala FROM pedidos)').bind(agora - SEM_USO).run();
+      r = await criar();
+    }
     if (!r.meta.changes) return erro(429, 'lotado');
     return json({ codigo, expiraEm: agora + VALIDADE }, 201);
   }
@@ -108,8 +123,8 @@ async function atender(request, env) {
 
   if (rota.length === 4 && rota[2] === 'pedidos' && RE_PEDIDO.test(rota[3])) {
     if (metodo !== 'PUT') return erro(405, 'metodo');
-    const texto = await request.text();
-    if (texto.length > 8000) return erro(413, 'tamanho');
+    const texto = await lerAte(request, 8000);
+    if (texto === null) return erro(413, 'tamanho');
     let corpo; try { corpo = JSON.parse(texto); } catch { return erro(400, 'json'); }
     const p = limparPedido(corpo);
     if (!p) return erro(400, 'pedido');

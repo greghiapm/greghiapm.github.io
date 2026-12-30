@@ -2,29 +2,26 @@
 // e uma Content-Security-Policy por pasta, liberando só os <script> embutidos que existem
 // hoje em cada página (pelo hash SHA-256 de cada um). Script novo ou alterado sem rodar
 // este arquivo de novo fica bloqueado pelo navegador.
-// Uso: node gerar-cabecalhos.mjs   (rode depois do "node gerar.mjs", antes de enviar)
+// Também grava servidor/alvos.js: os cliques (data-ev) que existem nas páginas e que o contador aceita.
+// Uso: node gerar-cabecalhos.mjs              (rode depois do "node gerar.mjs", antes de enviar)
+//      node gerar-cabecalhos.mjs --conferir   (não grava; dá erro se algo estiver desatualizado ou se uma página
+//                                              estiver sem CSP. O wrangler.jsonc roda isto antes de publicar.)
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, posix } from "node:path";
+import { CABECALHOS } from "./servidor/comum.js";
 
 const PULAR = new Set([".git", "node_modules"]);
 
 // Vale para todos os arquivos do site.
-const GERAIS = [
-  "Strict-Transport-Security: max-age=63072000; includeSubDomains",
-  "X-Content-Type-Options: nosniff",
-  "X-Frame-Options: SAMEORIGIN",
-  "Referrer-Policy: strict-origin-when-cross-origin",
-  "Cross-Origin-Opener-Policy: same-origin",
-  "Cross-Origin-Resource-Policy: same-site",
-  "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), browsing-topics=()",
-];
+const GERAIS = Object.entries(CABECALHOS).map(([nome, valor]) => `${nome}: ${valor}`);
 
-const csp = (hashes, conexoes, moldura) => [
+const ESTILO_PADRAO = ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"];
+const csp = (hashes, conexoes, estilos, moldura) => [
   "default-src 'self'",
   // cloudflareinsights: contador de visitas (Web Analytics) que a própria Cloudflare põe na página; ele envia para /cdn-cgi/rum, no site
   ["script-src 'self' https://static.cloudflareinsights.com", ...hashes.map((h) => `'sha256-${h}'`)].join(" "),
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "style-src " + estilos.join(" "),
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data:",
   ["connect-src 'self'", ...conexoes].join(" "),
@@ -50,14 +47,19 @@ function scriptsEmbutidos(html) {
 
 // Endereços https que a própria página libera no connect-src da CSP em <meta> (ex.: a consulta de senha
 // vazada das demos com login). O cabeçalho precisa liberar os mesmos, senão o navegador bloqueia.
-function conexoesDaPagina(html) {
-  const meta = (html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"/i) || [])[1] || "";
-  const regra = (meta.match(/(?:^|;)\s*connect-src\s+([^;]*)/i) || [])[1] || "";
-  return regra.split(/\s+/).filter((o) => /^https:\/\/[a-z0-9.-]+$/i.test(o));
+const metaCsp = (html) => (html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"/i) || [])[1] || "";
+const regraCsp = (html, nome) => ((metaCsp(html).match(new RegExp("(?:^|;)\\s*" + nome + "\\s+([^;]*)", "i")) || [])[1] || "").split(/\s+/).filter(Boolean);
+const conexoesDaPagina = (html) => regraCsp(html, "connect-src").filter((o) => /^https:\/\/[a-z0-9.-]+$/i.test(o));
+
+// O cabeçalho fica tão rígido quanto a <meta>: só libera estilo embutido na pasta em que alguma página precisa dele.
+function estilosDaPasta(listas) {
+  if (listas.some((l) => !l.length || l.includes("'unsafe-inline'"))) return ESTILO_PADRAO;
+  return [...new Set(listas.flat())].sort();
 }
 
 // pasta -> hashes e conexões de todas as páginas .html daquela pasta
 const porPasta = new Map();
+const semCsp = [], alvos = new Set();
 function percorrer(pasta) {
   for (const nome of readdirSync(pasta)) {
     if (PULAR.has(nome)) continue;
@@ -65,8 +67,12 @@ function percorrer(pasta) {
     if (statSync(caminho).isDirectory()) { percorrer(caminho); continue; }
     if (!nome.endsWith(".html")) continue;
     const chave = pasta === "." ? "" : pasta.split("\\").join("/");
-    const conjunto = porPasta.get(chave) || { hashes: new Set(), conexoes: new Set() };
     const html = readFileSync(caminho, "utf8");
+    if (!html.trim()) continue; // arquivos vazios de verificação do Google
+    if (!metaCsp(html)) semCsp.push(caminho);
+    for (const m of html.matchAll(/data-ev="([a-z]+\|[a-z0-9-]{1,40})"/g)) alvos.add(m[1]);
+    const conjunto = porPasta.get(chave) || { hashes: new Set(), conexoes: new Set(), estilos: [] };
+    conjunto.estilos.push(regraCsp(html, "style-src"));
     for (const h of scriptsEmbutidos(html)) conjunto.hashes.add(h);
     for (const c of conexoesDaPagina(html)) conjunto.conexoes.add(c);
     porPasta.set(chave, conjunto);
@@ -74,16 +80,21 @@ function percorrer(pasta) {
 }
 percorrer(".");
 
+// Páginas em que a pessoa informa dados: nada em cache e nenhum endereço delas vaza para outro site.
+// "! Nome" retira o valor geral antes de pôr o novo; sem isso a Cloudflare junta os dois.
+const COM_DADOS = new Set(["assinar", "onboarding"]);
+const RESERVADO = ["! Referrer-Policy", "Referrer-Policy: no-referrer", "! Cache-Control", "Cache-Control: no-store"];
+
 const blocos = [["/*", GERAIS]];
-for (const [pasta, { hashes, conexoes }] of [...porPasta].sort()) {
-  const valor = "Content-Security-Policy: " + csp([...hashes].sort(), [...conexoes].sort(),
+for (const [pasta, { hashes, conexoes, estilos }] of [...porPasta].sort()) {
+  const valor = "Content-Security-Policy: " + csp([...hashes].sort(), [...conexoes].sort(), estilosDaPasta(estilos),
     // A vitrine da página inicial abre as demonstrações em um quadro; as outras páginas ninguém pode embutir.
     pasta.startsWith("projetos/") ? "'self'" : "'none'");
   if (pasta === "") {
     // Só as páginas da raiz: "/*" pegaria as subpastas também.
     for (const rota of ["/", "/index.html", "/index"]) blocos.push([rota, [valor]]);
   } else {
-    blocos.push([posix.join("/", pasta, "*"), [valor]]);
+    blocos.push([posix.join("/", pasta, "*"), [valor, ...(COM_DADOS.has(pasta) ? RESERVADO : [])]]);
   }
 }
 if (blocos.length > 100) throw new Error(`A Cloudflare aceita até 100 regras no _headers; ficaram ${blocos.length}.`);
@@ -91,5 +102,21 @@ if (blocos.length > 100) throw new Error(`A Cloudflare aceita até 100 regras no
 const texto = "# Gerado por gerar-cabecalhos.mjs. Não edite à mão.\n" +
   blocos.map(([rota, linhas]) => rota + "\n" + linhas.map((l) => "  " + l).join("\n")).join("\n\n") + "\n";
 for (const linha of texto.split("\n")) if (linha.length > 2000) throw new Error("Linha com mais de 2.000 caracteres no _headers.");
-writeFileSync("_headers", texto);
-console.log(`_headers gravado: ${blocos.length} regras, ${porPasta.size} pastas com página.`);
+
+const textoAlvos = "// Gerado por gerar-cabecalhos.mjs a partir dos data-ev das páginas. Não edite à mão.\n" +
+  "export const ALVOS = " + JSON.stringify([...alvos].sort(), null, 2) + ";\n";
+const SAIDAS = [["_headers", texto], ["servidor/alvos.js", textoAlvos]];
+if (semCsp.length) console.warn("Sem Content-Security-Policy em <meta> (a cópia do GitHub Pages fica sem proteção): " + semCsp.join(", "));
+
+if (process.argv.includes("--conferir")) {
+  const ler = (arq) => { try { return readFileSync(arq, "utf8").replaceAll("\r\n", "\n"); } catch { return null; } };
+  const velhos = SAIDAS.filter(([arq, novo]) => ler(arq) !== novo).map(([arq]) => arq);
+  if (velhos.length) {
+    console.error(`Desatualizado: ${velhos.join(", ")}. Rode "node gerar-cabecalhos.mjs" e envie de novo.`);
+    process.exit(1);
+  }
+  console.log("Cabeçalhos e contador em dia.");
+} else {
+  for (const [arq, novo] of SAIDAS) writeFileSync(arq, novo);
+  console.log(`_headers gravado: ${blocos.length} regras, ${porPasta.size} pastas com página. Contador: ${alvos.size} cliques.`);
+}

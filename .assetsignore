@@ -3,3 +3,24 @@
 node_modules
 wrangler.jsonc
 servidor
+
+# segredos: nunca no repositório nem no ar
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# arquivos de trabalho: não fazem parte do site
+README.md
+.gitignore
+.nojekyll
+/*.mjs
+/package.json
+/package-lock.json
+/migrations
+/banco
+/testes
+*.sql
+*.patch

@@ -5,8 +5,10 @@
    Para ver, no painel da Cloudflare: banco pizzaria-demo > Console
    SELECT evento, alvo, SUM(total) AS cliques FROM cliques GROUP BY evento, alvo ORDER BY cliques DESC */
 
-const EVENTOS = new Set(['testar', 'pedir', 'whatsapp', 'email', 'telefone', 'filtro', 'diagnostico']);
-const RE_ALVO = /^[a-z0-9-]{1,40}$/;
+import { ALVOS } from './alvos.js'; // "evento|alvo" que existem nas páginas (gerado por gerar-cabecalhos.mjs)
+import { dentroDoLimite, lerAte } from './comum.js';
+
+const ACEITOS = new Set(ALVOS);
 const MAX_LINHAS_DIA = 300; // combinações diferentes por dia; o site usa bem menos
 
 const TABELA = 'CREATE TABLE IF NOT EXISTS cliques (dia TEXT NOT NULL, idioma TEXT NOT NULL, evento TEXT NOT NULL, alvo TEXT NOT NULL, total INTEGER NOT NULL, PRIMARY KEY (dia, idioma, evento, alvo))';
@@ -21,9 +23,11 @@ const vazio = (status) => new Response(null, { status, headers: { 'Cache-Control
 export async function clique(request, env) {
   if (request.method !== 'POST') return vazio(405);
   if (request.headers.get('Origin') !== new URL(request.url).origin) return vazio(403);
-  const texto = await request.text();
-  const [idioma, evento, alvo, sobra] = texto.slice(0, 100).split('|');
-  if (sobra !== undefined || !['pt', 'en'].includes(idioma) || !EVENTOS.has(evento) || !RE_ALVO.test(alvo || '')) return vazio(400);
+  if (!(await dentroDoLimite(env.LIMITE_ESCRITA, request, 'clique'))) return vazio(429);
+  const texto = await lerAte(request, 100);
+  if (texto === null) return vazio(413);
+  const [idioma, evento, alvo, sobra] = texto.split('|');
+  if (sobra !== undefined || !['pt', 'en'].includes(idioma) || !ACEITOS.has(evento + '|' + alvo)) return vazio(400);
   const bd = env.PIZZARIA_DB;
   if (!bd) return vazio(503);
   const dia = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10); // data de Brasília
@@ -35,7 +39,7 @@ export async function clique(request, env) {
       await somar();
     }
   } catch (e) {
-    console.error('clique', e);
+    console.error('clique', e && e.message);
     return vazio(503);
   }
   return vazio(204);

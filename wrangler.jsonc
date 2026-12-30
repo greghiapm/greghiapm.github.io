@@ -3,8 +3,17 @@
   "name": "greghiapm-github-io",
   "main": "servidor/index.js",
   "compatibility_date": "2026-12-17",
-  "observability": { "enabled": true },
+  // Antes de publicar: para tudo se o _headers ou o contador estiverem desatualizados.
+  "build": { "command": "node gerar-cabecalhos.mjs --conferir" },
+  // Guarda só as mensagens de erro do código. O registro de cada acesso fica desligado porque inclui o IP de quem visita.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  // O que não vai para o ar está no .assetsignore. Segredos: "npx wrangler secret put NOME", nunca em arquivo.
   "assets": { "directory": ".", "binding": "ASSETS" },
+  // Limite de pedidos por endereço de internet, por minuto (servidor/comum.js)
+  "ratelimits": [
+    { "name": "LIMITE_ESCRITA", "namespace_id": "4101", "simple": { "limit": 30, "period": 60 } },
+    { "name": "LIMITE_LEITURA", "namespace_id": "4102", "simple": { "limit": 300, "period": 60 } }
+  ],
   // banco da ligação entre aparelhos da pizzaria (projetos/delivery)
   "d1_databases": [
     { "binding": "PIZZARIA_DB", "database_name": "pizzaria-demo", "database_id": "3107c111-c16b-4405-8ca1-239566a67243" }

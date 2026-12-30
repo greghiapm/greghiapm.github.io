@@ -2,12 +2,22 @@
    o servidor da pizzaria, o contador de cliques e os endereços que não existem (que continuam respondendo 404). */
 import { pizzaria } from './pizzaria.js';
 import { clique } from './cliques.js';
+import { proteger } from './comum.js';
+
+function rotaDaApi(pathname) {
+  if (pathname === '/api/pizzaria' || pathname.startsWith('/api/pizzaria/')) return pizzaria;
+  if (pathname === '/api/clique') return clique;
+  return null;
+}
 
 export default {
-  fetch(request, env) {
-    const { pathname } = new URL(request.url);
-    if (pathname === '/api/pizzaria' || pathname.startsWith('/api/pizzaria/')) return pizzaria(request, env);
-    if (pathname === '/api/clique') return clique(request, env);
-    return env.ASSETS.fetch(request);
+  async fetch(request, env) {
+    const rota = rotaDaApi(new URL(request.url).pathname);
+    if (!rota) return env.ASSETS.fetch(request);
+    try { return proteger(await rota(request, env)); }
+    catch (e) { // nunca devolve o detalhe do erro a quem chamou
+      console.error('api', e && e.name);
+      return proteger(new Response(null, { status: 500 }));
+    }
   },
 };
