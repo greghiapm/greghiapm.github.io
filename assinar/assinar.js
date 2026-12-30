@@ -61,7 +61,7 @@ function resumo(mudou) {
   $("totalNota").textContent = !plano.compra ? "Você só contrata depois de aprovar a proposta por escrito."
     : (valor && anual ? `Equivale a ${reais(Math.round(valor / 12))} por mês. ` : "") + "Sem taxa de adesão. O registro do domínio é pago por você direto ao Registro.br.";
   $("resumoCurto").textContent = !plano.compra ? plano.nome : `${plano.nome}, ${valor ? reais(valor) : "preço a definir"}`;
-  $("riscoPeriodo").textContent = anual ? "Um pagamento por ano, sem cobrança mensal." : "Sem fidelidade: cancele o plano mensal quando quiser, sem multa.";
+  $("riscoPeriodo").textContent = anual ? "Um pagamento por ano, sem cobrança mensal." : "Um pagamento por mês.";
   escolherTela();
 }
 

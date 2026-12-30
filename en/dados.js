@@ -13,7 +13,6 @@ const DADOS = {
   chamada: "Your website live in days and updated every month.",
   resumo:
     "Pick a model, answer the briefing and get a preview in 2 to 5 days. Hosting, security and changes are part of the subscription. Most demos are in Portuguese.",
-  risco: "Cancel anytime • No lock-in • Domain in your name",
 
   mensagens: {
     geral: "Hi! I saw greghi.dev and would like to talk about a website for my business.",
@@ -52,7 +51,6 @@ const DADOS = {
       ["Orders", "The customer sends loose messages. Someone asks for the address, adds up and works out the change.", "The order reaches WhatsApp with items, delivery and change already worked out.", ["Brasa & Massa", "Try the delivery menu"]],
       ["Catalog", "The price changes in the spreadsheet and the site keeps the old one.", "You upload the spreadsheet, check what changed and publish.", ["Caixa Certa", "Try the catalog"]],
       ["Booking", "Booking an appointment takes several messages back and forth.", "The patient picks a time on the site and saves it to their calendar.", ["Prumo", "Try the clinic"]],
-      ["Domain", "The address is registered to the old agency.", "The domain is in your name, even if you cancel.", null],
     ],
     nota: "* Measured on 30 Dec 2026 with a simulated phone, slow 4G at 1.6 Mbps and a first visit. In the same test, the guesthouse and solar energy models took 0.8 s, delivery 1.9 s and the online store 3.5 s. Photos and features on your site change this time. The models are demonstrations with fictional businesses. The catalog is part of Professional. Booking is part of Custom.",
     entregaTitulo: "What you get at launch",
@@ -90,8 +88,8 @@ const DADOS = {
     porAno: "per year",
     equivale: "equals {v} per month",
     selo: "Recommended",
-    riscoMensal: "Cancel anytime, no fee. Domain in your name.",
-    riscoAnual: "One payment a year. Domain in your name.",
+    riscoMensal: "One payment a month.",
+    riscoAnual: "One payment a year, no monthly charges.",
     mensagem: "Hi! I want the {plano} plan ({periodo}). Could you send me the details?",
     itens: [
       { id: "essencial", nome: "Essential", para: "To be found and get contacts.", botao: "Subscribe to Essential", inclui: ["One-page site with your brand", "WhatsApp button on every screen", "Hosting, certificate and security", "Changes every month"] },
@@ -119,7 +117,7 @@ const DADOS = {
     titulo: "The agreement, before you pay",
     colunas: [
       ["My part", ["Build, launch and host the site", "Write the text from your briefing", "Certificate, updates and backup", "Fix anything that stops working, not counted as a change"]],
-      ["Your part", ["Answer the briefing", "Approve the preview or ask for changes", "Register the domain in your name, with my help", "Tell me when something changes in the business"]],
+      ["Your part", ["Answer the briefing", "Approve the preview or ask for changes", "Register the domain, with my help", "Tell me when something changes in the business"]],
       ["Support", ["On WhatsApp, Monday to Friday, 9am to 6pm (Brasília time)", "Site down: I start working on it within 4 business hours", "Monthly change: published within 2 business days", "New page or feature: price and timeline in writing first"]],
     ],
     nota: "The 2 to 5 days start when the complete briefing arrives.",
@@ -149,10 +147,8 @@ const DADOS = {
   duvidas: {
     titulo: "Common questions",
     itens: [
-      ["Whose name is the domain in?", "Yours. The domain is registered under your own tax ID and stays yours even if you cancel."],
-      ["Can I cancel anytime?", "Yes. The monthly plan has no lock-in and no fee: you tell me on WhatsApp and there are no new charges. The site stays live until the end of the period you already paid for."],
       ["What do the monthly changes cover?", "Everyday updates: text, photos, prices, hours, team and notices. Up to 2 requests a month on Essential and up to 5 on Professional. A new page, a new feature or a full redesign is priced separately, before I start."],
-      ["Are there hidden fees?", "No. There is no setup fee and no cancellation fee on the monthly plan. The only extra cost is the domain registration, which you pay directly to the registrar."],
+      ["Are there hidden fees?", "No. There is no setup fee. The only extra cost is the domain registration, which you pay directly to the registrar."],
       ["Do I need to have text and photos ready?", "No. You tell me what you do in the briefing, and I write the text from it. Your own photos help a lot; without them I use stock images until you have yours."],
       ["Is the site fast on phones? Does it work for ads?", "Yes. Pages are light and made for phones first, which is where most ad clicks land. The site also counts WhatsApp clicks, so you know whether the ad brought contacts."],
       ["Will my site look exactly like the model?", "No. The model is the starting point. Your brand, photos, services and the way you work go into it."],

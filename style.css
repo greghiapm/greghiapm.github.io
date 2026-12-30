@@ -83,7 +83,6 @@ img { max-width: 100%; display: block; }
 .hero .btn-texto { padding-inline: 0; }
 .hero .acoes { column-gap: 1.5rem; }
 .resumo { color: var(--suave); font-size: 1.15rem; max-width: 46ch; margin-top: 1.4rem; }
-.risco { color: var(--suave); font-size: 0.93rem; margin-top: 1.25rem; }
 
 /* vitrine: o modelo funcionando, em uma janela que avança até perto da borda da tela */
 .palco { margin-right: calc((min(1160px, 92vw) - 100vw) / 2 + 1.5rem); border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; background: var(--superficie); }
@@ -260,7 +259,6 @@ html:not(.js) .ver-todos { display: none; }
 /* ---------- pedido / rodapé ---------- */
 .contato .titulo { margin-bottom: 1.25rem; max-width: 18ch; font-size: clamp(2.2rem, 5vw, 3.9rem); line-height: 1.05; }
 .contato .container > p { color: var(--suave); font-size: 1.1rem; max-width: 55ch; }
-.contato .container > .risco { font-size: 0.93rem; }
 .rodape { padding-block: 0 2.5rem; color: var(--suave); font-size: 0.93rem; }
 .rodape-colunas { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 2rem; padding-block: 3rem; border-top: 1px solid var(--borda); }
 .rodape-colunas h2 { font-family: var(--titulos); font-size: 0.97rem; font-weight: 700; color: var(--texto); margin-bottom: 0.5rem; }

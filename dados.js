@@ -13,7 +13,6 @@ const DADOS = {
   chamada: "Seu site no ar em dias e atualizado todo mês.",
   resumo:
     "Escolha um modelo, responda ao briefing e receba a prévia em 2 a 5 dias. Hospedagem, segurança e ajustes estão na assinatura.",
-  risco: "Cancele quando quiser • Sem fidelidade • Domínio no seu nome",
 
   // Mensagens que já vão escritas no WhatsApp. {modelo} e {nome} são trocados pelo "modelo" e pelo nome de cada projeto.
   mensagens: {
@@ -56,7 +55,6 @@ const DADOS = {
       ["Pedidos", "O cliente manda mensagem solta. Alguém pergunta endereço, soma e calcula o troco.", "O pedido chega no WhatsApp com itens, entrega e troco calculados.", ["Brasa & Massa", "Teste o delivery"]],
       ["Catálogo", "O preço muda na planilha, e o site continua com o antigo.", "Você envia a planilha, confere o que mudou e publica.", ["Caixa Certa", "Teste o catálogo"]],
       ["Agenda", "Marcar uma consulta leva várias mensagens de ida e volta.", "O paciente escolhe o horário no site e guarda na agenda dele.", ["Prumo", "Teste a clínica"]],
-      ["Domínio", "O endereço está no nome da agência antiga.", "O domínio fica no seu CPF ou CNPJ, mesmo se você cancelar.", null],
     ],
     nota: "* Medido em 30/12/2026, com celular simulado, 4G lento de 1,6 Mbps e primeira visita. Na mesma medição, pousada e energia solar levaram 0,8 s, delivery 1,9 s e a loja virtual 3,5 s. Fotos e recursos do seu site mudam esse tempo. Os modelos são demonstrações com negócios fictícios. Catálogo faz parte do Profissional. Agenda faz parte do Sob Medida.",
     entregaTitulo: "O que você recebe na publicação",
@@ -97,8 +95,8 @@ const DADOS = {
     porAno: "por ano",
     equivale: "equivale a {v} por mês",
     selo: "Recomendado",
-    riscoMensal: "Cancele quando quiser, sem multa. Domínio no seu nome.",
-    riscoAnual: "Um pagamento por ano. Domínio no seu nome.",
+    riscoMensal: "Um pagamento por mês.",
+    riscoAnual: "Um pagamento por ano, sem cobrança mensal.",
     mensagem: "Olá! Quero o plano {plano} ({periodo}). Pode me passar os detalhes?",
     itens: [
       { id: "essencial", nome: "Essencial", para: "Para ser encontrado e receber contatos.", mensal: null, anual: null, botao: "Assinar o Essencial", inclui: ["Site de uma página, com a sua marca", "Botão de WhatsApp em todas as telas", "Hospedagem, certificado e segurança", "Ajustes todo mês"] },
@@ -122,13 +120,14 @@ const DADOS = {
 
   // PROPOSTA: os limites acima, os prazos do antes e depois e os combinados abaixo viram compromisso com o cliente.
   // Enquanto "confirmado" for false, a página mostra o selo "a confirmar" e a publicação é barrada (gerar-cabecalhos.mjs --conferir).
+  // Antes de confirmar, escreva em "duvidas" a regra de cancelamento e a de titularidade do domínio.
   confirmado: false,
   aConfirmar: "Proposta, a confirmar",
   combinados: {
     titulo: "O combinado, antes de você pagar",
     colunas: [
       ["Fica comigo", ["Montar, publicar e hospedar o site", "Escrever os textos a partir do seu briefing", "Certificado, atualizações e cópia de segurança", "Corrigir o que parar de funcionar, sem contar como ajuste"]],
-      ["Fica com você", ["Responder ao briefing", "Aprovar a prévia ou pedir as mudanças", "Registrar o domínio no seu nome, com a minha ajuda", "Avisar quando algo mudar no negócio"]],
+      ["Fica com você", ["Responder ao briefing", "Aprovar a prévia ou pedir as mudanças", "Registrar o domínio, com a minha ajuda", "Avisar quando algo mudar no negócio"]],
       ["Suporte", ["Pelo WhatsApp, de segunda a sexta, das 9h às 18h", "Site fora do ar: começo a resolver em até 4 horas úteis", "Ajuste do mês: publicado em até 2 dias úteis", "Página ou função nova: valor e prazo por escrito antes de começar"]],
     ],
     nota: "O prazo de 2 a 5 dias começa quando o briefing chega completo.",
@@ -159,10 +158,8 @@ const DADOS = {
   duvidas: {
     titulo: "Dúvidas comuns",
     itens: [
-      ["O domínio fica no nome de quem?", "No seu. O domínio é registrado no seu CPF ou CNPJ e continua seu, mesmo que você cancele a assinatura."],
-      ["Posso cancelar quando quiser?", "Sim. O plano mensal não tem fidelidade nem multa: você avisa pelo WhatsApp e não há nova cobrança. O site fica no ar até o fim do período já pago."],
       ["O que entra nos ajustes mensais?", "Trocas do dia a dia: textos, fotos, preços, horários, equipe e avisos. São até 2 pedidos por mês no Essencial e até 5 no Profissional. Página nova, função nova ou mudança completa de visual têm valor à parte, combinado antes de começar."],
-      ["Existe alguma taxa escondida?", "Não. Não há taxa de adesão nem multa para cancelar o plano mensal. O único custo por fora é o registro do domínio, que você paga direto ao Registro.br."],
+      ["Existe alguma taxa escondida?", "Não. Não há taxa de adesão. O único custo por fora é o registro do domínio, que você paga direto ao Registro.br."],
       ["Preciso ter textos e fotos prontos?", "Não. Você conta o que faz no briefing, e eu escrevo os textos a partir disso. Fotos suas ajudam muito; sem elas, uso imagens de banco até você ter as suas."],
       ["O site é rápido no celular? Serve para anúncios?", "Sim. As páginas são leves e feitas primeiro para o celular, que é onde o clique do anúncio costuma cair. O site também conta os cliques no WhatsApp, para você saber se o anúncio trouxe contato."],
       ["O meu site fica igual ao modelo?", "Não. O modelo é o ponto de partida. Entram a sua marca, as suas fotos, os seus serviços e as regras do seu atendimento."],
