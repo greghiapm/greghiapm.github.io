@@ -1,0 +1,19 @@
+{
+  // Só para "npm run teste:local": servidor de verdade, banco local e Asaas falso. Os segredos daqui são inventados.
+  "name": "greghi-teste-local",
+  "main": "../servidor/index.js",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "..", "binding": "ASSETS" },
+  "ratelimits": [
+    { "name": "LIMITE_ESCRITA", "namespace_id": "4101", "simple": { "limit": 30, "period": 60 } },
+    { "name": "LIMITE_LEITURA", "namespace_id": "4102", "simple": { "limit": 300, "period": 60 } },
+    { "name": "LIMITE_CHECKOUT", "namespace_id": "4103", "simple": { "limit": 6, "period": 60 } }
+  ],
+  "d1_databases": [{ "binding": "PIZZARIA_DB", "database_name": "teste", "database_id": "teste" }],
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "teste", "localConnectionString": "postgres://postgres:postgres@127.0.0.1:5544/teste" }],
+  "r2_buckets": [{ "binding": "ARQUIVOS", "bucket_name": "teste" }],
+  "vars": {
+    "ASAAS_AMBIENTE": "sandbox", "ASAAS_URL": "http://127.0.0.1:8899", "ASAAS_API_KEY": "chave-de-teste",
+    "ASAAS_WEBHOOK_TOKEN": "tttttttttttttttttttttttttttttttttttttttt", "ONBOARDING_SECRET": "ssssssssssssssssssssssssssssssssssssssss"
+  }
+}

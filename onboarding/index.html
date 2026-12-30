@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ogXC7uyZCCbyYS9TKlpkF7Whq4qX4j31mTNHiFnIHoc=' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Briefing do site | greghi.dev</title>
+  <meta name="description" content="Três etapas curtas para começar o seu site.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231f1d1a'/><stop offset='1' stop-color='%231f1d1a'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='36' text-anchor='middle' fill='white'>g</text></svg>">
+  <link rel="preload" href="../assets/fontes/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fontes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../lib/fluxo.css">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      document.documentElement.dataset.tema = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro");
+    })();
+  </script>
+  <script src="../lib/config.js" defer></script>
+  <script src="../lib/medicao.js" defer></script>
+  <script type="module" src="onboarding.js"></script>
+</head>
+<body>
+  <p class="demo" id="demo" hidden>Demonstração: nada do que você preencher é enviado.</p>
+  <header class="topo">
+    <nav class="container nav" aria-label="Principal">
+      <a href="../" class="logo">greghi.dev</a>
+      <a class="volta" id="ajuda" target="_blank" rel="noopener" data-ev="whatsapp|briefing">Ajuda no WhatsApp</a>
+    </nav>
+  </header>
+  <main class="container fluxo onboarding">
+    <noscript><p class="aviso">Esta página precisa de JavaScript. Você também pode mandar as respostas pelo WhatsApp: (14) 99804-3007.</p></noscript>
+
+    <section id="semAcesso" hidden>
+      <h1>Não encontrei o seu briefing</h1>
+      <p class="intro" id="semAcessoTexto">Abra esta página no mesmo navegador em que você pagou, ou use o link que recebeu. Se não der certo, chame no WhatsApp e eu mando um link novo.</p>
+      <div class="acoes"><a class="btn" id="pedirLink" target="_blank" rel="noopener" data-ev="whatsapp|briefing">Pedir o link no WhatsApp</a><a class="btn btn-sec" href="../#planos">Ver os planos</a></div>
+    </section>
+
+    <section id="briefing" hidden>
+      <h1 id="titulo" tabindex="-1"></h1>
+      <p class="intro">São três etapas, uns 5 minutos. Quando você enviar, eu começo a montar. A prévia chega em 2 a 5 dias.</p>
+      <ol class="passos" id="passos">
+        <li><button type="button" data-passo="1">1. Identidade e negócio</button></li>
+        <li><button type="button" data-passo="2">2. Contato e conversão</button></li>
+        <li><button type="button" data-passo="3">3. Conteúdo e referências</button></li>
+      </ol>
+      <p class="aviso" id="aviso" role="alert" hidden></p>
+      <form id="formulario" novalidate>
+        <section class="etapa" data-etapa="1">
+          <h2 tabindex="-1">Identidade e negócio</h2>
+          <div class="campos">
+            <div class="campo inteiro"><p id="rotulo-logo"><strong>Logo</strong></p>
+              <label class="arquivo"><input type="file" id="logo" accept="image/png,image/jpeg,image/webp" aria-describedby="rotulo-logo erro-logo"><span>Escolher o arquivo do logo<br>PNG, JPG ou WebP, até 5 MB</span></label>
+              <ul class="enviados" id="lista-logo"></ul>
+              <label class="escolha"><input type="checkbox" id="semLogo"><span>Não tenho logo ainda<small>Sem problema: uso o nome da empresa bem desenhado.</small></span></label>
+              <p class="erro" id="erro-logo" role="alert"></p></div>
+            <div class="campo inteiro"><label for="cores">Cores da marca <span class="opcional">(opcional)</span></label><p class="dica" id="dica-cores">Pode ser do seu jeito: “verde escuro e bege”, “as cores do logo”.</p><input id="cores" name="cores" type="text" maxlength="200" aria-describedby="dica-cores erro-cores"><p class="erro" id="erro-cores"></p></div>
+            <div class="campo inteiro"><label for="resumo">O que a empresa faz</label><p class="dica" id="dica-resumo">Em duas linhas, como você explicaria a um cliente.</p><textarea id="resumo" name="resumo" rows="3" maxlength="400" required aria-describedby="dica-resumo erro-resumo"></textarea><p class="erro" id="erro-resumo"></p></div>
+            <div class="campo inteiro"><label for="principal">Serviço ou produto principal</label><p class="dica" id="dica-principal">O que você mais quer vender pelo site.</p><input id="principal" name="principal" type="text" maxlength="150" required aria-describedby="dica-principal erro-principal"><p class="erro" id="erro-principal"></p></div>
+          </div>
+        </section>
+
+        <section class="etapa" data-etapa="2" hidden>
+          <h2 tabindex="-1">Contato e conversão</h2>
+          <div class="campos">
+            <div class="campo"><label for="whatsapp">WhatsApp que recebe os clientes</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" required aria-describedby="erro-whatsapp"><p class="erro" id="erro-whatsapp"></p></div>
+            <div class="campo"><label for="regiao">Cidade ou região que você atende</label><input id="regiao" name="regiao" type="text" maxlength="150" required aria-describedby="erro-regiao"><p class="erro" id="erro-regiao"></p></div>
+            <div class="campo"><label for="horario">Horário de atendimento</label><input id="horario" name="horario" type="text" maxlength="150" placeholder="Seg a sex, 9h às 18h" required aria-describedby="erro-horario"><p class="erro" id="erro-horario"></p></div>
+            <div class="campo"><label for="instagram">Instagram <span class="opcional">(opcional)</span></label><input id="instagram" name="instagram" type="text" maxlength="200" autocapitalize="none" placeholder="@suaempresa" aria-describedby="erro-instagram"><p class="erro" id="erro-instagram"></p></div>
+            <fieldset class="campo inteiro"><legend>Domínio, o endereço do site</legend>
+              <div class="escolhas">
+                <label class="escolha"><input type="radio" name="dominioSituacao" value="tenho"><span>Já tenho um domínio</span></label>
+                <label class="escolha"><input type="radio" name="dominioSituacao" value="ajuda"><span>Preciso de ajuda para registrar<small>Eu mostro o passo a passo. O registro fica no seu CPF ou CNPJ.</small></span></label>
+              </div><p class="erro" id="erro-dominioSituacao"></p></fieldset>
+            <div class="campo inteiro" id="caixaDominio" hidden><label for="dominio">Qual é o domínio?</label><input id="dominio" name="dominio" type="text" inputmode="url" autocapitalize="none" maxlength="200" placeholder="suaempresa.com.br" aria-describedby="erro-dominio"><p class="erro" id="erro-dominio"></p></div>
+          </div>
+        </section>
+
+        <section class="etapa" data-etapa="3" hidden>
+          <h2 tabindex="-1">Conteúdo e referências</h2>
+          <div class="campos">
+            <div class="campo inteiro"><label for="siteAtual">Site atual <span class="opcional">(opcional)</span></label><p class="dica" id="dica-siteAtual">Se você já tem um, aproveito o que estiver bom.</p><input id="siteAtual" name="siteAtual" type="url" inputmode="url" autocapitalize="none" maxlength="300" placeholder="https://" aria-describedby="dica-siteAtual erro-siteAtual"><p class="erro" id="erro-siteAtual"></p></div>
+            <div class="campo inteiro"><label for="referencias">Sites de que você gosta <span class="opcional">(opcional)</span></label><p class="dica" id="dica-referencias">Cole os endereços e diga o que gostou em cada um.</p><textarea id="referencias" name="referencias" rows="3" maxlength="600" aria-describedby="dica-referencias erro-referencias"></textarea><p class="erro" id="erro-referencias"></p></div>
+            <div class="campo inteiro"><p id="rotulo-fotos"><strong>Fotos do negócio</strong> <span class="opcional">(opcional)</span></p>
+              <label class="arquivo"><input type="file" id="fotos" accept="image/png,image/jpeg,image/webp" multiple aria-describedby="rotulo-fotos erro-fotos"><span>Escolher as fotos<br>Até 10 imagens, 5 MB cada</span></label>
+              <ul class="enviados" id="lista-fotos"></ul>
+              <p class="erro" id="erro-fotos" role="alert"></p></div>
+          </div>
+        </section>
+
+        <div class="navegar">
+          <button class="btn btn-sec" type="button" id="voltar" hidden>Voltar</button>
+          <button class="btn" type="submit" id="avancar">Continuar</button>
+        </div>
+        <p class="salvo" id="salvo" role="status"></p>
+      </form>
+    </section>
+
+    <section id="pronto" hidden>
+      <h1 id="prontoTitulo" tabindex="-1">Briefing recebido. A produção começou.</h1>
+      <p class="intro">Não precisa fazer mais nada agora. É isto que acontece:</p>
+      <ol class="dias">
+        <li><strong>Dia 1</strong><span>Confiro o briefing e tiro as dúvidas pelo WhatsApp.</span></li>
+        <li><strong>Dias 2 a 4</strong><span>Monto o site com a sua marca, os seus textos e as suas fotos.</span></li>
+        <li><strong>Até o dia 5</strong><span>Você recebe o link da prévia e pede as mudanças.</span></li>
+        <li><strong>Com a sua aprovação</strong><span>O site vai ao ar no seu domínio.</span></li>
+      </ol>
+      <div class="acoes"><a class="btn" id="resumoZap" target="_blank" rel="noopener" data-ev="whatsapp|briefing">Mandar o resumo no WhatsApp</a><a class="btn btn-sec" href="../">Voltar ao site</a></div>
+    </section>
+  </main>
+</body>
+</html>

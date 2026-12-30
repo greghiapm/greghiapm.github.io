@@ -17,13 +17,13 @@ const PULAR = new Set([".git", "node_modules"]);
 const GERAIS = Object.entries(CABECALHOS).map(([nome, valor]) => `${nome}: ${valor}`);
 
 const ESTILO_PADRAO = ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"];
-const csp = (hashes, conexoes, estilos, moldura) => [
+const csp = (hashes, conexoes, estilos, moldura, google) => [
   "default-src 'self'",
   // cloudflareinsights: contador de visitas (Web Analytics) que a própria Cloudflare põe na página; ele envia para /cdn-cgi/rum, no site
-  ["script-src 'self' https://static.cloudflareinsights.com", ...hashes.map((h) => `'sha256-${h}'`)].join(" "),
+  ["script-src 'self' https://static.cloudflareinsights.com", ...google.script, ...hashes.map((h) => `'sha256-${h}'`)].join(" "),
   "style-src " + estilos.join(" "),
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data:",
+  ["img-src 'self' data:", ...google.imagem].join(" "),
   ["connect-src 'self'", ...conexoes].join(" "),
   "form-action 'self'",
   `frame-ancestors ${moldura}`,
@@ -49,7 +49,9 @@ function scriptsEmbutidos(html) {
 // vazada das demos com login). O cabeçalho precisa liberar os mesmos, senão o navegador bloqueia.
 const metaCsp = (html) => (html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"/i) || [])[1] || "";
 const regraCsp = (html, nome) => ((metaCsp(html).match(new RegExp("(?:^|;)\\s*" + nome + "\\s+([^;]*)", "i")) || [])[1] || "").split(/\s+/).filter(Boolean);
-const conexoesDaPagina = (html) => regraCsp(html, "connect-src").filter((o) => /^https:\/\/[a-z0-9.-]+$/i.test(o));
+// GA4: a <meta> só traz os endereços do Google quando lib/config.js tem um ID (gerar.mjs).
+const googleDaPagina = (html) => ({ script: regraCsp(html, "script-src").filter((o) => o === "https://www.googletagmanager.com"), imagem: regraCsp(html, "img-src").filter((o) => /^https:\/\/\*\.google/.test(o)) });
+const conexoesDaPagina = (html) => regraCsp(html, "connect-src").filter((o) => /^https:\/\/(\*\.)?[a-z0-9.-]+$/i.test(o));
 
 // O cabeçalho fica tão rígido quanto a <meta>: só libera estilo embutido na pasta em que alguma página precisa dele.
 function estilosDaPasta(listas) {
@@ -59,7 +61,9 @@ function estilosDaPasta(listas) {
 
 // pasta -> hashes e conexões de todas as páginas .html daquela pasta
 const porPasta = new Map();
-const semCsp = [], alvos = new Set();
+// Cliques e etapas que saem de script (script.js, assinar/ e onboarding/), sem data-ev no HTML.
+const DE_SCRIPT = ["mensal", "anual"].map((x) => `periodo|${x}`).concat(["checkout", "assinatura", "briefing"].flatMap((e) => ["essencial", "profissional"].map((p) => `${e}|${p}`)));
+const semCsp = [], alvos = new Set(DE_SCRIPT);
 function percorrer(pasta) {
   for (const nome of readdirSync(pasta)) {
     if (PULAR.has(nome)) continue;
@@ -68,10 +72,12 @@ function percorrer(pasta) {
     if (!nome.endsWith(".html")) continue;
     const chave = pasta === "." ? "" : pasta.split("\\").join("/");
     const html = readFileSync(caminho, "utf8");
-    if (!html.trim()) continue; // arquivos vazios de verificação do Google
+    if (/^\s*(google-site-verification:|$)/.test(html)) continue; // arquivos de verificação do Google: não são páginas
     if (!metaCsp(html)) semCsp.push(caminho);
     for (const m of html.matchAll(/data-ev="([a-z]+\|[a-z0-9-]{1,40})"/g)) alvos.add(m[1]);
-    const conjunto = porPasta.get(chave) || { hashes: new Set(), conexoes: new Set(), estilos: [] };
+    const conjunto = porPasta.get(chave) || { hashes: new Set(), conexoes: new Set(), estilos: [], google: { script: [], imagem: [] } };
+    const google = googleDaPagina(html);
+    if (google.script.length) conjunto.google = google;
     conjunto.estilos.push(regraCsp(html, "style-src"));
     for (const h of scriptsEmbutidos(html)) conjunto.hashes.add(h);
     for (const c of conexoesDaPagina(html)) conjunto.conexoes.add(c);
@@ -86,10 +92,10 @@ const COM_DADOS = new Set(["assinar", "onboarding"]);
 const RESERVADO = ["! Referrer-Policy", "Referrer-Policy: no-referrer", "! Cache-Control", "Cache-Control: no-store"];
 
 const blocos = [["/*", GERAIS]];
-for (const [pasta, { hashes, conexoes, estilos }] of [...porPasta].sort()) {
+for (const [pasta, { hashes, conexoes, estilos, google }] of [...porPasta].sort()) {
   const valor = "Content-Security-Policy: " + csp([...hashes].sort(), [...conexoes].sort(), estilosDaPasta(estilos),
     // A vitrine da página inicial abre as demonstrações em um quadro; as outras páginas ninguém pode embutir.
-    pasta.startsWith("projetos/") ? "'self'" : "'none'");
+    pasta.startsWith("projetos/") ? "'self'" : "'none'", google);
   if (pasta === "") {
     // Só as páginas da raiz: "/*" pegaria as subpastas também.
     for (const rota of ["/", "/index.html", "/index"]) blocos.push([rota, [valor]]);
@@ -109,6 +115,10 @@ const SAIDAS = [["_headers", texto], ["servidor/alvos.js", textoAlvos]];
 if (semCsp.length) console.warn("Sem Content-Security-Policy em <meta> (a cópia do GitHub Pages fica sem proteção): " + semCsp.join(", "));
 
 if (process.argv.includes("--conferir")) {
+  if (readFileSync("index.html", "utf8").includes('class="a-confirmar"')) {
+    console.error('Os prazos, limites e condições ainda são proposta. Confirme com a Ana, troque "confirmado" para true em dados.js e en/dados.js e rode "npm run gerar".');
+    process.exit(1);
+  }
   const ler = (arq) => { try { return readFileSync(arq, "utf8").replaceAll("\r\n", "\n"); } catch { return null; } };
   const velhos = SAIDAS.filter(([arq, novo]) => ler(arq) !== novo).map(([arq]) => arq);
   if (velhos.length) {

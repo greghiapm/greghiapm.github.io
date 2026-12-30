@@ -1,12 +1,14 @@
-# greghi.dev: loja de sites
+# greghi.dev: assinatura de sites
 
-Vitrine de modelos de sites à venda, estática (HTML + CSS + JavaScript puro, sem build), publicado no GitHub Pages.
+Página de venda, checkout (`/assinar`) e briefing (`/onboarding`). As páginas são HTML, CSS e JavaScript puros; o servidor é um Worker da Cloudflare.
 
 **Ver online:** https://greghi.dev
 
 ## Editar o conteúdo
-Tudo fica em **`dados.js`** (português) e **`en/dados.js`** (inglês): textos, tipos de site, modelos, dúvidas e contatos.
-Só aparece na loja o projeto que tem `modelo`, e ele precisa estar em um tipo de `ofertas`; o `gerar.mjs` avisa se faltar.
+Tudo fica em **`dados.js`** (português) e **`en/dados.js`** (inglês): textos, modelos, planos, limites, prazos, dúvidas e contatos.
+Só aparece na loja o projeto que tem `modelo`, e ele precisa de um `plano` e de um `nicho` que existam; o `gerar.mjs` avisa se faltar.
+**Preços:** campos `mensal` e `anual` de cada plano no `dados.js`, em centavos (R$ 99,00 = `9900`). Depois: `npm run gerar` e `npm run banco:planos`.
+**Prazos e limites:** enquanto `confirmado` for `false`, a página mostra o selo "a confirmar" e a publicação é barrada.
 Ao mudar um, mude o outro também. A versão em inglês fica em `/en/` e as duas páginas têm o botão PT/EN no menu.
 Depois de editar, inclusive o script de uma demonstração, rode `node gerar.mjs`. Ele grava o conteúdo dentro do `index.html`, para o Google e as IAs lerem sem
 executar JavaScript, e atualiza o `sitemap.xml`. O `index.html` é gerado: não edite os trechos entre `<!-- gerado -->`.
@@ -84,3 +86,42 @@ O greghi.dev é um Worker da Cloudflare: cada envio ao `main` roda `npx wrangler
   para arquivos, não para respostas do servidor.
 - **Registros:** o registro de cada acesso fica desligado (`invocation_logs`), porque incluiria o IP de quem visita.
 - **Versões:** `npm ci` instala o wrangler fixado no `package-lock.json`.
+
+## Assinaturas: como ligar o pagamento
+Enquanto faltar qualquer item abaixo, `/assinar` não pede dados e leva ao WhatsApp. Nada quebra.
+
+| O que ligar | Onde | Como |
+|---|---|---|
+| Preços | `dados.js`, `planos.itens` | `mensal` e `anual` em centavos |
+| Banco PostgreSQL | `wrangler.jsonc`, `HYPERDRIVE` | `npx wrangler hyperdrive create greghi --connection-string="postgres://..."` e tire o comentário com o id |
+| Tabelas e preços no banco | `banco/` | `DATABASE_URL="postgres://..." npm run banco:migrar` e depois `banco:planos` |
+| Logos e fotos do briefing | `wrangler.jsonc`, `ARQUIVOS` | `npx wrangler r2 bucket create greghi-briefings` (privado, sem endereço público) e tire o comentário |
+| Asaas | `servidor/asaas.js` | `npx wrangler secret put ASAAS_API_KEY` e `ASAAS_AMBIENTE: "producao"` no `wrangler.jsonc` |
+| Aviso de pagamento | painel do Asaas, Webhooks | URL `https://greghi.dev/api/webhooks/payments`, com o mesmo texto de `npx wrangler secret put ASAAS_WEBHOOK_TOKEN` (32 ou mais caracteres sorteados) |
+| Volta depois do cartão | painel do Asaas, dados comerciais | cadastre `https://greghi.dev` como site da conta |
+| Acesso ao briefing | servidor | `npx wrangler secret put ONBOARDING_SECRET` (32 ou mais caracteres sorteados; se mudar, os links antigos param) |
+| Aviso de privacidade | `lib/config.js`, `privacidade` | endereço da página publicada e depois `npm run gerar`; sem ele, o servidor também recusa pedidos |
+| GA4 | `lib/config.js`, `ga4` | `G-...` e depois `npm run gerar`, que libera o Google na trava de segurança |
+
+Eventos do webhook: `PAYMENT_CONFIRMED`, `PAYMENT_RECEIVED`, `PAYMENT_OVERDUE`, `PAYMENT_REFUNDED`, `PAYMENT_DELETED`,
+`PAYMENT_CREDIT_CARD_CAPTURE_REFUSED`, `PAYMENT_REPROVED_BY_RISK_ANALYSIS`, `SUBSCRIPTION_DELETED`, `SUBSCRIPTION_INACTIVATED`,
+`PAYMENT_CHARGEBACK_REQUESTED`, `PAYMENT_CHARGEBACK_DISPUTE`, `PAYMENT_AWAITING_CHARGEBACK_REVERSAL`.
+
+**Caminho do pedido.** `lib/pagamentos.js` (navegador) chama `servidor/assinaturas.js`, que fala com o gateway só por `servidor/asaas.js`.
+Para trocar de gateway, escreva outro arquivo com as mesmas funções. O cartão é digitado na página do Asaas: o Asaas não oferece
+tokenização no navegador, e receber o número aqui faria ele passar pelo nosso servidor.
+
+**No dia a dia.** `DATABASE_URL=... ONBOARDING_SECRET=... npm run banco:briefings` lista quem pagou, o link do briefing e as respostas.
+- Estorno feito no Asaas cancela a assinatura aqui, mas não apaga a assinatura lá: apague também, ou ela gera a próxima cobrança.
+- Contestação de cartão (chargeback) aparece em destaque no `banco:briefings` e não tira o acesso sozinha: resolva no Asaas.
+- De hora em hora (`triggers.crons`), a limpeza encerra no Asaas os pedidos sem pagamento há 48 horas, liga os avisos de cobrança
+  de quem pagou e apaga, aqui e no Asaas, os dados de quem não pagou, 30 dias depois do cancelamento.
+- São aceitos até 5 pedidos por CPF ou CNPJ e 50 sem pagamento, no total, a cada 24 horas (`MAX_POR_DOCUMENTO` e `MAX_POR_DIA`).
+- O cliente nasce no Asaas com `notificationDisabled: true`. Confira no sandbox se, depois do pagamento, o aviso do mês seguinte chega.
+- A conta de teste do Asaas (`sandbox`) nunca funciona no greghi.dev, e a de produção só funciona nele.
+
+**Testar.** `npm run testar` com `DATABASE_URL` de um banco local terminado em `teste` (ele é apagado). `npm run teste:local` sobe o site
+inteiro com um Asaas falso. `lib/simulado.js` serve só para demonstração sem servidor e não vai para o greghi.dev.
+
+**Medição** (`lib/medicao.js`): `select_template`, `preview_template`, `view_pricing_toggle`, `click_plan_cta`, `click_whatsapp_cta`,
+`begin_checkout`, `purchase_subscription`, `complete_onboarding`. Nenhum evento leva nome, contato, CPF ou CNPJ.

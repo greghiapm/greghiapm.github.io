@@ -19,39 +19,30 @@ const IDIOMAS = [
   { idioma: "en", dados: "en/dados.js", html: "en/index.html", pasta: "en/" },
 ];
 
-// Ícones dos tipos de site (campo "icone" em "ofertas"): traço único, 24 x 24.
-const ICONES = {
-  sacola: "M5 8h14l1 12H4L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8",
-  conversa: "M4 5h16v11H10l-5 4v-4H4V5Zm4 4h8M8 12h5",
-  calendario: "M4 6h16v14H4V6Zm0 4.5h16M8 3.5V7m8-3.5V7m-7 8 2 2 4-4",
-  vitrine: "M4 5h16v14H4V5Zm0 4h16M7.5 12.5h4v3.5h-4v-3.5Zm7 0h2.5m-2.5 3.5h2.5",
-  megafone: "M4 10v4h3l9 4.5v-13L7 10H4Zm3 4 1.5 5.5H11L9.8 15.400M19 9.500a3.500 3.500 0 0 1 0 5",
-  prancheta: "M6 5h12v15H6V5Zm3 0V3.500h6V5m-6.500 7 1.500 1.500 2.500-2.500m1.500.500h2M9 16.500h6",
-};
-const icone = (nome) => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[nome]}"/></svg>`;
+// Preços em centavos, só no dados.js: a versão em inglês usa os mesmos.
+const PRECOS = new Function(readFileSync("dados.js", "utf8") + "\nreturn DADOS;")().planos.itens;
+const reais = (centavos) => (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: centavos % 100 ? 2 : 0 });
+const nomeDe = (p) => p.titulo.split(" · ")[0];
+const maiuscula = (t) => t[0].toUpperCase() + t.slice(1);
+const ancora = (t) => "p-" + t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slug = (p) => ancora(nomeDe(p)).slice(2);
 
 function gerar(arqDados, arqHtml) {
   const d = new Function(readFileSync(arqDados, "utf8") + "\nreturn DADOS;")();
-  const b = d.busca;
-  const r = d.rotulos;
+  const b = d.busca, r = d.rotulos, g = d.galeria, pl = d.planos, c = d.contato;
+  const raiz = arqHtml.includes("/") ? "../" : "";
   const alternativas = IDIOMAS.map((i) => `<link rel="alternate" hreflang="${i.idioma}" href="${RAIZ}${i.pasta}">`).join("\n  ") +
     `\n  <link rel="alternate" hreflang="x-default" href="${RAIZ}">`;
   const externo = 'target="_blank" rel="noopener"';
-  // "Nome · tipo de projeto": no card, o título é o "modelo" (o que está à venda) e o nome vai na linha de baixo.
-  const nomeDe = (p) => p.titulo.split(" · ")[0];
-  const maiuscula = (t) => t[0].toUpperCase() + t.slice(1);
-  const ancora = (t) => "p-" + t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  // À venda: todo projeto com "modelo". Cada um precisa de demonstração e de um tipo, e de um só.
+  // À venda: todo projeto com "modelo". Cada um precisa de demonstração, de um plano e de um nicho que exista (ou vazio).
   const modelos = d.projetos.filter((p) => p.modelo);
   const comTotal = (t) => t.replace("{total}", modelos.length);
-  const tipoDe = (p) => {
-    const tipos = d.ofertas.itens.flatMap((o, i) => (o.modelos.includes(nomeDe(p)) ? [i] : []));
-    if (tipos.length !== 1 || !p.demo) throw new Error(`"${nomeDe(p)}" precisa de demonstração e de um tipo só em "ofertas" (${arqDados})`);
-    return tipos[0];
-  };
-  d.ofertas.itens.flatMap((o) => o.modelos).forEach((nome) => {
-    if (!modelos.some((p) => nomeDe(p) === nome)) throw new Error(`"ofertas" cita "${nome}", que não está à venda em ${arqDados}`);
+  const nomePlano = (id) => pl.itens.find((x) => x.id === id)?.nome;
+  modelos.forEach((p) => {
+    if (!p.demo || !nomePlano(p.plano) || (p.nicho && !g.nichos.some((n) => n.id === p.nicho)))
+      throw new Error(`"${nomeDe(p)}" precisa de "demo", "plano" e "nicho" válidos em ${arqDados}`);
   });
+  const modeloDe = (nome) => modelos.find((p) => nomeDe(p) === nome) || (() => { throw new Error(`"${nome}" não está à venda em ${arqDados}`); })();
   // Abas da abertura: modelos com "vitrine", que precisam rodar dentro do próprio site.
   const vitrine = modelos.filter((p) => p.vitrine);
 
@@ -64,8 +55,8 @@ function gerar(arqDados, arqHtml) {
     url: b.endereco,
     address: { "@type": "PostalAddress", addressLocality: b.cidade, addressRegion: b.estado, addressCountry: "BR" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade Tecnológica Federal do Paraná (UTFPR)" },
-    knowsAbout: d.ofertas.itens.map((o) => o.tipo),
-    sameAs: [d.contato.github],
+    knowsAbout: b.assuntos,
+    sameAs: [c.github],
   };
   const ld = {
     "@context": "https://schema.org",
@@ -80,19 +71,47 @@ function gerar(arqDados, arqHtml) {
     ],
   };
 
-  const fone = (d.contato.telefone || "").replace(/\D/g, "");
-  const c = d.contato;
+  const fone = (c.telefone || "").replace(/\D/g, "");
   const zap = (texto) => `https://wa.me/55${fone}?text=${encodeURIComponent(texto)}`;
-  const pedir = (p) => esc(zap(d.mensagens.modelo.replace("{modelo}", p.modelo).replace("{nome}", nomeDe(p))));
-  // data-ev: o que o contador de cliques registra (script.js e servidor/cliques.js): "evento|alvo"
+  // data-ev: o que a medição registra (lib/medicao.js e servidor/cliques.js): "evento|alvo"
   const ev = (evento, alvo) => `data-ev="${evento}|${alvo}"`;
-  const slug = (p) => ancora(nomeDe(p)).slice(2);
+  // O checkout pede CPF ou CNPJ e fala português: na versão em inglês, os planos e modelos levam ao WhatsApp.
+  const ingles = d.idioma === "en";
+  const usar = (p) => ingles
+    ? `href="${esc(zap(d.mensagens.modelo.replace("{modelo}", p.modelo).replace("{nome}", nomeDe(p))))}" ${externo}`
+    : `href="assinar/?modelo=${slug(p)}"`;
   const cartao = (p) => {
-    if (!p.ideal) throw new Error(`"${nomeDe(p)}" precisa de "ideal" em ${arqDados}`);
     const nome = `${maiuscula(p.modelo)}, ${r.modeloNome.toLowerCase()} ${nomeDe(p)}`;
-    return `<article class="card" id="${ancora(p.titulo)}" data-tipo="${tipoDe(p)}"><a class="card-tela" href="${esc(p.demo)}" ${externo} ${ev("testar", slug(p))} tabindex="-1" aria-hidden="true"><img src="${esc(p.imagem)}" alt="" loading="lazy" width="960" height="600"></a><div class="card-corpo"><h3>${esc(maiuscula(p.modelo))}</h3><p class="card-tipo">${esc(`${r.modeloNome} ${nomeDe(p)}`)}</p><p class="card-texto">${esc(p.descricao)}</p><p class="card-ideal">${esc(`${r.ideal}: ${p.ideal}.`)}</p>${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}<div class="card-acoes"><a class="btn btn-sec" href="${esc(p.demo)}" ${externo} ${ev("testar", slug(p))} aria-label="${esc(`${r.testar}: ${nome}`)}">${esc(r.testar)}</a><a class="card-pedir" href="${pedir(p)}" ${externo} ${ev("pedir", slug(p))} aria-label="${esc(`${r.similar}: ${nome}`)}">${esc(r.similar)}</a></div></div></article>`;
+    const nicho = g.nichos.find((n) => n.id === p.nicho);
+    return `<article class="card" id="${ancora(p.titulo)}" data-nicho="${p.nicho}"><a class="card-tela" href="${esc(p.demo)}" ${externo} ${ev("testar", slug(p))} tabindex="-1" aria-hidden="true"><img src="${esc(p.imagem)}" alt="" loading="lazy" decoding="async" width="960" height="600"></a><div class="card-corpo"><p class="card-tag">${nicho ? `<span>${esc(nicho.nome)}</span>` : ""}<span>${esc(r.plano.replace("{plano}", nomePlano(p.plano)))}</span></p><h3>${esc(maiuscula(p.modelo))}</h3><p class="card-texto">${esc(p.descricao)}</p>${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}<div class="card-acoes"><a class="btn btn-sec" ${usar(p)} ${ev("pedir", slug(p))} aria-label="${esc(`${r.usar}: ${nome}`)}">${esc(r.usar)}</a><a class="card-demo" href="${esc(p.demo)}" ${externo} ${ev("testar", slug(p))} aria-label="${esc(`${r.testar}: ${nome}`)}">${esc(r.testar)}</a></div></div></article>`;
   };
-  const o = d.ofertas;
+
+  // Planos: valor por periodicidade; sem preço em dados.js, "Peça um orçamento".
+  const precoDe = (id) => PRECOS.find((x) => x.id === id);
+  const economias = PRECOS.filter((x) => x.mensal && x.anual).map((x) => Math.round((1 - x.anual / (x.mensal * 12)) * 100));
+  const economia = economias.length ? pl.economia.replace("{p}", Math.min(...economias)) : pl.economiaSemPreco;
+  const valor = (p, periodo) => {
+    if (p.proposta) return `<strong>${esc(p.proposta)}</strong>`;
+    const v = precoDe(p.id)[periodo];
+    if (!v) return `<strong>${esc(pl.semPreco)}</strong>`;
+    return `<strong class="cifra">${esc(reais(v))}</strong> <span>${esc(periodo === "anual" ? pl.porAno : pl.porMes)}</span>${periodo === "anual" ? `<small>${esc(pl.equivale.replace("{v}", reais(Math.round(v / 12))))}</small>` : ""}`;
+  };
+  const plano = (p) => {
+    const porPeriodo = (f) => ["mensal", "anual"].map((x) => `<span data-periodo="${x}"${x === "anual" ? " hidden" : ""}>${f(x)}</span>`).join("");
+    const destino = (periodo) => ingles
+      ? zap(pl.mensagem.replace("{plano}", p.nome).replace("{periodo}", pl[periodo].toLowerCase()))
+      : `assinar/?plano=${p.id}&periodo=${periodo}`;
+    return `<div class="plano${p.destaque ? " destaque" : ""}">${p.destaque ? `<p class="plano-selo">${esc(pl.selo)}</p>` : ""}<h3>${esc(p.nome)}</h3><p class="plano-para">${esc(p.para)}</p><p class="plano-preco">${porPeriodo((x) => valor(p, x))}</p><a class="btn${p.destaque ? "" : " btn-sec"}" href="${esc(destino("mensal"))}" data-mensal="${esc(destino("mensal"))}" data-anual="${esc(destino("anual"))}" ${ingles ? externo + " " : ""}${ev("plano", p.id)}>${esc(p.botao)}</a><p class="plano-risco">${p.risco ? esc(p.risco) : porPeriodo((x) => esc(x === "anual" ? pl.riscoAnual : pl.riscoMensal))}</p><ul class="itens">${p.inclui.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`;
+  };
+
+  const selo = d.confirmado ? "" : ` <small class="a-confirmar">${esc(d.aConfirmar)}</small>`;
+  const cp = d.comparar, cb = d.combinados;
+  if (pl.limites.some((l) => l.length !== pl.itens.length + 1)) throw new Error(`"limites" precisa de um valor por plano em ${arqDados}`);
+  const linhaComparar = ([tema, antes, depois, prova]) => {
+    const m = prova && modeloDe(prova[0]);
+    return `<tr><th scope="row">${esc(tema)}</th><td data-coluna="${esc(cp.antes)}">${esc(antes)}</td><td data-coluna="${esc(cp.depois)}">${esc(depois)}${m ? ` <a href="${esc(m.demo)}" ${externo} ${ev("testar", slug(m))}>${esc(prova[1])}</a>` : ""}</td></tr>`;
+  };
+  const at = d.atendimento;
   const linksServico = (quais) => PUBLICOS.filter(quais).map((s) => `<li><a href="${s.pasta}/">${esc(s.menu)}</a></li>`).join("");
   const partes = {
     head: `
@@ -100,7 +119,7 @@ function gerar(arqDados, arqHtml) {
   <meta name="description" content="${esc(b.descricao)}">
   <link rel="canonical" href="${b.endereco}">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="${d.idioma === "en" ? "en_US" : "pt_BR"}">
+  <meta property="og:locale" content="${ingles ? "en_US" : "pt_BR"}">
   ${alternativas}
   <meta property="og:url" content="${b.endereco}">
   <meta property="og:title" content="${esc(b.titulo)}">
@@ -109,27 +128,25 @@ function gerar(arqDados, arqHtml) {
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   `,
-    chamada: esc(d.chamada),
-    resumo: esc(comTotal(d.resumo)),
-    selo: esc(d.selo),
-    acoesAbertura: `<a href="#projetos" class="btn">${esc(r.escolher)}</a><a href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "abertura")} class="btn btn-texto">${esc(r.falar)}</a>`,
-    barraPedir: `<a class="btn" href="${esc(zap(d.mensagens.orcamento))}" ${externo} ${ev("whatsapp", "barra")}>${esc(r.pedirZap)}</a>`,
-    palcoAbas: vitrine.map((p, i) => `<a href="${esc(p.demo)}" data-img="${esc(p.imagem)}" data-pedir="${pedir(p)}" ${ev("testar", slug(p))}${i ? "" : ' aria-current="true"'}>${esc(p.vitrine)}</a>`).join(""),
-    palcoPoster: `<img src="${esc(vitrine[0].imagem)}" alt="">`,
-    palcoLink: `<a id="palcoAbrir" ${externo} ${ev("testar", slug(vitrine[0]))} href="${esc(vitrine[0].demo)}">${esc(r.telaCheia)}</a><a id="palcoPedir" ${externo} ${ev("pedir", slug(vitrine[0]))} href="${pedir(vitrine[0])}">${esc(r.pedir)}</a>`,
-    tipos: `<h2 class="titulo">${esc(o.titulo)}</h2><p class="tipos-intro">${esc(o.intro)}</p><div class="tipos" id="tipos">${o.itens.map((t, i) => `<button type="button" class="tipo" ${ev("filtro", t.icone)} data-tipo="${i}" aria-pressed="false" aria-controls="listaProjetos">${icone(t.icone)}<strong>${esc(t.titulo)}</strong><span class="tipo-qtd" aria-hidden="true">${t.modelos.length}</span></button>`).join("")}</div><div class="resultado" id="resultado"><div id="tipoTextos" aria-live="polite">${o.itens.map((t, i) => `<div class="tipo-texto" data-tipo="${i}"><h3>${esc(t.tipo)}</h3><p>${esc(t.texto)}</p><p>${esc(o.para)}: ${esc(t.para)}.</p></div>`).join("")}<p class="contagem" id="contagem" data-texto="${esc(comTotal(o.contagem))}"></p></div><button type="button" class="btn btn-sec" id="limpar" hidden>${esc(o.limpar)}</button></div>`,
+    abertura: `<p class="olho">${esc(d.olho)}</p><h1>${esc(d.chamada)}</h1><p class="resumo">${esc(d.resumo)}</p><div class="acoes"><a href="#planos" class="btn" ${ev("plano", "nao-escolhido")}>${esc(r.assinar)}</a><a href="#projetos" class="btn btn-texto">${esc(r.nichos)}</a></div><p class="risco">${esc(d.risco)}</p>`,
+    palcoAbas: vitrine.map((p, i) => `<a href="${esc(p.demo)}" data-img="${esc(p.imagem)}" ${ev("testar", slug(p))}${i ? "" : ' aria-current="true"'}>${esc(p.vitrine)}</a>`).join(""),
+    palcoPoster: `<img src="${esc(vitrine[0].imagem)}" alt="" width="960" height="600" decoding="async">`,
+    palcoLink: `<a id="palcoAbrir" ${externo} ${ev("testar", slug(vitrine[0]))} href="${esc(vitrine[0].demo)}">${esc(r.telaCheia)}</a>`,
+    beneficios: `<h2 class="titulo">${esc(d.beneficios.titulo)}</h2><div class="beneficios">${d.beneficios.itens.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div>`,
+    comparar: `<h2 class="titulo">${esc(cp.titulo)}</h2><p class="intro">${esc(cp.intro)}</p><table class="comparar"><thead><tr><td></td><th scope="col">${esc(cp.antes)}</th><th scope="col">${esc(cp.depois)}</th></tr></thead><tbody>${cp.linhas.map(linhaComparar).join("")}</tbody></table><p class="nota">${esc(cp.nota)}</p><div class="entrega"><h3>${esc(cp.entregaTitulo)}</h3><ul class="itens">${cp.entrega.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`,
+    combinados: `<h2 class="titulo">${esc(cb.titulo)}${selo}</h2><div class="combinados">${cb.colunas.map(([t, itens]) => `<div><h3>${esc(t)}</h3><ul>${itens.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div><p class="nota">${esc(cb.nota)}</p>`,
+    filtros: `<h2 class="titulo">${esc(g.titulo)}</h2><p class="intro">${esc(g.intro)}</p><div class="filtros" id="filtros" role="group" aria-label="${esc(r.nichos)}">${[{ id: "todos", nome: g.todos }, ...g.nichos].map((n, i) => `<button type="button" data-nicho="${n.id}" ${ev("filtro", n.id)} aria-pressed="${!i}" aria-controls="listaProjetos">${esc(n.nome)}</button>`).join("")}</div><p class="contagem" id="contagem" aria-live="polite" data-texto="${esc(comTotal(g.contagem))}"></p>`,
     listaProjetos: modelos.map(cartao).join("\n"),
-    verTodos: `<button type="button" class="btn btn-sec ver-todos" id="verTodos">${esc(comTotal(r.verTodos))}</button><div class="oferta-outro"><p>${esc(o.outro)}</p><a class="btn btn-sec" href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "do-zero")}>${esc(o.botao)}</a></div><div class="oferta-outro"><p>${esc(o.diagnostico)}</p><a class="btn btn-sec" href="${esc(zap(d.mensagens.diagnostico))}" ${externo} ${ev("diagnostico", "modelos")}>${esc(o.botaoDiagnostico)}</a></div>`,
-    comoFunciona: `<h2 class="titulo">${esc(d.comoFunciona.titulo)}</h2><div class="como"><ol class="etapas">${d.comoFunciona.passos.map(([t, x]) => `<li><h3>${esc(t)}</h3><p>${esc(x)}</p></li>`).join("")}</ol><div class="recebe"><h3>${esc(d.comoFunciona.tituloInclui)}</h3><ul class="itens">${d.comoFunciona.inclui.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div><div class="planos-topo" id="planos"><h2 class="titulo">${esc(d.planos.titulo)}</h2><p class="tipos-intro">${esc(d.planos.intro)}</p></div><div class="planos">${d.planos.itens.map((p) => `<div class="plano"><h3>${esc(p.nome)}</h3><p>${esc(p.para)}</p><ul class="itens">${p.inclui.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><a class="btn btn-sec" href="${esc(zap(d.planos.mensagem.replace("{plano}", p.nome)))}" ${externo} ${ev("pedir", "plano-" + ancora(p.nome).slice(2))} aria-label="${esc(`${d.planos.botao}: ${p.nome}`)}">${esc(d.planos.botao)}</a></div>`).join("")}</div><p class="planos-nota">${esc(d.planos.nota)}</p>`,
+    verTodos: `<button type="button" class="btn btn-sec ver-todos" id="verTodos">${esc(comTotal(r.verTodos))}</button><div class="outros"><p>${esc(g.outro)} <a href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "do-zero")}>${esc(g.botao)}</a></p><p>${esc(g.diagnostico)} <a href="${esc(zap(d.mensagens.diagnostico))}" ${externo} ${ev("diagnostico", "modelos")}>${esc(g.botaoDiagnostico)}</a></p></div>`,
+    planos: `<div class="planos-topo"><div><h2 class="titulo">${esc(pl.titulo)}</h2><p class="intro">${esc(pl.intro)}</p></div><fieldset class="alternar" id="alternar"><legend class="so-leitor">${esc(pl.periodo)}</legend>${["mensal", "anual"].map((x, i) => `<label><input type="radio" name="periodo" value="${x}"${i ? "" : " checked"}><span>${esc(pl[x])}${i ? ` <small>${esc(economia)}</small>` : ""}</span></label>`).join("")}</fieldset></div><div class="planos" id="listaPlanos">${pl.itens.map(plano).join("")}</div><h3 class="limites-titulo">${esc(pl.limitesTitulo)}${selo}</h3><table class="limites"><thead><tr><td></td>${pl.itens.map((p) => `<th scope="col">${esc(p.nome)}</th>`).join("")}</tr></thead><tbody>${pl.limites.map(([nome, ...v]) => `<tr><th scope="row">${esc(nome)}</th>${v.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`,
+    processo: `<h2 class="titulo">${esc(d.processo.titulo)}</h2><ol class="etapas">${d.processo.passos.map(([p, t, x]) => `<li><p class="etapa-prazo">${esc(p)}</p><h3>${esc(t)}</h3><p>${esc(x)}</p></li>`).join("")}</ol>`,
+    atendimento: `<div class="atendimento"><div><h2 class="titulo">${esc(at.titulo)}</h2><p>${esc(at.texto)}</p><ul class="itens">${at.pontos.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div><figure><div class="provas">${at.provas.map(modeloDe).map((p) => `<img src="${esc(p.imagem)}" alt="${esc(`${r.modeloNome} ${nomeDe(p)}: ${p.modelo}`)}" loading="lazy" decoding="async" width="960" height="600">`).join("")}</div><figcaption>${esc(at.legenda)}</figcaption></figure></div>${at.casos.length ? `<h3 class="casos-titulo">${esc(at.tituloCasos)}</h3><div class="casos">${at.casos.map((x) => `<article>${x.imagem ? `<img src="${raiz}${esc(x.imagem)}" alt="" loading="lazy" width="960" height="600">` : ""}<h4>${esc(x.cliente)}</h4><p>${esc(x.resultado)}</p>${x.link ? `<a href="${esc(x.link)}" ${externo}>${esc(at.verCaso)}</a>` : ""}</article>`).join("")}</div>` : ""}`,
     duvidas: `<h2 class="titulo">${esc(d.duvidas.titulo)}</h2><div class="sv-perguntas">${d.duvidas.itens.map(([a, z], i) => `<details${i < 2 ? " open" : ""}><summary>${esc(a)}</summary><p>${esc(z)}</p></details>`).join("")}</div>`,
-    pedido: `<h2 class="titulo">${esc(d.pedido.titulo)}</h2><p>${esc(d.pedido.texto)}</p>`,
+    pedido: `<h2 class="titulo">${esc(d.pedido.titulo)}</h2><p>${esc(d.pedido.texto)}</p><div class="acoes"><a class="btn" href="#planos" ${ev("plano", "nao-escolhido")}>${esc(r.assinar)}</a><a class="btn btn-sec" href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "final")}>${esc(r.falar)}</a></div><p class="risco">${esc(d.risco)}</p>`,
+    barraPedir: `<a class="btn" href="#planos" ${ev("plano", "nao-escolhido")}>${esc(r.assinar)}</a>`,
     servicos: `<h2>${esc(d.rodape.negocios)}</h2><ul>${linksServico((s) => !s.geral)}</ul>`,
     servicosGerais: `<h2>${esc(d.rodape.servicos)}</h2><ul>${linksServico((s) => s.geral)}</ul>`,
     rodapeContato: `<h2>${esc(d.rodape.contato)}</h2><ul><li><a href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "rodape")}>WhatsApp</a></li><li><a href="tel:+55${fone}" ${ev("telefone", "rodape")}>${esc(c.telefone)}</a></li><li><a href="mailto:${esc(c.email)}" ${ev("email", "rodape")}>${esc(c.email)}</a></li></ul>`,
-    listaContato: [
-      `<a class="btn" href="${esc(zap(d.mensagens.orcamento))}" ${externo} ${ev("whatsapp", "final")}>${esc(r.pedirZap)}</a>`,
-      `<a class="btn btn-sec" href="mailto:${esc(c.email)}" ${ev("email", "final")}>E-mail</a>`,
-    ].join("\n"),
     ano: new Date().getFullYear(),
     nomeRodape: esc(d.nome),
   };
@@ -269,6 +286,20 @@ function marcarModelo(pasta, m, d) {
   writeFileSync(arq, html);
 }
 
+// Libera o Google na trava da página só quando lib/config.js tem um ID de GA4; sem ID, tira de novo.
+function liberarGa4(arq) {
+  const ligado = /^\s*ga4: "G-[A-Z0-9]+"/m.test(readFileSync("lib/config.js", "utf8"));
+  const HOSTS = {
+    "script-src": "https://www.googletagmanager.com",
+    "connect-src": "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+    "img-src": "https://*.google-analytics.com https://*.googletagmanager.com",
+  };
+  const html = readFileSync(arq, "utf8");
+  const novo = html.replace(/(<meta http-equiv="Content-Security-Policy" content=")([^"]*)/, (_, a, csp) => a + Object.entries(HOSTS).reduce(
+    (t, [regra, hosts]) => t.replace(` ${hosts}`, "").replace(new RegExp(`${regra} [^;]*`), (r) => (ligado ? `${r} ${hosts}` : r)), csp));
+  if (novo !== html) writeFileSync(arq, novo);
+}
+
 // Troca os códigos sha256 da CSP pelos dos scripts e estilos que estão na página agora.
 function atualizarCsp(arq) {
   const html = readFileSync(arq, "utf8");
@@ -279,11 +310,28 @@ function atualizarCsp(arq) {
   if (novo !== html) writeFileSync(arq, novo);
 }
 
+// Catálogo do checkout, lido pelo navegador e pelo servidor: só nomes e regras. O valor cobrado sai do banco.
+function gravarCatalogo(d) {
+  const planos = d.planos.itens.map((p, i) => ({ id: p.id, nome: p.nome, inclui: p.inclui, limites: d.planos.limites.map((l) => [l[0], l[i + 1]]), compra: !p.proposta }));
+  const modelos = d.projetos.filter((p) => p.modelo).map((p) => ({ id: slug(p), nome: nomeDe(p), tipo: maiuscula(p.modelo), plano: p.plano, imagem: p.imagem }));
+  if (new Set(modelos.map((m) => m.id)).size !== modelos.length) throw new Error("Dois modelos com o mesmo nome curto.");
+  writeFileSync("lib/catalogo.js", `// Gerado por gerar.mjs a partir do dados.js e do lib/config.js. Não edite aqui.
+export const PRIVACIDADE = ${JSON.stringify(readFileSync("lib/config.js", "utf8").match(/^\s*privacidade: "([^"]*)"/m)[1])}; // vazio: o servidor recusa pedidos
+export const WHATSAPP = "55${d.contato.telefone.replace(/\D/g, "")}";
+export const PLANOS = ${JSON.stringify(planos, null, 1)};
+export const MODELOS = [
+${modelos.map((m) => "  " + JSON.stringify(m)).join(",\n")},
+];
+`);
+}
+
 const gerados = IDIOMAS.map((i) => gerar(i.dados, i.html));
+gravarCatalogo(gerados[0]);
 SERVICOS.forEach((s) => gerarServico(s, gerados[0]));
 Object.entries(MODELOS).forEach(([pasta, m]) => marcarModelo(pasta, m, gerados[0]));
-["", "en/", ...PUBLICOS.map((p) => `${p.pasta}/`), ...readdirSync("projetos", { withFileTypes: true }).filter((p) => p.isDirectory()).map((p) => `projetos/${p.name}/`)]
+["", "en/", "assinar/", "onboarding/", ...PUBLICOS.map((p) => `${p.pasta}/`), ...readdirSync("projetos", { withFileTypes: true }).filter((p) => p.isDirectory()).map((p) => `projetos/${p.name}/`)]
   .flatMap((p) => readdirSync(p || ".").filter((a) => a.endsWith(".html")).map((a) => p + a)).forEach(atualizarCsp);
+["index.html", "en/index.html", "assinar/index.html", "onboarding/index.html"].forEach(liberarGa4);
 const hoje = new Date().toISOString().slice(0, 10);
 const paginas = [...IDIOMAS.map((i) => i.pasta), ...PUBLICOS.map((s) => `${s.pasta}/`), ...Object.keys(MODELOS).map((m) => `projetos/${m}/`)];
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

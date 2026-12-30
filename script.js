@@ -1,4 +1,4 @@
-// Interações da página inicial: tema, menu, vitrine da abertura e filtro dos modelos.
+// Interações da página inicial: tema, menu, vitrine da abertura, filtro dos modelos e planos. A medição fica em lib/medicao.js.
 // O conteúdo já vem pronto no HTML, gravado pelo gerar.mjs a partir do dados.js.
 
 const $ = (id) => document.getElementById(id);
@@ -33,76 +33,66 @@ function interacoes() {
 
   palco();
   filtro();
+  periodo();
   barraPedir();
-  contarCliques();
 }
 
-// Botões de tipo: mostram só os modelos daquele tipo; clicar de novo volta para todos.
-// Sem filtro, aparecem os 9 primeiros (style.css) até a pessoa pedir todos.
+// Botões de nicho: mostram só os modelos daquele nicho. Em "Todos", aparecem os 9 primeiros (style.css) até a pessoa pedir o resto.
 function filtro() {
-  const lista = $("listaProjetos"), botoes = [...$("tipos").children], textos = [...document.querySelectorAll(".tipo-texto")];
-  const filtrar = (tipo) => {
-    lista.classList.toggle("filtrada", tipo !== null);
-    [...lista.children].forEach((c) => c.classList.toggle("fora", tipo !== null && c.dataset.tipo !== tipo));
-    botoes.forEach((b) => b.setAttribute("aria-pressed", b.dataset.tipo === tipo));
-    textos.forEach((t) => t.classList.toggle("ativo", t.dataset.tipo === tipo));
-    $("verTodos").hidden = tipo === null && lista.classList.contains("todos");
-    $("limpar").hidden = tipo === null;
+  const lista = $("listaProjetos"), botoes = [...$("filtros").children];
+  const filtrar = (nicho) => {
+    const todos = nicho === "todos";
+    lista.classList.toggle("filtrada", !todos);
+    [...lista.children].forEach((c) => c.classList.toggle("fora", !todos && c.dataset.nicho !== nicho));
+    botoes.forEach((b) => b.setAttribute("aria-pressed", b.dataset.nicho === nicho));
+    $("verTodos").hidden = !todos || lista.classList.contains("todos");
     const visiveis = [...lista.children].filter((c) => c.offsetParent).length;
     $("contagem").textContent = $("contagem").dataset.texto.replace("{n}", visiveis);
   };
-  // Depois de filtrar, os modelos precisam estar à vista. Se couber, a tela para no título, com os botões
-  // e os modelos juntos; no celular, vai direto para o resultado.
-  const mostrar = () => {
-    const topo = $("tipos").parentElement.querySelector(".titulo"), altura = innerHeight - 88;
-    const cabe = lista.getBoundingClientRect().top - topo.getBoundingClientRect().top < altura * 0.7;
-    (cabe ? topo : $("resultado")).scrollIntoView();
-  };
-  $("tipos").addEventListener("click", (e) => {
+  $("filtros").addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (!b) return;
-    const desfazer = b.getAttribute("aria-pressed") === "true";
-    filtrar(desfazer ? null : b.dataset.tipo);
-    if (!desfazer) mostrar();
-  });
-  $("limpar").addEventListener("click", () => {
-    const b = botoes.find((x) => x.getAttribute("aria-pressed") === "true");
-    filtrar(null);
-    b.focus(); // o botão de limpar some: o foco volta para o tipo que estava escolhido
+    if (b) filtrar(b.dataset.nicho);
   });
   $("verTodos").addEventListener("click", () => {
     const antes = [...lista.children].filter((c) => c.offsetParent);
     lista.classList.add("todos");
-    filtrar(null);
+    filtrar("todos");
     // o botão some: o foco vai para o primeiro modelo que acabou de aparecer
     const novo = [...lista.children].find((c) => !antes.includes(c));
-    if (novo) novo.querySelector("a").focus({ preventScroll: true });
+    if (novo) novo.querySelector(".btn").focus({ preventScroll: true });
   });
-  filtrar(null);
+  filtrar("todos");
   // Link direto para um modelo que está recolhido (ex.: greghi.dev/#p-ponteiro-area-do-cliente).
   const alvo = location.hash.startsWith("#p-") && $(location.hash.slice(1));
-  if (alvo) { lista.classList.add("todos"); filtrar(null); alvo.scrollIntoView(); }
+  if (alvo) { lista.classList.add("todos"); filtrar("todos"); alvo.scrollIntoView(); }
 }
 
-// Celular: botão fixo no rodapé, entre a abertura e o pedido final (que já têm o próprio botão).
-function barraPedir() {
-  const abertura = document.querySelector(".hero .acoes"), final = $("contato");
-  const passou = new Map([[abertura, false], [final, false]]);
-  const ver = new IntersectionObserver((lista) => {
-    lista.forEach((e) => passou.set(e.target, e.boundingClientRect.top < 0 || (e.target === final && e.isIntersecting)));
-    $("barraPedir").hidden = !passou.get(abertura) || passou.get(final);
+// Mensal ou anual: troca o valor, a linha de risco e o destino dos botões.
+function periodo() {
+  const planos = $("listaPlanos");
+  const mostrar = (qual) => {
+    planos.querySelectorAll("[data-periodo]").forEach((x) => { x.hidden = x.dataset.periodo !== qual; });
+    planos.querySelectorAll("a[data-mensal]").forEach((a) => { a.href = a.dataset[qual]; });
+  };
+  $("alternar").addEventListener("change", (e) => {
+    mostrar(e.target.value);
+    medir("view_pricing_toggle", { billing: e.target.value, source: "planos" });
+    contar("periodo", e.target.value);
   });
-  passou.forEach((_, alvo) => ver.observe(alvo));
+  // ao voltar para a página, o navegador pode lembrar a escolha anterior
+  mostrar($("alternar").querySelector("input:checked").value);
 }
 
-// Conta os cliques por botão e por modelo, sem cookie e sem dado de quem clicou (servidor/cliques.js).
-function contarCliques() {
-  if (!/(^|\.)greghi\.dev$/.test(location.hostname)) return; // só o greghi.dev tem o servidor
-  const idioma = document.documentElement.lang.slice(0, 2);
-  document.addEventListener("click", (e) => {
-    const alvo = e.target.closest("[data-ev]");
-    if (alvo) navigator.sendBeacon("/api/clique", idioma + "|" + alvo.dataset.ev);
-  }, true);
+// Celular: botão fixo no rodapé depois da abertura; some nos planos e no pedido final, que já têm botão próprio.
+function barraPedir() {
+  const abertura = document.querySelector(".hero .acoes"), planos = $("planos"), final = $("contato");
+  const estado = new Map([abertura, planos, final].map((x) => [x, false]));
+  const ver = new IntersectionObserver((lista) => {
+    lista.forEach((e) => estado.set(e.target, e.target === abertura ? e.boundingClientRect.top < 0 && !e.isIntersecting
+      : e.isIntersecting || (e.target === final && e.boundingClientRect.top < 0)));
+    $("barraPedir").hidden = !estado.get(abertura) || estado.get(planos) || estado.get(final);
+  });
+  estado.forEach((_, alvo) => ver.observe(alvo));
 }
 
 // Palco da abertura: carrega a demonstração de verdade num quadro, em tamanho de computador ou de celular.
@@ -139,9 +129,7 @@ function palco() {
     const capa = tela.querySelector("img");
     if (capa && aba.dataset.img) capa.src = aba.dataset.img;
     $("palcoAbrir").href = aba.href;
-    $("palcoPedir").href = aba.dataset.pedir;
     $("palcoAbrir").dataset.ev = aba.dataset.ev;
-    $("palcoPedir").dataset.ev = aba.dataset.ev.replace("testar", "pedir");
     quadro.classList.remove("pronto");
     quadro.src = aba.href;
   };

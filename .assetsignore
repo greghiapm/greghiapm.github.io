@@ -24,3 +24,6 @@ README.md
 /testes
 *.sql
 *.patch
+
+# demonstração sem servidor: nunca vai para o greghi.dev
+/lib/simulado.js

@@ -12,10 +12,17 @@
   // Limite de pedidos por endereço de internet, por minuto (servidor/comum.js)
   "ratelimits": [
     { "name": "LIMITE_ESCRITA", "namespace_id": "4101", "simple": { "limit": 30, "period": 60 } },
-    { "name": "LIMITE_LEITURA", "namespace_id": "4102", "simple": { "limit": 300, "period": 60 } }
+    { "name": "LIMITE_LEITURA", "namespace_id": "4102", "simple": { "limit": 300, "period": 60 } },
+    { "name": "LIMITE_CHECKOUT", "namespace_id": "4103", "simple": { "limit": 6, "period": 60 } }
   ],
+  // Limpeza das assinaturas, de hora em hora (servidor/assinaturas.js). Sem as ligações do fim do arquivo, não faz nada.
+  "triggers": { "crons": ["17 * * * *"] },
   // banco da ligação entre aparelhos da pizzaria (projetos/delivery)
   "d1_databases": [
     { "binding": "PIZZARIA_DB", "database_name": "pizzaria-demo", "database_id": "3107c111-c16b-4405-8ca1-239566a67243" }
   ]
+  // Assinaturas (/assinar e /onboarding): ficam desligadas até estas ligações e os segredos do README existirem.
+  // , "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "ID_QUE_O_WRANGLER_MOSTRAR" }]
+  // , "r2_buckets": [{ "binding": "ARQUIVOS", "bucket_name": "greghi-briefings" }]
+  // , "vars": { "ASAAS_AMBIENTE": "producao" }
 }

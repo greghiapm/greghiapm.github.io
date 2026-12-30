@@ -21,10 +21,10 @@ export function proteger(resposta) {
   return r;
 }
 
-/* Lê o corpo como texto e para assim que passar de `max` bytes. Devolve null se passou (responda 413). */
-export async function lerAte(request, max) {
+/* Lê o corpo e para assim que passar de `max` bytes. Devolvem null se passou (responda 413). */
+export async function lerBytesAte(request, max) {
   if (Number(request.headers.get('Content-Length')) > max) return null;
-  if (!request.body) return '';
+  if (!request.body) return new Uint8Array();
   const leitor = request.body.getReader();
   const partes = [];
   let total = 0;
@@ -35,7 +35,11 @@ export async function lerAte(request, max) {
     if (total > max) { await leitor.cancel().catch(() => {}); return null; }
     partes.push(value);
   }
-  return new TextDecoder().decode(await new Blob(partes).arrayBuffer());
+  return new Uint8Array(await new Blob(partes).arrayBuffer());
+}
+export async function lerAte(request, max) {
+  const bytes = await lerBytesAte(request, max);
+  return bytes && new TextDecoder().decode(bytes);
 }
 
 /* true se ainda cabe no limite do minuto. `limitador` é uma ligação "ratelimits" do wrangler.jsonc; `peso` conta como

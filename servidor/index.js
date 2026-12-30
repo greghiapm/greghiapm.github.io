@@ -1,12 +1,14 @@
 /* Worker do greghi.dev. Os arquivos do site saem direto da Cloudflare; aqui só chega o que não é arquivo:
-   o servidor da pizzaria, o contador de cliques e os endereços que não existem (que continuam respondendo 404). */
+   o servidor da pizzaria, as assinaturas, o contador de cliques e os endereços que não existem (que continuam respondendo 404). */
 import { pizzaria } from './pizzaria.js';
 import { clique } from './cliques.js';
+import { assinaturas, limpeza } from './assinaturas.js';
 import { proteger } from './comum.js';
 
 function rotaDaApi(pathname) {
   if (pathname === '/api/pizzaria' || pathname.startsWith('/api/pizzaria/')) return pizzaria;
   if (pathname === '/api/clique') return clique;
+  if (/^\/api\/(assinar|onboarding|webhooks)(\/|$)/.test(pathname)) return assinaturas;
   return null;
 }
 
@@ -20,4 +22,5 @@ export default {
       return proteger(new Response(null, { status: 500 }));
     }
   },
+  async scheduled(_, env) { await limpeza(env); },
 };

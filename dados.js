@@ -6,155 +6,186 @@
 const DADOS = {
   idioma: "pt-BR",
   // Textos fixos usados pelo gerar.mjs.
-  rotulos: { testar: "Testar modelo", pedir: "Peça um orçamento", similar: "Quero este modelo", ideal: "Ideal para", modeloNome: "Modelo", verTodos: "Ver todos os {total} modelos", telaCheia: "Abrir em tela cheia ↗", escolher: "Escolher meu modelo", falar: "Falar no WhatsApp", pedirZap: "Pedir orçamento no WhatsApp" },
+  rotulos: { testar: "Ver demo", usar: "Usar este modelo", modeloNome: "Modelo", plano: "Plano {plano}", verTodos: "Ver todos os {total} modelos", telaCheia: "Abrir em tela cheia ↗", assinar: "Escolher meu plano", nichos: "Ver modelos por nicho", falar: "Falar no WhatsApp" },
   nome: "Ana Paula Mourão Greghi", // rodapé e dados para o Google
-  cargo: "Desenvolvedora web", // só nos dados para o Google
-  chamada: "Transforme visitas em pedidos no seu WhatsApp",
-  // {total} é trocado pela quantidade de modelos à venda.
+  cargo: "Engenheira de software", // só nos dados para o Google
+  olho: "Assinatura de sites para pequenas e médias empresas",
+  chamada: "Seu site no ar em dias e atualizado todo mês.",
   resumo:
-    "Escolha entre {total} modelos que você pode testar agora, e eu adapto um deles ao seu negócio. Se preferir, crio o seu site do zero.",
-  selo: "Projeto único ou mensal, sempre com proposta por escrito", // linha curta abaixo dos botões da abertura
+    "Escolha um modelo, responda ao briefing e receba a prévia em 2 a 5 dias. Hospedagem, segurança e ajustes estão na assinatura.",
+  risco: "Cancele quando quiser • Sem fidelidade • Domínio no seu nome",
 
   // Mensagens que já vão escritas no WhatsApp. {modelo} e {nome} são trocados pelo "modelo" e pelo nome de cada projeto.
   mensagens: {
-    geral: "Olá, Ana Paula! Vi o seu site e quero conversar sobre um projeto.",
-    modelo: "Olá, Ana Paula! Quero este modelo para o meu negócio: {nome} ({modelo}). Pode me passar um orçamento?",
-    orcamento: "Olá, Ana Paula! Vi o seu site e quero um orçamento.",
-    diagnostico: "Olá, Ana Paula! Quero o diagnóstico gratuito do meu site. O endereço é: ",
+    geral: "Olá! Vi o greghi.dev e quero conversar sobre um site para a minha empresa.",
+    modelo: "Olá! Quero usar este modelo no meu negócio: {nome} ({modelo}).",
+    diagnostico: "Olá! Quero o diagnóstico gratuito do meu site. O endereço é: ",
   },
 
   // O que aparece no Google, nas respostas de IA e ao compartilhar o link.
   busca: {
     endereco: "https://greghi.dev/",
-    titulo: "Criação de sites e lojas virtuais: teste os modelos | greghi.dev",
+    titulo: "Assinatura de sites para pequenas e médias empresas | greghi.dev",
     descricao:
-      "Criação de sites, lojas virtuais, sites Wix e sistemas web para pequenos negócios. Teste os modelos funcionando e peça o seu pelo WhatsApp. Atendimento remoto.",
+      "Criação de sites por assinatura, com hospedagem, segurança e ajustes incluídos. Teste os modelos, escolha o plano e fale direto com quem faz. Atendimento remoto.",
     cidade: "Piraju",
     estado: "SP",
+    assuntos: ["Assinatura de sites", "Loja virtual e catálogo", "Cardápio digital e delivery", "Agendamento online", "Site para empresas e profissionais", "Sistema web sob medida"],
   },
 
-  // Tipos de site da loja: os botões que filtram os modelos. "modelos" usa o nome do projeto (antes do " · ");
-  // todo projeto com "modelo" precisa estar em um tipo, e em um só.
-  ofertas: {
-    titulo: "O que o seu site precisa resolver?",
-    intro: "Toque no que você precisa e veja só os modelos certos. Os negócios são fictícios, criados para você testar.",
-    para: "Para",
-    contagem: "Mostrando {n} de {total} modelos",
-    limpar: "Limpar filtro",
-
+  beneficios: {
+    titulo: "Feito para quem não tem tempo de lidar com TI",
     itens: [
-      {
-        titulo: "Vender pela internet",
-        icone: "sacola",
-        tipo: "Loja virtual e catálogo",
-        texto: "Seus produtos com foto, preço, carrinho e pagamento, em uma loja que você atualiza sem depender de programador.",
-        para: "moda, cosméticos, alimentos, artesanato, produtos por assinatura",
-        modelos: ["Grão Norte", "Novelo", "Restinga", "Guaraipo", "Caixa Certa", "Folha Alta", "Ateliê Cedro", "Prensa"],
-      },
-      {
-        titulo: "Receber pedidos prontos no WhatsApp",
-        icone: "conversa",
-        tipo: "Cardápio digital e delivery",
-        texto: "O cliente escolhe os itens, vê a taxa de entrega e envia o pedido completo. Você não precisa anotar nada.",
-        para: "restaurante, pizzaria, lanchonete, confeitaria, marmitaria",
-        modelos: ["Brasa & Massa"],
-      },
-      {
-        titulo: "Marcar horários e reservas",
-        icone: "calendario",
-        tipo: "Agendamento online",
-        texto: "O cliente vê os horários ou as datas livres, sabe o preço e faz o pedido a qualquer hora, sem esperar a sua resposta.",
-        para: "clínica, consultório, salão, barbearia, estúdio, aulas particulares, pousada",
-        modelos: ["Acolher", "Tez", "Prumo", "Pousada Remanso", "Lá 440"],
-      },
-      {
-        titulo: "Apresentar o seu trabalho",
-        icone: "vitrine",
-        tipo: "Site para empresas e profissionais",
-        texto: "Quem procura você entende o que faz, vê exemplos do seu serviço e chama no WhatsApp com um toque.",
-        para: "advocacia, contabilidade, arquitetura, construção, imobiliária, prestadores de serviço",
-        modelos: ["Morada Serra", "Queiroga & Amarante", "Vão Livre", "Jatobá Bar e Quintal", "Oficina Ladrilho", "Tribuna", "Micélio"],
-      },
-      {
-        titulo: "Divulgar um curso, um evento ou uma oferta",
-        icone: "megafone",
-        tipo: "Página de venda",
-        texto: "Uma página só, com o que a pessoa precisa saber para se inscrever, comprar o ingresso ou pedir um orçamento.",
-        para: "cursos, professores, festivais, lançamentos, energia solar",
-        modelos: ["Trilha Aquarela", "Telhado Claro", "Ponteio"],
-      },
-      {
-        titulo: "Tirar o atendimento do papel",
-        icone: "prancheta",
-        tipo: "Sistema web sob medida",
-        texto: "O cliente acompanha o serviço e aprova o orçamento pelo site, sem precisar ligar para saber se já ficou pronto.",
-        para: "assistência técnica, oficina, ateliê, escola, serviços com várias etapas",
-        modelos: ["Ponteiro"],
-      },
+      ["No ar em dias", "Um briefing de 5 minutos. Prévia em 2 a 5 dias. Publicação quando você aprovar."],
+      ["Manutenção e segurança inclusas", "Hospedagem, certificado e atualizações ficam comigo. Você não abre painel nenhum."],
+      ["O site muda com o seu negócio", "Mudou o preço, o horário ou a equipe? Peça pelo WhatsApp. O ajuste entra na mensalidade."],
+      ["Pensado para vender na sua cidade", "Botão de WhatsApp em todas as telas, região de atendimento clara e textos preparados para a busca do Google."],
     ],
-    outro: "Não achou o seu tipo de negócio? O seu site pode ser criado do zero. Me conte como você atende hoje.",
-    botao: "Contar pelo WhatsApp",
-    diagnostico: "Já tem um site? Mande o endereço e receba um diagnóstico gratuito, com o que eu melhoraria nele.",
-    botaoDiagnostico: "Pedir diagnóstico gratuito",
   },
 
-  comoFunciona: {
+  // Antes e depois. Regra: nenhum número sem prova. O de velocidade foi medido (ver "nota"); se os modelos mudarem, meça de novo.
+  // "prova": [nome do modelo, texto do link] ou null.
+  comparar: {
+    titulo: "O que muda no seu dia",
+    intro: "O que costuma travar e o que você passa a ter. Abra os modelos e confira.",
+    antes: "Antes",
+    depois: "Com a assinatura",
+    linhas: [
+      ["Velocidade", "O site demora no celular. Acima de 4 segundos, o Google já classifica a abertura como ruim.", "O modelo de advocacia mostra o conteúdo principal em 0,6 segundo, mesmo em 4G lento.*", ["Queiroga & Amarante", "Teste no seu celular"]],
+      ["Atualização", "Preço velho, horário errado e ninguém sabe a senha do painel.", "Você pede pelo WhatsApp e eu publico em até 2 dias úteis.", null],
+      ["Pedidos", "O cliente manda mensagem solta. Alguém pergunta endereço, soma e calcula o troco.", "O pedido chega no WhatsApp com itens, entrega e troco calculados.", ["Brasa & Massa", "Teste o delivery"]],
+      ["Catálogo", "O preço muda na planilha, e o site continua com o antigo.", "Você envia a planilha, confere o que mudou e publica.", ["Caixa Certa", "Teste o catálogo"]],
+      ["Agenda", "Marcar uma consulta leva várias mensagens de ida e volta.", "O paciente escolhe o horário no site e guarda na agenda dele.", ["Prumo", "Teste a clínica"]],
+      ["Domínio", "O endereço está no nome da agência antiga.", "O domínio fica no seu CPF ou CNPJ, mesmo se você cancelar.", null],
+    ],
+    nota: "* Medido em 30/12/2026, com celular simulado, 4G lento de 1,6 Mbps e primeira visita. Na mesma medição, pousada e energia solar levaram 0,8 s, delivery 1,9 s e a loja virtual 3,5 s. Fotos e recursos do seu site mudam esse tempo. Os modelos são demonstrações com negócios fictícios. Catálogo faz parte do Profissional. Agenda faz parte do Sob Medida.",
+    entregaTitulo: "O que você recebe na publicação",
+    entrega: ["Site publicado no seu domínio, com certificado de segurança", "Versão para celular, tablet e computador", "Botão de WhatsApp com mensagem pronta", "Textos escritos a partir do seu briefing", "Título e descrição de cada página para o Google", "Contagem de visitas e de cliques no WhatsApp"],
+  },
+
+  // Filtros da galeria. Cada modelo diz o seu "nicho" (vazio = aparece só em "Todos") e o "plano" que ele pede.
+  galeria: {
+    titulo: "Comece por um modelo que já funciona",
+    intro: "Abra, clique e teste. Os negócios são fictícios, criados para demonstração.",
+    todos: "Todos",
+    nichos: [
+      { id: "saude", nome: "Clínicas e Saúde" },
+      { id: "servicos", nome: "Serviços e Engenharia" },
+      { id: "escritorios", nome: "Escritórios" },
+      { id: "comercio", nome: "Comércio Local" },
+    ],
+    contagem: "Mostrando {n} de {total} modelos",
+    outro: "Não achou o seu nicho? O seu site também pode ser criado do zero.",
+    botao: "Contar o que eu preciso",
+    diagnostico: "Já tem um site? Mande o endereço e receba um diagnóstico gratuito.",
+    botaoDiagnostico: "Pedir diagnóstico",
+  },
+
+  // PREÇOS: em centavos (R$ 99,00 = 9900). "mensal" é o valor por mês; "anual" é o total cobrado uma vez por ano.
+  // Enquanto for null, a página diz "Peça um orçamento". A economia do anual é calculada sozinha.
+  // Depois de preencher: node gerar.mjs e npm run banco:planos (o valor cobrado sai do banco, nunca do navegador).
+  planos: {
+    titulo: "Três planos. O que entra e o que não entra.",
+    intro: "Sem taxa de adesão. O único custo por fora é o registro do domínio, pago por você direto ao Registro.br.",
+    mensal: "Mensal",
+    anual: "Anual",
+    economia: "economize {p}%",
+    economiaSemPreco: "com desconto",
+    periodo: "Forma de cobrança",
+    semPreco: "Peça um orçamento",
+    porMes: "por mês",
+    porAno: "por ano",
+    equivale: "equivale a {v} por mês",
+    selo: "Recomendado",
+    riscoMensal: "Cancele quando quiser, sem multa. Domínio no seu nome.",
+    riscoAnual: "Um pagamento por ano. Domínio no seu nome.",
+    mensagem: "Olá! Quero o plano {plano} ({periodo}). Pode me passar os detalhes?",
+    itens: [
+      { id: "essencial", nome: "Essencial", para: "Para ser encontrado e receber contatos.", mensal: null, anual: null, botao: "Assinar o Essencial", inclui: ["Site de uma página, com a sua marca", "Botão de WhatsApp em todas as telas", "Hospedagem, certificado e segurança", "Ajustes todo mês"] },
+      { id: "profissional", nome: "Profissional", para: "Para mostrar tudo e receber pedidos.", mensal: null, anual: null, destaque: true, botao: "Assinar o Profissional", inclui: ["Tudo do Essencial", "Várias páginas ou catálogo", "Pedido ou formulário que chega no WhatsApp", "Textos de cada página preparados para o Google"] },
+      { id: "sob-medida", nome: "Sob Medida", para: "Para vender ou atender pelo próprio site.", proposta: "Valor na proposta", risco: "Você só contrata depois de aprovar a proposta por escrito.", botao: "Pedir proposta", inclui: ["Tudo do Profissional", "Loja virtual, agenda ou área do cliente", "Ligação com o que você já usa, como planilha e Google Agenda", "Regras do seu atendimento"] },
+    ],
+    // Limites de cada plano, na ordem de "itens". Aparecem na página inicial e no resumo do checkout.
+    limitesTitulo: "Limites de cada plano",
+    limites: [
+      ["Páginas", "1 página", "Até 8 páginas", "Na proposta"],
+      ["Catálogo", "Não inclui", "Até 100 itens", "Na proposta"],
+      ["Prévia pronta", "2 a 5 dias", "2 a 5 dias", "Na proposta"],
+      ["Rodadas de revisão antes de publicar", "2", "2", "Na proposta"],
+      ["Ajustes por mês", "Até 2 pedidos", "Até 5 pedidos", "Na proposta"],
+      ["Prazo de cada ajuste", "2 dias úteis", "2 dias úteis", "Na proposta"],
+      ["Hospedagem e certificado", "Inclusos", "Inclusos", "Inclusos"],
+      ["Taxa de adesão", "Não tem", "Não tem", "Na proposta"],
+      ["Pagamento", "Pix ou cartão", "Pix ou cartão", "Na proposta"],
+    ],
+  },
+
+  // PROPOSTA: os limites acima, os prazos do antes e depois e os combinados abaixo viram compromisso com o cliente.
+  // Enquanto "confirmado" for false, a página mostra o selo "a confirmar" e a publicação é barrada (gerar-cabecalhos.mjs --conferir).
+  confirmado: false,
+  aConfirmar: "Proposta, a confirmar",
+  combinados: {
+    titulo: "O combinado, antes de você pagar",
+    colunas: [
+      ["Fica comigo", ["Montar, publicar e hospedar o site", "Escrever os textos a partir do seu briefing", "Certificado, atualizações e cópia de segurança", "Corrigir o que parar de funcionar, sem contar como ajuste"]],
+      ["Fica com você", ["Responder ao briefing", "Aprovar a prévia ou pedir as mudanças", "Registrar o domínio no seu nome, com a minha ajuda", "Avisar quando algo mudar no negócio"]],
+      ["Suporte", ["Pelo WhatsApp, de segunda a sexta, das 9h às 18h", "Site fora do ar: começo a resolver em até 4 horas úteis", "Ajuste do mês: publicado em até 2 dias úteis", "Página ou função nova: valor e prazo por escrito antes de começar"]],
+    ],
+    nota: "O prazo de 2 a 5 dias começa quando o briefing chega completo.",
+  },
+
+  processo: {
     titulo: "Da escolha ao site no ar",
     passos: [
-      ["Escolha", "Você testa os modelos e me diz pelo WhatsApp de qual gostou."],
-      ["Proposta", "Eu mando por escrito o que está incluído, o prazo e o valor."],
-      ["Ajustes", "Você acompanha o site em um link de teste e pede as mudanças."],
-      ["No ar", "O site é publicado depois da sua aprovação."],
+      ["5 minutos", "Escolha e briefing", "Você escolhe o plano e o modelo, paga e responde a poucas perguntas."],
+      ["2 a 5 dias", "Montagem e revisão", "Eu monto o site e mando a prévia em um link. Você tem duas rodadas de mudanças."],
+      ["Com a sua aprovação", "Publicação e rastreio", "O site vai para o seu domínio, já medindo visitas e cliques no WhatsApp."],
+      ["Todo mês", "Assinatura ativa", "O site segue no ar. Você pede os ajustes pelo WhatsApp."],
     ],
-    tituloInclui: "O que você recebe",
-    inclui: ["Site que funciona no celular", "Contato direto pelo WhatsApp", "Visual com a sua marca"],
   },
 
-  // Planos sem valor. O que varia de um site para outro (hospedagem, manutenção, prazo, cancelamento) fica na proposta.
-  planos: {
-    titulo: "Planos",
-    intro: "Escolha pelo tamanho do site. Você pode pagar por mês ou contratar como projeto único.",
-    botao: "Pedir orçamento",
-    mensagem: "Olá, Ana Paula! Tenho interesse no plano {plano} e quero um orçamento.",
-    itens: [
-      { nome: "Essencial", para: "Para se apresentar e receber contatos.", inclui: ["Uma página com o que o cliente precisa saber", "Botão de WhatsApp", "Visual com a sua marca"] },
-      { nome: "Profissional", para: "Para mostrar tudo o que você oferece.", inclui: ["Várias páginas ou catálogo", "Pedido ou formulário que chega no WhatsApp", "Textos preparados para a busca do Google"] },
-      { nome: "Sob medida", para: "Para vender ou atender pelo próprio site.", inclui: ["Loja virtual, agenda ou área do cliente", "Regras do seu atendimento", "Criado do zero, se nenhum modelo servir"] },
-    ],
-    nota: "Hospedagem, manutenção, prazo e cancelamento dependem do site. Tudo fica escrito na proposta, antes de você contratar.",
+  // "casos" aceita clientes reais, com autorização: { cliente, resultado, link, imagem }. Vazio = nada aparece.
+  atendimento: {
+    titulo: "Você fala com quem faz o site",
+    texto: "Quem responde no WhatsApp é a engenheira de software que projeta, escreve o código e publica. Não há vendedor, gerente de conta nem fila de chamado no meio.",
+    pontos: ["Um só contato, do briefing aos ajustes", "Código próprio, leve e feito para celular", "Tudo combinado por escrito"],
+    legenda: "Telas reais de modelos de demonstração. Os negócios são fictícios.",
+    provas: ["Tez", "Vão Livre", "Pousada Remanso"],
+    tituloCasos: "Clientes e resultados",
+    verCaso: "Ver o site",
+    casos: [],
   },
 
   duvidas: {
     titulo: "Dúvidas comuns",
     itens: [
-      ["Quanto custa?", "Depende do que o site precisa fazer. Uma página de apresentação dá menos trabalho do que uma loja com pagamento ou uma agenda com painel. Você me conta o que precisa e recebe a proposta por escrito, com o que está incluído, o prazo e o valor."],
-      ["O meu site fica igual ao modelo?", "Não. O modelo é o ponto de partida, e o site também pode ser criado do zero. No seu site entram a sua marca, as suas fotos, os seus produtos e as regras do seu atendimento."],
-      ["Hospedagem e manutenção estão incluídas?", "Depende do site. A proposta diz o que está incluído, o que é cobrado à parte e como funcionam os ajustes depois da publicação."],
-      ["Em quanto tempo o site fica pronto?", "Depende do tamanho do site e do material que você já tem. O prazo vai escrito na proposta."],
-      ["Posso cancelar o plano mensal?", "As condições de cancelamento dependem do site e ficam na proposta, para você ler antes de contratar."],
-      ["E se eu não gostar de nenhum modelo?", "Eu crio o seu site do zero. Você me conta como atende hoje, mostra sites de que gosta e aprova o resultado em um link de teste antes de ele ir ao ar."],
-      ["Preciso ter textos e fotos prontos?", "Não. Começamos com o que você tiver, e eu digo o que falta para o site ficar completo."],
-      ["O site funciona no celular?", "Sim. Você pode abrir os modelos no celular agora, e o seu site é feito para funcionar nele também."],
-      ["Wix ou site feito em código?", "O Wix ajuda quem quer mudar textos e fotos em um painel visual. O site em código dá mais liberdade para funções próprias. Eu trabalho com os dois e digo qual combina com o seu caso."],
+      ["O domínio fica no nome de quem?", "No seu. O domínio é registrado no seu CPF ou CNPJ e continua seu, mesmo que você cancele a assinatura."],
+      ["Posso cancelar quando quiser?", "Sim. O plano mensal não tem fidelidade nem multa: você avisa pelo WhatsApp e não há nova cobrança. O site fica no ar até o fim do período já pago."],
+      ["O que entra nos ajustes mensais?", "Trocas do dia a dia: textos, fotos, preços, horários, equipe e avisos. São até 2 pedidos por mês no Essencial e até 5 no Profissional. Página nova, função nova ou mudança completa de visual têm valor à parte, combinado antes de começar."],
+      ["Existe alguma taxa escondida?", "Não. Não há taxa de adesão nem multa para cancelar o plano mensal. O único custo por fora é o registro do domínio, que você paga direto ao Registro.br."],
+      ["Preciso ter textos e fotos prontos?", "Não. Você conta o que faz no briefing, e eu escrevo os textos a partir disso. Fotos suas ajudam muito; sem elas, uso imagens de banco até você ter as suas."],
+      ["O site é rápido no celular? Serve para anúncios?", "Sim. As páginas são leves e feitas primeiro para o celular, que é onde o clique do anúncio costuma cair. O site também conta os cliques no WhatsApp, para você saber se o anúncio trouxe contato."],
+      ["O meu site fica igual ao modelo?", "Não. O modelo é o ponto de partida. Entram a sua marca, as suas fotos, os seus serviços e as regras do seu atendimento."],
+      ["E se eu precisar de loja, agenda ou integração?", "Esse é o plano Sob Medida. Você me conta o que precisa e recebe a proposta por escrito, com prazo e valor."],
     ],
   },
 
   rodape: { negocios: "Sites por negócio", servicos: "Serviços", contato: "Contato" },
 
   pedido: {
-    titulo: "Seu próximo site começa com uma boa escolha",
-    texto: "Diga qual modelo você testou e o que mudaria nele. O atendimento é com Ana Paula Greghi, de forma remota.",
+    titulo: "Escolha hoje. Veja a prévia em 2 a 5 dias.",
+    texto: "O site só vai ao ar depois que você aprovar.",
   },
 
-  // "modelo" é o nome à venda no card e no pedido pelo WhatsApp; projeto sem "modelo" não aparece na loja.
+  // "modelo" é o nome à venda no card; projeto sem "modelo" não aparece na loja.
   // "vitrine" põe o modelo nas abas da abertura. Os 9 primeiros aparecem antes de "Ver todos".
   projetos: [
     {
       titulo: "Grão Norte · E-commerce completo com clube de assinatura",
       modelo: "loja virtual com assinatura",
-      ideal: "cafeterias, clubes de assinatura e produtos de reposição",
-      descricao:
-        "Venda pela internet e receba todo mês de quem assina. Loja de cafés fictícia.",
+      nicho: "comercio",
+      plano: "sob-medida",
+      descricao: "Venda pela internet e receba todo mês de quem assina.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "Hash routing"],
       demo: "projetos/cafe/index.html",
       vitrine: "Loja virtual",
@@ -164,9 +195,9 @@ const DADOS = {
     {
       titulo: "Morada Serra · Site de imobiliária",
       modelo: "site de imobiliária",
-      ideal: "imobiliárias e corretores",
-      descricao:
-        "O cliente acha o imóvel pelo mapa e pelos filtros, simula o financiamento e marca a visita. Imobiliária fictícia.",
+      nicho: "escritorios",
+      plano: "profissional",
+      descricao: "O cliente acha o imóvel no mapa e já marca a visita.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG"],
       demo: "projetos/morada-serra/index.html",
       vitrine: "Imobiliária",
@@ -176,9 +207,9 @@ const DADOS = {
     {
       titulo: "Brasa & Massa · Cardápio digital e delivery",
       modelo: "cardápio digital com delivery",
-      ideal: "pizzarias, lanchonetes e marmitarias",
-      descricao:
-        "Receba o pedido pronto no WhatsApp, com taxa de entrega e troco calculados, sem anotar item por item. Pizzaria fictícia.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "O pedido chega pronto no WhatsApp, com entrega e troco calculados.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
       demo: "projetos/delivery/index.html",
       vitrine: "Pizzaria",
@@ -188,9 +219,9 @@ const DADOS = {
     {
       titulo: "Acolher · Clínica com agendamento online",
       modelo: "site de clínica com agendamento",
-      ideal: "clínicas de psicologia, fisioterapia e estética",
-      descricao:
-        "O paciente marca o horário sozinho e dois não caem na mesma vaga. No topo do modelo você troca a área: psicologia, fisioterapia ou estética. Clínica fictícia.",
+      nicho: "saude",
+      plano: "sob-medida",
+      descricao: "O paciente marca a consulta sozinho, sem esperar a sua resposta.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
       demo: "https://greghiapm.github.io/clinica-psicologia/",
       codigo: "https://github.com/greghiapm/clinica-psicologia",
@@ -204,9 +235,9 @@ const DADOS = {
     {
       titulo: "Tez · Clínica de estética",
       modelo: "site de clínica de estética",
-      ideal: "clínicas de estética, salões e estúdios de beleza",
-      descricao:
-        "A cliente junta os tratamentos, vê o tempo e o valor da visita e marca um horário em que tudo cabe. O lembrete do WhatsApp já sai com o preparo. Clínica fictícia.",
+      nicho: "saude",
+      plano: "sob-medida",
+      descricao: "A cliente junta os tratamentos e marca uma visita em que tudo cabe.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Google Agenda", "WhatsApp"],
       demo: "projetos/estetica/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/estetica",
@@ -215,9 +246,9 @@ const DADOS = {
     {
       titulo: "Prumo · Clínica de fisioterapia",
       modelo: "site de clínica de fisioterapia",
-      ideal: "fisioterapeutas, estúdios de pilates e atendimentos em série",
-      descricao:
-        "O paciente diz onde dói e marca a avaliação ou a série inteira de sessões. O site pula feriados e avisa quando um horário está ocupado. Clínica fictícia.",
+      nicho: "saude",
+      plano: "sob-medida",
+      descricao: "O paciente marca a série inteira de sessões de uma vez.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Google Agenda", "WhatsApp"],
       demo: "projetos/fisioterapia/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/fisioterapia",
@@ -226,9 +257,9 @@ const DADOS = {
     {
       titulo: "Trilha Aquarela · Landing page de curso e área de membros",
       modelo: "página de curso com área de alunos",
-      ideal: "professores e cursos online",
-      descricao:
-        "Uma página para vender o seu curso e uma área para o aluno assistir, acompanhar o progresso e emitir o certificado. Curso e pagamento de demonstração.",
+      nicho: "servicos",
+      plano: "sob-medida",
+      descricao: "Uma página para vender o curso e uma área para o aluno assistir.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "PDF"],
       demo: "projetos/curso/index.html",
       vitrine: "Curso online",
@@ -238,9 +269,9 @@ const DADOS = {
     {
       titulo: "Telhado Claro · Landing page de energia solar",
       modelo: "página de captação de clientes",
-      ideal: "energia solar e serviços com orçamento sob consulta",
-      descricao:
-        "O visitante faz a conta com os próprios números e já deixa o contato. Empresa de energia solar fictícia.",
+      nicho: "servicos",
+      plano: "essencial",
+      descricao: "O visitante calcula a economia e já deixa o contato.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
@@ -249,9 +280,9 @@ const DADOS = {
     {
       titulo: "Vão Livre · Site de escritório de arquitetura",
       modelo: "site de escritório de arquitetura",
-      ideal: "arquitetos, designers e construtoras",
-      descricao:
-        "Os projetos aparecem com o pedido do cliente e o que foi feito, e quem visita monta o pedido de orçamento para o WhatsApp. Escritório fictício.",
+      nicho: "escritorios",
+      plano: "profissional",
+      descricao: "Quem visita vê os projetos e envia o pedido de orçamento pronto.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
       demo: "projetos/arquitetura/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/arquitetura",
@@ -260,9 +291,9 @@ const DADOS = {
     {
       titulo: "Queiroga & Amarante · Site de escritório de advocacia",
       modelo: "site de escritório de advocacia",
-      ideal: "advogados e contadores",
-      descricao:
-        "O cliente chega à primeira conversa sabendo quais documentos levar e já com dia e horário escolhidos. Escritório fictício.",
+      nicho: "escritorios",
+      plano: "profissional",
+      descricao: "O cliente chega à conversa com dia marcado e os documentos certos.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Content Security Policy"],
       demo: "projetos/advocacia/index.html",
       vitrine: "Advocacia",
@@ -272,9 +303,9 @@ const DADOS = {
     {
       titulo: "Pousada Remanso · Diárias e pedido de reserva",
       modelo: "site de pousada com pedido de reserva",
-      ideal: "pousadas, chalés e casas de temporada",
-      descricao:
-        "O hóspede vê as datas livres, sabe quanto vai pagar e manda o pedido de reserva pronto no WhatsApp. Pousada fictícia.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "O hóspede vê as datas livres e envia o pedido de reserva com o valor.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
       demo: "projetos/pousada/index.html",
       vitrine: "Pousada",
@@ -284,9 +315,9 @@ const DADOS = {
     {
       titulo: "Jatobá Bar e Quintal · Agenda da semana",
       modelo: "agenda da semana para bar",
-      ideal: "bares, casas de show e centros culturais",
-      descricao:
-        "Quem abre o site vê o que tem hoje. Você muda a programação pelo celular. Bar fictício.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "Quem abre o site vê o que tem hoje, e você atualiza pelo celular.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Content Security Policy"],
       demo: "projetos/agenda/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/agenda",
@@ -312,9 +343,9 @@ const DADOS = {
     {
       titulo: "Restinga · Loja virtual em WooCommerce",
       modelo: "loja virtual em WooCommerce",
-      ideal: "lojas de roupas e acessórios",
-      descricao:
-        "Loja de roupas em WordPress, que você atualiza sem depender de programador: filtros por cor e tamanho, entrega pelo CEP e desconto no Pix. Loja fictícia, com pagamentos simulados.",
+      nicho: "comercio",
+      plano: "sob-medida",
+      descricao: "Loja de roupas com filtro por cor e tamanho e desconto no Pix.",
       tecnologias: ["WordPress", "WooCommerce", "PHP", "JavaScript", "CSS"],
       demo: "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/greghiapm/loja-restinga/main/blueprint.json",
       codigo: "https://github.com/greghiapm/loja-restinga",
@@ -324,9 +355,9 @@ const DADOS = {
     {
       titulo: "Tribuna · Busca de palestrantes em Wix",
       modelo: "site de agência com busca",
-      ideal: "agências de talentos, palestrantes e eventos",
-      descricao:
-        "O cliente descreve o evento e recebe os nomes que mais combinam, com lista para compartilhar. O conteúdo é editado no Wix. Agência de palestrantes fictícia.",
+      nicho: "escritorios",
+      plano: "sob-medida",
+      descricao: "O cliente descreve o evento e recebe os nomes que mais combinam.",
       tecnologias: ["Wix Headless", "Wix CMS", "JavaScript", "HTML", "CSS"],
       demo: "https://headless-kthfjzqcqji-greghiapm-1409.wix-site-host.com",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tribuna",
@@ -335,9 +366,9 @@ const DADOS = {
     {
       titulo: "Caixa Certa · Catálogo B2B com planilha",
       modelo: "catálogo de produtos",
-      ideal: "indústrias, atacados e distribuidoras",
-      descricao:
-        "O cliente informa a medida, encontra o produto certo e monta o orçamento sozinho. Empresa de embalagens fictícia.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "O cliente acha o produto pela medida e monta o orçamento sozinho.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
       demo: "projetos/embalagens/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/embalagens",
@@ -354,9 +385,9 @@ const DADOS = {
     {
       titulo: "Folha Alta · Quiz de plantas",
       modelo: "site com teste de recomendação",
-      ideal: "lojas em que o cliente chega em dúvida",
-      descricao:
-        "Um teste de quatro perguntas indica o produto certo para quem não sabe o que escolher. Loja de plantas fictícia.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "Quatro perguntas indicam o produto certo para quem está em dúvida.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/plantas/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/plantas",
@@ -365,9 +396,9 @@ const DADOS = {
     {
       titulo: "Novelo · E-commerce de fios",
       modelo: "loja virtual",
-      ideal: "lojas de artesanato, tecidos e materiais",
-      descricao:
-        "Loja completa, da busca à confirmação do pedido, com uma calculadora que diz quanto comprar para cada projeto. Loja de fios fictícia.",
+      nicho: "comercio",
+      plano: "sob-medida",
+      descricao: "Da busca ao pedido, com uma calculadora que diz quanto comprar.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "<dialog>", "SVG"],
       demo: "projetos/loja/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/loja",
@@ -376,9 +407,9 @@ const DADOS = {
     {
       titulo: "Oficina Ladrilho · Galeria de antes e depois",
       modelo: "site com galeria de antes e depois",
-      ideal: "reformas, restauro, estética automotiva e paisagismo",
-      descricao:
-        "Mostre o resultado do seu serviço: o visitante arrasta a imagem e compara o antes e o depois de cada obra. Oficina de restauro fictícia.",
+      nicho: "servicos",
+      plano: "essencial",
+      descricao: "O antes e depois de cada obra mostra a qualidade do seu serviço.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "clip-path"],
       demo: "projetos/ladrilho/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/ladrilho",
@@ -387,9 +418,9 @@ const DADOS = {
     {
       titulo: "Ateliê Cedro · Configurador de violão",
       modelo: "site com produto sob medida",
-      ideal: "marcenarias, ateliês e produtos feitos sob encomenda",
-      descricao:
-        "O cliente monta o produto do jeito dele e vê o desenho, o preço e o prazo mudarem na hora. Ateliê de violões fictício.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "O cliente monta o produto e vê o preço e o prazo na hora.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/luthier/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/luthier",
@@ -398,9 +429,9 @@ const DADOS = {
     {
       titulo: "Prensa · Personalizador de impressão",
       modelo: "site para produtos personalizados",
-      ideal: "gráficas, papelarias e brindes personalizados",
-      descricao:
-        "O cliente digita o texto, vê como a peça fica e já sai com o orçamento pela quantidade. Oficina de impressão fictícia.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "O cliente vê a peça pronta e sai com o orçamento pela quantidade.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Container queries"],
       demo: "projetos/tipografia/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tipografia",
@@ -409,9 +440,9 @@ const DADOS = {
     {
       titulo: "Guaraipo · Loja de mel nativo",
       modelo: "loja virtual de produtos artesanais",
-      ideal: "produtores rurais, artesãos e pequenas marcas",
-      descricao:
-        "Vitrine para poucos produtos com história: cada um tem o seu perfil, e o cliente monta a sacola na mesma página. Produtor de mel fictício.",
+      nicho: "comercio",
+      plano: "sob-medida",
+      descricao: "Poucos produtos, cada um com a sua história, na mesma sacola.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "<dialog>"],
       demo: "projetos/meliponario/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/meliponario",
@@ -420,9 +451,9 @@ const DADOS = {
     {
       titulo: "Lá 440 · Agendamento de afinador",
       modelo: "site com agendamento",
-      ideal: "técnicos e profissionais que atendem em domicílio",
-      descricao:
-        "O cliente escolhe o dia e o horário livres e já vê o preço com o deslocamento até a casa dele. Afinador de pianos fictício.",
+      nicho: "servicos",
+      plano: "sob-medida",
+      descricao: "O cliente escolhe o horário e já vê o preço com o deslocamento.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Audio API"],
       demo: "projetos/piano/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/piano",
@@ -431,9 +462,9 @@ const DADOS = {
     {
       titulo: "Micélio · Revista de cultivo",
       modelo: "blog ou revista online",
-      ideal: "blogs, revistas e marcas que publicam conteúdo",
-      descricao:
-        "Organize seus artigos para o leitor achar o assunto, guardar para depois e voltar. Revista fictícia.",
+      nicho: "",
+      plano: "profissional",
+      descricao: "Seus artigos organizados para o leitor achar o assunto e voltar.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Hash routing"],
       demo: "projetos/cogumelos/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/cogumelos",
@@ -442,9 +473,9 @@ const DADOS = {
     {
       titulo: "Ponteio · Site de festival",
       modelo: "site de evento",
-      ideal: "festivais, shows e eventos com programação",
-      descricao:
-        "Programação por palco, agenda pessoal que avisa quando dois shows batem e venda de ingressos na mesma página. Festival fictício, com venda simulada.",
+      nicho: "",
+      plano: "profissional",
+      descricao: "Programação e ingressos na mesma página.",
       tecnologias: ["HTML", "CSS Grid", "JavaScript", "localStorage", "SVG"],
       demo: "projetos/festival/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/festival",
@@ -453,9 +484,9 @@ const DADOS = {
     {
       titulo: "Ponteiro · Área do cliente",
       modelo: "área do cliente para assistência técnica",
-      ideal: "assistências técnicas, oficinas e consertos",
-      descricao:
-        "O cliente acompanha o conserto pelo código e aprova o orçamento item a item, sem precisar ligar. Relojoaria fictícia.",
+      nicho: "servicos",
+      plano: "sob-medida",
+      descricao: "O cliente acompanha o conserto e aprova o orçamento sem ligar.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/relojoaria/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/relojoaria",

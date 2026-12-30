@@ -6,139 +6,165 @@
 
 const DADOS = {
   idioma: "en",
-  rotulos: { testar: "Try the model", pedir: "Get a quote", similar: "I want this model", ideal: "Great for", modeloNome: "Model", verTodos: "See all {total} models", telaCheia: "Open full screen ↗", escolher: "Choose my model", falar: "Chat on WhatsApp", pedirZap: "Get a quote on WhatsApp" },
+  rotulos: { testar: "View demo", usar: "Use this model", modeloNome: "Model", plano: "{plano} plan", verTodos: "See all {total} models", telaCheia: "Open full screen ↗", assinar: "Choose my plan", nichos: "Browse models by industry", falar: "Chat on WhatsApp" },
   nome: "Ana Paula Mourão Greghi",
-  cargo: "Web developer",
-  chamada: "Turn website visits into customer requests",
+  cargo: "Software engineer",
+  olho: "Website subscriptions for small and medium businesses",
+  chamada: "Your website live in days and updated every month.",
   resumo:
-    "Choose from {total} models you can try right now, and I adapt one to your business. If you prefer, I build your site from scratch. Most demos are in Portuguese.",
-  selo: "One-off or monthly, always with a written proposal",
+    "Pick a model, answer the briefing and get a preview in 2 to 5 days. Hosting, security and changes are part of the subscription. Most demos are in Portuguese.",
+  risco: "Cancel anytime • No lock-in • Domain in your name",
 
   mensagens: {
-    geral: "Hi, Ana Paula! I saw your website and would like to talk about a project.",
-    modelo: "Hi, Ana Paula! I want this model for my business: {nome} ({modelo}). Could you send me a quote?",
-    orcamento: "Hi, Ana Paula! I saw your website and would like a quote.",
-    diagnostico: "Hi, Ana Paula! I would like the free review of my website. The address is: ",
+    geral: "Hi! I saw greghi.dev and would like to talk about a website for my business.",
+    modelo: "Hi! I want to use this model for my business: {nome} ({modelo}).",
+    diagnostico: "Hi! I would like the free review of my website. The address is: ",
   },
 
   busca: {
     endereco: "https://greghi.dev/en/",
-    titulo: "Websites and online stores: try the models | greghi.dev",
+    titulo: "Website subscriptions for small businesses | greghi.dev",
     descricao:
-      "Websites, online stores, digital menus, booking and web systems for small businesses. Try the live models and ask for yours on WhatsApp. Remote work.",
+      "Websites by subscription, with hosting, security and changes included. Try the live models, choose a plan and talk directly to the engineer. Remote work.",
     cidade: "Piraju",
     estado: "SP",
+    assuntos: ["Website subscriptions", "Online stores and catalogs", "Digital menus and delivery", "Online booking", "Business websites", "Custom web systems"],
   },
 
-  // Site types: the buttons that filter the models. "modelos" uses the project name (before " · ").
-  ofertas: {
-    titulo: "What does your website need to do?",
-    intro: "Tap what you need to see only the right models. The businesses are fictional, made for you to try.",
-    para: "For",
-    contagem: "Showing {n} of {total} models",
-    limpar: "Clear filter",
-
+  beneficios: {
+    titulo: "Made for people with no time for IT",
     itens: [
-      {
-        titulo: "Sell online",
-        icone: "sacola",
-        tipo: "Online store and catalog",
-        texto: "Your products with photos, prices, cart and payment, in a store you can update without a developer.",
-        para: "fashion, cosmetics, food, crafts, subscription products",
-        modelos: ["Grão Norte", "Novelo", "Restinga", "Guaraipo", "Caixa Certa", "Folha Alta", "Ateliê Cedro", "Prensa"],
-      },
-      {
-        titulo: "Get complete orders on WhatsApp",
-        icone: "conversa",
-        tipo: "Digital menu and delivery",
-        texto: "Customers pick their items, see the delivery fee and send the full order. You don't have to write anything down.",
-        para: "restaurants, pizzerias, snack bars, bakeries, meal prep",
-        modelos: ["Brasa & Massa"],
-      },
-      {
-        titulo: "Take bookings and reservations",
-        icone: "calendario",
-        tipo: "Online booking",
-        texto: "Customers see the open times or dates, know the price and send their request at any hour, without waiting for your reply.",
-        para: "clinics, hair salons, barbershops, studios, private lessons, inns",
-        modelos: ["Acolher", "Tez", "Prumo", "Pousada Remanso", "Lá 440"],
-      },
-      {
-        titulo: "Show your work",
-        icone: "vitrine",
-        tipo: "Business and professional websites",
-        texto: "People looking for you understand what you do, see examples of your work and message you on WhatsApp with one tap.",
-        para: "law, accounting, architecture, construction, real estate, service providers",
-        modelos: ["Morada Serra", "Queiroga & Amarante", "Vão Livre", "Jatobá Bar e Quintal", "Oficina Ladrilho", "Tribuna", "Micélio"],
-      },
-      {
-        titulo: "Promote a course, an event or an offer",
-        icone: "megafone",
-        tipo: "Landing page",
-        texto: "A single page with what people need to know to sign up, buy a ticket or ask for a quote.",
-        para: "courses, teachers, festivals, launches, solar energy",
-        modelos: ["Trilha Aquarela", "Telhado Claro", "Ponteio"],
-      },
-      {
-        titulo: "Get customer service off paper",
-        icone: "prancheta",
-        tipo: "Custom web system",
-        texto: "Customers follow the job and approve the quote on the website, without calling to ask if it is ready.",
-        para: "repair shops, workshops, studios, schools, multi-step services",
-        modelos: ["Ponteiro"],
-      },
+      ["Live in days", "A 5-minute briefing. A preview in 2 to 5 days. Launch when you approve."],
+      ["Maintenance and security included", "Hosting, certificate and updates are on me. You never open a control panel."],
+      ["The site changes with your business", "New price, new hours, new team? Ask on WhatsApp, and the change is part of the monthly fee."],
+      ["Built to sell in your area", "A WhatsApp button always at hand, a clear service area and text prepared for Google search."],
     ],
-    outro: "Can't find your type of business? Your site can be built from scratch. Tell me how your business works today.",
-    botao: "Tell me on WhatsApp",
-    diagnostico: "Already have a website? Send me the address and get a free review of what I would improve.",
+  },
+
+  comparar: {
+    titulo: "What changes in your day",
+    intro: "What usually gets in the way and what you get instead. Open the models and check.",
+    antes: "Before",
+    depois: "With the subscription",
+    linhas: [
+      ["Speed", "The site is slow on phones. Above 4 seconds, Google already rates the loading as poor.", "The law firm model shows its main content in 0.6 seconds, even on slow 4G.*", ["Queiroga & Amarante", "Try it on your phone"]],
+      ["Updates", "Old prices, wrong hours and nobody knows the panel password.", "You ask on WhatsApp and I publish within 2 business days.", null],
+      ["Orders", "The customer sends loose messages. Someone asks for the address, adds up and works out the change.", "The order reaches WhatsApp with items, delivery and change already worked out.", ["Brasa & Massa", "Try the delivery menu"]],
+      ["Catalog", "The price changes in the spreadsheet and the site keeps the old one.", "You upload the spreadsheet, check what changed and publish.", ["Caixa Certa", "Try the catalog"]],
+      ["Booking", "Booking an appointment takes several messages back and forth.", "The patient picks a time on the site and saves it to their calendar.", ["Prumo", "Try the clinic"]],
+      ["Domain", "The address is registered to the old agency.", "The domain is in your name, even if you cancel.", null],
+    ],
+    nota: "* Measured on 30 Dec 2026 with a simulated phone, slow 4G at 1.6 Mbps and a first visit. In the same test, the guesthouse and solar energy models took 0.8 s, delivery 1.9 s and the online store 3.5 s. Photos and features on your site change this time. The models are demonstrations with fictional businesses. The catalog is part of Professional. Booking is part of Custom.",
+    entregaTitulo: "What you get at launch",
+    entrega: ["Site live on your domain, with a security certificate", "Phone, tablet and desktop versions", "WhatsApp button with a ready message", "Text written from your briefing", "Title and description of each page for Google", "Count of visits and WhatsApp clicks"],
+  },
+
+  galeria: {
+    titulo: "Start from a model that already works",
+    intro: "Open, click and try. The businesses are fictional, made for demonstration.",
+    todos: "All",
+    nichos: [
+      { id: "saude", nome: "Clinics and Health" },
+      { id: "servicos", nome: "Services and Engineering" },
+      { id: "escritorios", nome: "Offices" },
+      { id: "comercio", nome: "Local Business" },
+    ],
+    contagem: "Showing {n} of {total} models",
+    outro: "Can't find your industry? Your site can also be built from scratch.",
+    botao: "Tell me what you need",
+    diagnostico: "Already have a website? Send me the address and get a free review.",
     botaoDiagnostico: "Get a free review",
   },
 
-  comoFunciona: {
-    titulo: "From choosing to going live",
-    passos: [
-      ["Choose", "You try the models and tell me on WhatsApp which one you liked."],
-      ["Proposal", "I send you in writing what is included, the timeline and the price."],
-      ["Changes", "You follow the site on a test link and ask for changes."],
-      ["Live", "The site is published after you approve it."],
+  // Prices come from ../dados.js (one place only).
+  planos: {
+    titulo: "Three plans. What is in and what is not.",
+    intro: "No setup fee. The only extra cost is the domain registration, which you pay directly to the registrar.",
+    mensal: "Monthly",
+    anual: "Yearly",
+    economia: "save {p}%",
+    economiaSemPreco: "discounted",
+    periodo: "Billing",
+    semPreco: "Get a quote",
+    porMes: "per month",
+    porAno: "per year",
+    equivale: "equals {v} per month",
+    selo: "Recommended",
+    riscoMensal: "Cancel anytime, no fee. Domain in your name.",
+    riscoAnual: "One payment a year. Domain in your name.",
+    mensagem: "Hi! I want the {plano} plan ({periodo}). Could you send me the details?",
+    itens: [
+      { id: "essencial", nome: "Essential", para: "To be found and get contacts.", botao: "Subscribe to Essential", inclui: ["One-page site with your brand", "WhatsApp button on every screen", "Hosting, certificate and security", "Changes every month"] },
+      { id: "profissional", nome: "Professional", para: "To show everything and receive orders.", destaque: true, botao: "Subscribe to Professional", inclui: ["Everything in Essential", "Several pages or a catalog", "Orders or forms that reach you on WhatsApp", "Text prepared for Google search"] },
+      { id: "sob-medida", nome: "Custom", para: "To sell or serve customers on the site itself.", proposta: "Price in the proposal", risco: "You only commit after approving the written proposal.", botao: "Ask for a proposal", inclui: ["Everything in Professional", "Online store, booking or customer area", "Links to what you already use, such as spreadsheets and Google Calendar", "The rules of your business"] },
     ],
-    tituloInclui: "What you get",
-    inclui: ["A site that works on phones", "Direct contact via WhatsApp", "A look that fits your brand"],
+    limitesTitulo: "Limits of each plan",
+    limites: [
+      ["Pages", "1 page", "Up to 8 pages", "In the proposal"],
+      ["Catalog", "Not included", "Up to 100 items", "In the proposal"],
+      ["Preview ready", "2 to 5 days", "2 to 5 days", "In the proposal"],
+      ["Review rounds before launch", "2", "2", "In the proposal"],
+      ["Changes per month", "Up to 2 requests", "Up to 5 requests", "In the proposal"],
+      ["Time for each change", "2 business days", "2 business days", "In the proposal"],
+      ["Hosting and certificate", "Included", "Included", "Included"],
+      ["Setup fee", "None", "None", "In the proposal"],
+      ["Payment", "Pix or card", "Pix or card", "In the proposal"],
+    ],
   },
 
-  planos: {
-    titulo: "Plans",
-    intro: "Choose by the size of the site. You can pay monthly or hire it as a one-off project.",
-    botao: "Get a quote",
-    mensagem: "Hi, Ana Paula! I am interested in the {plano} plan and would like a quote.",
-    itens: [
-      { nome: "Essential", para: "To introduce your business and get contacts.", inclui: ["One page with what customers need to know", "WhatsApp button", "A look that fits your brand"] },
-      { nome: "Professional", para: "To show everything you offer.", inclui: ["Several pages or a catalog", "Requests or forms that reach you on WhatsApp", "Text prepared for Google search"] },
-      { nome: "Custom", para: "To sell or serve customers on the site itself.", inclui: ["Online store, booking or customer area", "The rules of your business", "Built from scratch if no model fits"] },
+  // See ../dados.js: the site is not published while this is false.
+  confirmado: false,
+  aConfirmar: "Proposal, to be confirmed",
+  combinados: {
+    titulo: "The agreement, before you pay",
+    colunas: [
+      ["My part", ["Build, launch and host the site", "Write the text from your briefing", "Certificate, updates and backup", "Fix anything that stops working, not counted as a change"]],
+      ["Your part", ["Answer the briefing", "Approve the preview or ask for changes", "Register the domain in your name, with my help", "Tell me when something changes in the business"]],
+      ["Support", ["On WhatsApp, Monday to Friday, 9am to 6pm (Brasília time)", "Site down: I start working on it within 4 business hours", "Monthly change: published within 2 business days", "New page or feature: price and timeline in writing first"]],
     ],
-    nota: "Hosting, maintenance, timeline and cancellation depend on the site. Everything is written in the proposal before you commit.",
+    nota: "The 2 to 5 days start when the complete briefing arrives.",
+  },
+
+  processo: {
+    titulo: "From choosing to going live",
+    passos: [
+      ["5 minutes", "Choice and briefing", "You choose the plan and the model, pay and answer a few questions."],
+      ["2 to 5 days", "Build and review", "I build the site and send a preview link. You get two rounds of changes."],
+      ["When you approve", "Launch and tracking", "The site goes to your domain, already counting visits and WhatsApp clicks."],
+      ["Every month", "Active subscription", "The site stays live. You ask for changes on WhatsApp."],
+    ],
+  },
+
+  atendimento: {
+    titulo: "You talk to the person who builds the site",
+    texto: "The one answering on WhatsApp is the software engineer who designs, codes and launches it. No salesperson, account manager or ticket queue in between.",
+    pontos: ["One contact, from briefing to changes", "Own code, light and made for phones", "Everything agreed in writing"],
+    legenda: "Real screens of demonstration models. The businesses are fictional.",
+    provas: ["Tez", "Vão Livre", "Pousada Remanso"],
+    tituloCasos: "Clients and results",
+    verCaso: "See the site",
+    casos: [],
   },
 
   duvidas: {
     titulo: "Common questions",
     itens: [
-      ["How much does it cost?", "It depends on what the site needs to do. A presentation page takes less work than a store with payments or a booking system with a dashboard. You tell me what you need and get a written proposal with what is included, the timeline and the price."],
-      ["Will my site look exactly like the model?", "No. The model is the starting point, and your site can also be built from scratch. Your site gets your brand, your photos, your products and the way you serve your customers."],
-      ["Are hosting and maintenance included?", "It depends on the site. The proposal says what is included, what is charged separately and how changes work after launch."],
-      ["How long does it take?", "It depends on the size of the site and the material you already have. The timeline is written in the proposal."],
-      ["Can I cancel the monthly plan?", "Cancellation terms depend on the site and are written in the proposal, for you to read before you commit."],
-      ["What if I don't like any of the models?", "I build your site from scratch. You tell me how your business works, show me sites you like and approve the result on a test link before it goes live."],
-      ["Do I need to have text and photos ready?", "No. We start with what you have, and I tell you what is missing to complete the site."],
-      ["Does the site work on phones?", "Yes. You can open the models on your phone right now, and your site is built to work there too."],
-      ["Wix or a hand-coded site?", "Wix suits people who want to change text and photos in a visual editor. A hand-coded site gives more freedom for custom features. I work with both and will tell you which one fits your case."],
+      ["Whose name is the domain in?", "Yours. The domain is registered under your own tax ID and stays yours even if you cancel."],
+      ["Can I cancel anytime?", "Yes. The monthly plan has no lock-in and no fee: you tell me on WhatsApp and there are no new charges. The site stays live until the end of the period you already paid for."],
+      ["What do the monthly changes cover?", "Everyday updates: text, photos, prices, hours, team and notices. Up to 2 requests a month on Essential and up to 5 on Professional. A new page, a new feature or a full redesign is priced separately, before I start."],
+      ["Are there hidden fees?", "No. There is no setup fee and no cancellation fee on the monthly plan. The only extra cost is the domain registration, which you pay directly to the registrar."],
+      ["Do I need to have text and photos ready?", "No. You tell me what you do in the briefing, and I write the text from it. Your own photos help a lot; without them I use stock images until you have yours."],
+      ["Is the site fast on phones? Does it work for ads?", "Yes. Pages are light and made for phones first, which is where most ad clicks land. The site also counts WhatsApp clicks, so you know whether the ad brought contacts."],
+      ["Will my site look exactly like the model?", "No. The model is the starting point. Your brand, photos, services and the way you work go into it."],
+      ["What if I need a store, booking or an integration?", "That is the Custom plan. You tell me what you need and get a written proposal with timeline and price."],
     ],
   },
 
   rodape: { contato: "Contact" },
 
   pedido: {
-    titulo: "Your next website starts with a good choice",
-    texto: "Tell me which model you tried and what you would change. You will talk to Ana Paula Greghi, remotely.",
+    titulo: "Choose today. See the preview in 2 to 5 days.",
+    texto: "The site only goes live after you approve it.",
   },
 
   // The project demos themselves are in Portuguese.
@@ -146,9 +172,9 @@ const DADOS = {
     {
       titulo: "Grão Norte · Full e-commerce with a subscription club",
       modelo: "online store with subscriptions",
-      ideal: "coffee shops, subscription clubs and products people reorder",
-      descricao:
-        "Sell online and earn monthly from subscribers. Fictional coffee shop.",
+      nicho: "comercio",
+      plano: "sob-medida",
+      descricao: "Sell online and get paid every month by subscribers.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "Hash routing"],
       demo: "../projetos/cafe/index.html",
       vitrine: "Online store",
@@ -158,9 +184,9 @@ const DADOS = {
     {
       titulo: "Morada Serra · Real estate website",
       modelo: "real estate website",
-      ideal: "real estate agencies and agents",
-      descricao:
-        "Clients find a property by map and filters, simulate the mortgage and book a visit. Fictional agency.",
+      nicho: "escritorios",
+      plano: "profissional",
+      descricao: "Buyers find the property on the map and book the visit.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG"],
       demo: "../projetos/morada-serra/index.html",
       vitrine: "Real estate",
@@ -170,9 +196,9 @@ const DADOS = {
     {
       titulo: "Brasa & Massa · Digital menu and delivery",
       modelo: "digital menu with delivery",
-      ideal: "pizzerias, snack bars and meal delivery",
-      descricao:
-        "Get each order ready on WhatsApp, with delivery fee and change worked out, instead of writing it down item by item. Fictional pizzeria.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "Orders reach your WhatsApp complete, with delivery and change worked out.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
       demo: "../projetos/delivery/index.html",
       vitrine: "Pizzeria",
@@ -182,9 +208,9 @@ const DADOS = {
     {
       titulo: "Acolher · Clinic with online booking",
       modelo: "clinic website with booking",
-      ideal: "psychology, physiotherapy and beauty clinics",
-      descricao:
-        "Patients book on their own and two never land on the same slot. Fictional clinic.",
+      nicho: "saude",
+      plano: "sob-medida",
+      descricao: "Patients book on their own, without waiting for your reply.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
       demo: "https://greghiapm.github.io/clinic-site/",
       codigo: "https://github.com/greghiapm/clinic-site",
@@ -198,9 +224,9 @@ const DADOS = {
     {
       titulo: "Tez · Beauty clinic",
       modelo: "beauty clinic website",
-      ideal: "beauty clinics, salons and studios",
-      descricao:
-        "Clients combine treatments, see the time and price of the visit, and book a slot where everything fits. The WhatsApp reminder already includes how to prepare. Fictional clinic, in Portuguese.",
+      nicho: "saude",
+      plano: "sob-medida",
+      descricao: "Clients combine treatments and book one visit that fits them all.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Google Agenda", "WhatsApp"],
       demo: "../projetos/estetica/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/estetica",
@@ -209,9 +235,9 @@ const DADOS = {
     {
       titulo: "Prumo · Physiotherapy clinic",
       modelo: "physiotherapy clinic website",
-      ideal: "physiotherapists, Pilates studios and recurring appointments",
-      descricao:
-        "Patients say where it hurts and book an assessment or the whole series of sessions. The site skips holidays and points out when a slot is taken. Fictional clinic, in Portuguese.",
+      nicho: "saude",
+      plano: "sob-medida",
+      descricao: "Patients book the whole series of sessions at once.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Google Agenda", "WhatsApp"],
       demo: "../projetos/fisioterapia/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/fisioterapia",
@@ -220,9 +246,9 @@ const DADOS = {
     {
       titulo: "Trilha Aquarela · Course landing page and members area",
       modelo: "course page with a members area",
-      ideal: "teachers and online courses",
-      descricao:
-        "One page to sell your course and an area where students watch lessons, track progress and get a certificate. Demo course and payments.",
+      nicho: "servicos",
+      plano: "sob-medida",
+      descricao: "One page to sell the course and one area for students to watch it.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "PDF"],
       demo: "../projetos/curso/index.html",
       vitrine: "Online course",
@@ -232,9 +258,9 @@ const DADOS = {
     {
       titulo: "Telhado Claro · Solar energy landing page",
       modelo: "lead generation page",
-      ideal: "solar energy and services sold by quote",
-      descricao:
-        "Visitors run the numbers with their own bill and leave their contact details. Fictional solar company.",
+      nicho: "servicos",
+      plano: "essencial",
+      descricao: "Visitors work out their savings and leave their contact.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
@@ -243,9 +269,9 @@ const DADOS = {
     {
       titulo: "Vão Livre · Architecture firm website",
       modelo: "architecture firm website",
-      ideal: "architects, designers and builders",
-      descricao:
-        "Each project shows what the client asked for and what was done, and visitors put together a quote request for WhatsApp. Fictional firm, site in Portuguese.",
+      nicho: "escritorios",
+      plano: "profissional",
+      descricao: "Visitors see your projects and send a complete quote request.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
       demo: "../projetos/arquitetura/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/arquitetura",
@@ -254,9 +280,9 @@ const DADOS = {
     {
       titulo: "Queiroga & Amarante · Law firm website",
       modelo: "law firm website",
-      ideal: "lawyers and accountants",
-      descricao:
-        "Clients reach the first meeting knowing which documents to bring, with the day and time already chosen. Fictional firm, in Portuguese.",
+      nicho: "escritorios",
+      plano: "profissional",
+      descricao: "Clients arrive with a date set and the right documents.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Content Security Policy"],
       demo: "../projetos/advocacia/index.html",
       vitrine: "Law firm",
@@ -266,9 +292,9 @@ const DADOS = {
     {
       titulo: "Pousada Remanso · Room rates and booking requests",
       modelo: "inn website with booking requests",
-      ideal: "inns, cabins and holiday homes",
-      descricao:
-        "Guests see the available dates, know what they will pay and send a ready-made booking request on WhatsApp. Fictional inn, in Portuguese.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "Guests see free dates and send a booking request with the price.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
       demo: "../projetos/pousada/index.html",
       vitrine: "Inn",
@@ -278,9 +304,9 @@ const DADOS = {
     {
       titulo: "Jatobá Bar e Quintal · Weekly events page",
       modelo: "weekly events page for a bar",
-      ideal: "bars, music venues and cultural centers",
-      descricao:
-        "Visitors see what is on today. You change the schedule from your phone. Fictional bar, in Portuguese.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "Visitors see what is on today, and you update it from your phone.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Content Security Policy"],
       demo: "../projetos/agenda/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/agenda",
@@ -306,9 +332,9 @@ const DADOS = {
     {
       titulo: "Restinga · WooCommerce online store",
       modelo: "WooCommerce store",
-      ideal: "clothing and accessories stores",
-      descricao:
-        "A WordPress clothing store you can update yourself: color and size filters, delivery by postal code and an instant-payment discount. Fictional store, simulated payments.",
+      nicho: "comercio",
+      plano: "sob-medida",
+      descricao: "Clothing store with color and size filters and an instant-payment discount.",
       tecnologias: ["WordPress", "WooCommerce", "PHP", "JavaScript", "CSS"],
       demo: "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/greghiapm/loja-restinga/main/blueprint.json",
       codigo: "https://github.com/greghiapm/loja-restinga",
@@ -318,9 +344,9 @@ const DADOS = {
     {
       titulo: "Tribuna · Speaker search on Wix",
       modelo: "agency website with search",
-      ideal: "talent, speaker and event agencies",
-      descricao:
-        "Clients describe the event and get the best-matching names, with a list they can share. Content is edited in Wix. Fictional speaker agency.",
+      nicho: "escritorios",
+      plano: "sob-medida",
+      descricao: "Clients describe the event and get the names that fit best.",
       tecnologias: ["Wix Headless", "Wix CMS", "JavaScript", "HTML", "CSS"],
       demo: "https://headless-kthfjzqcqji-greghiapm-1409.wix-site-host.com",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tribuna",
@@ -329,9 +355,9 @@ const DADOS = {
     {
       titulo: "Caixa Certa · B2B catalog with spreadsheet import",
       modelo: "product catalog",
-      ideal: "manufacturers, wholesalers and distributors",
-      descricao:
-        "Clients enter a size, find the right product and build their own quote. Fictional packaging company.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "Customers find the product by size and build the quote themselves.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
       demo: "../projetos/embalagens/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/embalagens",
@@ -348,9 +374,9 @@ const DADOS = {
     {
       titulo: "Folha Alta · Plant quiz",
       modelo: "website with a recommendation quiz",
-      ideal: "stores whose customers need help choosing",
-      descricao:
-        "A four-question quiz points undecided visitors to the right product. Fictional plant shop.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "Four questions point undecided customers to the right product.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/plantas/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/plantas",
@@ -359,9 +385,9 @@ const DADOS = {
     {
       titulo: "Novelo · Yarn e-commerce",
       modelo: "online store",
-      ideal: "craft, fabric and supply stores",
-      descricao:
-        "A complete store, from search to order confirmation, with a calculator that tells how much to buy for each project. Fictional yarn shop.",
+      nicho: "comercio",
+      plano: "sob-medida",
+      descricao: "From search to order, with a calculator that says how much to buy.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "<dialog>", "SVG"],
       demo: "../projetos/loja/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/loja",
@@ -370,9 +396,9 @@ const DADOS = {
     {
       titulo: "Oficina Ladrilho · Before and after gallery",
       modelo: "website with a before and after gallery",
-      ideal: "renovation, restoration, car detailing and landscaping",
-      descricao:
-        "Show the results of your work: visitors drag the image to compare each job before and after. Fictional restoration workshop.",
+      nicho: "servicos",
+      plano: "essencial",
+      descricao: "The before and after of each job shows the quality of your work.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "clip-path"],
       demo: "../projetos/ladrilho/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/ladrilho",
@@ -381,9 +407,9 @@ const DADOS = {
     {
       titulo: "Ateliê Cedro · Guitar configurator",
       modelo: "website for made-to-order products",
-      ideal: "woodworkers, studios and made-to-order products",
-      descricao:
-        "Clients build the product their way and see the drawing, price and lead time change right away. Fictional guitar workshop.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "Customers design the product and see price and lead time right away.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/luthier/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/luthier",
@@ -392,9 +418,9 @@ const DADOS = {
     {
       titulo: "Prensa · Print customizer",
       modelo: "website for custom products",
-      ideal: "print shops, stationers and custom gifts",
-      descricao:
-        "Clients type their text, see how the piece will look and leave with a quote for the quantity. Fictional print shop.",
+      nicho: "comercio",
+      plano: "profissional",
+      descricao: "Customers preview the piece and leave with a quote for the quantity.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Container queries"],
       demo: "../projetos/tipografia/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tipografia",
@@ -403,9 +429,9 @@ const DADOS = {
     {
       titulo: "Guaraipo · Native honey shop",
       modelo: "online store for handmade products",
-      ideal: "farm producers, artisans and small brands",
-      descricao:
-        "A showcase for a few products with a story: each has its own profile, and customers fill the bag on the same page. Fictional honey producer.",
+      nicho: "comercio",
+      plano: "sob-medida",
+      descricao: "A few products, each with its own story, in one bag.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "<dialog>"],
       demo: "../projetos/meliponario/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/meliponario",
@@ -414,9 +440,9 @@ const DADOS = {
     {
       titulo: "Lá 440 · Piano tuner booking",
       modelo: "website with booking",
-      ideal: "technicians and professionals who visit customers at home",
-      descricao:
-        "Clients pick an available day and time and see the price including travel to their home. Fictional piano tuner.",
+      nicho: "servicos",
+      plano: "sob-medida",
+      descricao: "Customers pick a time and see the price with travel included.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Audio API"],
       demo: "../projetos/piano/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/piano",
@@ -425,9 +451,9 @@ const DADOS = {
     {
       titulo: "Micélio · Mushroom growing magazine",
       modelo: "blog or online magazine",
-      ideal: "blogs, magazines and brands that publish content",
-      descricao:
-        "Organize your articles so readers can find a topic, save it for later and come back. Fictional magazine.",
+      nicho: "",
+      plano: "profissional",
+      descricao: "Your articles organized so readers find the subject and come back.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Hash routing"],
       demo: "../projetos/cogumelos/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/cogumelos",
@@ -436,9 +462,9 @@ const DADOS = {
     {
       titulo: "Ponteio · Festival website",
       modelo: "event website",
-      ideal: "festivals, concerts and events with a schedule",
-      descricao:
-        "Schedule by stage, a personal agenda that warns when two shows clash and ticket sales on the same page. Fictional festival, simulated sales.",
+      nicho: "",
+      plano: "profissional",
+      descricao: "Line-up and tickets on the same page.",
       tecnologias: ["HTML", "CSS Grid", "JavaScript", "localStorage", "SVG"],
       demo: "../projetos/festival/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/festival",
@@ -447,9 +473,9 @@ const DADOS = {
     {
       titulo: "Ponteiro · Customer portal",
       modelo: "customer area for a repair shop",
-      ideal: "repair shops and workshops",
-      descricao:
-        "Customers follow the repair by code and approve the quote item by item, without having to call. Fictional watch repair shop.",
+      nicho: "servicos",
+      plano: "sob-medida",
+      descricao: "Customers follow the repair and approve the quote without calling.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/relojoaria/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/relojoaria",
