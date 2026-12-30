@@ -88,8 +88,8 @@ const DADOS = {
         icone: "prancheta",
         tipo: "Sistema web sob medida",
         texto: "O cliente acompanha o serviço e aprova o orçamento pelo site, sem precisar ligar para saber se já ficou pronto.",
-        para: "assistência técnica, oficina, ateliê, escola, suporte de TI, serviços com várias etapas",
-        modelos: ["Ponteiro", "Chamados"],
+        para: "assistência técnica, oficina, ateliê, escola, serviços com várias etapas",
+        modelos: ["Ponteiro"],
       },
     ],
     outro: "Não achou o seu tipo de negócio? O seu site pode ser criado do zero. Me conte como você atende hoje.",
@@ -449,17 +449,6 @@ const DADOS = {
       demo: "projetos/festival/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/festival",
       imagem: "assets/modelos/festival.webp",
-    },
-    {
-      titulo: "Chamados · Suporte de TI para hotel",
-      modelo: "sistema de chamados de TI",
-      ideal: "hotéis e empresas com equipe de suporte",
-      descricao:
-        "O funcionário abre o chamado, o técnico atende pela fila e o administrador acompanha o resumo. Entre com um clique em qualquer perfil. Hotel fictício.",
-      // abre só em nova aba: o servidor recusa ser exibido em iframe, então não usar "vitrine" aqui
-      demo: "https://chamados-vitrine.onrender.com",
-      aviso: "Hospedagem gratuita: a primeira abertura pode levar cerca de 1 minuto. Os dados de teste voltam ao início a cada hora.",
-      imagem: "assets/modelos/chamados.webp",
     },
     {
       titulo: "Ponteiro · Área do cliente",
