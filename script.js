@@ -46,8 +46,9 @@ function filtro() {
     [...lista.children].forEach((c) => c.classList.toggle("fora", !todos && c.dataset.nicho !== nicho));
     botoes.forEach((b) => b.setAttribute("aria-pressed", b.dataset.nicho === nicho));
     $("verTodos").hidden = !todos || lista.classList.contains("todos");
-    const visiveis = [...lista.children].filter((c) => c.offsetParent).length;
-    $("contagem").textContent = $("contagem").dataset.texto.replace("{n}", visiveis);
+    const visiveis = [...lista.children].filter((c) => c.offsetParent);
+    [...lista.children].forEach((c) => c.classList.toggle("principal", c === visiveis[0])); // o primeiro aparece grande
+    $("contagem").textContent = $("contagem").dataset.texto.replace("{n}", visiveis.length);
   };
   $("filtros").addEventListener("click", (e) => {
     const b = e.target.closest("button");

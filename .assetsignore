@@ -14,6 +14,7 @@ servidor
 
 # arquivos de trabalho: não fazem parte do site
 README.md
+CLAUDE.md
 .gitignore
 .nojekyll
 /*.mjs

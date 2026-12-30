@@ -45,6 +45,7 @@ function gerar(arqDados, arqHtml) {
   const modeloDe = (nome) => modelos.find((p) => nomeDe(p) === nome) || (() => { throw new Error(`"${nome}" não está à venda em ${arqDados}`); })();
   // Abas da abertura: modelos com "vitrine", que precisam rodar dentro do próprio site.
   const vitrine = modelos.filter((p) => p.vitrine);
+  if (modelos[0] === vitrine[0]) modelos.splice(0, 2, modelos[1], modelos[0]); // o destaque da lista não repete o modelo que já está na abertura
 
   const pessoa = {
     "@type": "Person",
@@ -80,10 +81,11 @@ function gerar(arqDados, arqHtml) {
   const usar = (p) => ingles
     ? `href="${esc(zap(d.mensagens.modelo.replace("{modelo}", p.modelo).replace("{nome}", nomeDe(p))))}" ${externo}`
     : `href="assinar/?modelo=${slug(p)}"`;
-  const cartao = (p) => {
+  const comprar = ingles ? "#planos" : "assinar/"; // o plano é escolhido no próprio checkout
+  const cartao = (p, i) => {
     const nome = `${maiuscula(p.modelo)}, ${r.modeloNome.toLowerCase()} ${nomeDe(p)}`;
     const nicho = g.nichos.find((n) => n.id === p.nicho);
-    return `<article class="card" id="${ancora(p.titulo)}" data-nicho="${p.nicho}"><a class="card-tela" href="${esc(p.demo)}" ${externo} ${ev("testar", slug(p))} tabindex="-1" aria-hidden="true"><img src="${esc(p.imagem)}" alt="" loading="lazy" decoding="async" width="960" height="600"></a><div class="card-corpo"><p class="card-tag">${nicho ? `<span>${esc(nicho.nome)}</span>` : ""}<span>${esc(r.plano.replace("{plano}", nomePlano(p.plano)))}</span></p><h3>${esc(maiuscula(p.modelo))}</h3><p class="card-texto">${esc(p.descricao)}</p>${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}<div class="card-acoes"><a class="btn btn-sec" ${usar(p)} ${ev("pedir", slug(p))} aria-label="${esc(`${r.usar}: ${nome}`)}">${esc(r.usar)}</a><a class="card-demo" href="${esc(p.demo)}" ${externo} ${ev("testar", slug(p))} aria-label="${esc(`${r.testar}: ${nome}`)}">${esc(r.testar)}</a></div></div></article>`;
+    return `<article class="card${i ? "" : " principal"}" id="${ancora(p.titulo)}" data-nicho="${p.nicho}"><a class="card-tela" href="${esc(p.demo)}" ${externo} ${ev("testar", slug(p))} tabindex="-1" aria-hidden="true"><img src="${esc(p.imagem)}" alt="" loading="lazy" decoding="async" width="960" height="600"></a><div class="card-corpo"><p class="card-tag">${nicho ? `<span>${esc(nicho.nome)}</span>` : ""}<span>${esc(r.plano.replace("{plano}", nomePlano(p.plano)))}</span></p><h3>${esc(maiuscula(p.modelo))}</h3><p class="card-texto">${esc(p.descricao)}</p>${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}<div class="card-acoes"><a class="btn btn-sec" ${usar(p)} ${ev("pedir", slug(p))} aria-label="${esc(`${r.usar}: ${nome}`)}">${esc(r.usar)}</a><a class="card-demo" href="${esc(p.demo)}" ${externo} ${ev("testar", slug(p))} aria-label="${esc(`${r.testar}: ${nome}`)}">${esc(r.testar)}</a></div></div></article>`;
   };
 
   // Planos: valor por periodicidade; sem preço em dados.js, "Peça um orçamento".
@@ -128,7 +130,7 @@ function gerar(arqDados, arqHtml) {
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   `,
-    abertura: `<p class="olho">${esc(d.olho)}</p><h1>${esc(d.chamada)}</h1><p class="resumo">${esc(d.resumo)}</p><div class="acoes"><a href="#planos" class="btn" ${ev("plano", "nao-escolhido")}>${esc(r.assinar)}</a><a href="#projetos" class="btn btn-texto">${esc(r.nichos)}</a></div><p class="risco">${esc(d.risco)}</p>`,
+    abertura: `<p class="olho">${esc(d.olho)}</p><h1>${esc(d.chamada)}</h1><div class="hero-apoio"><p class="resumo">${esc(d.resumo)}</p><div class="acoes"><a href="${comprar}" class="btn" ${ev("plano", "nao-escolhido")}>${esc(r.assinar)}</a><a href="#projetos" class="btn btn-texto">${esc(r.nichos)}</a></div><p class="risco">${esc(d.risco)}</p></div>`,
     palcoAbas: vitrine.map((p, i) => `<a href="${esc(p.demo)}" data-img="${esc(p.imagem)}" ${ev("testar", slug(p))}${i ? "" : ' aria-current="true"'}>${esc(p.vitrine)}</a>`).join(""),
     palcoPoster: `<img src="${esc(vitrine[0].imagem)}" alt="" width="960" height="600" decoding="async">`,
     palcoLink: `<a id="palcoAbrir" ${externo} ${ev("testar", slug(vitrine[0]))} href="${esc(vitrine[0].demo)}">${esc(r.telaCheia)}</a>`,
@@ -139,11 +141,11 @@ function gerar(arqDados, arqHtml) {
     listaProjetos: modelos.map(cartao).join("\n"),
     verTodos: `<button type="button" class="btn btn-sec ver-todos" id="verTodos">${esc(comTotal(r.verTodos))}</button><div class="outros"><p>${esc(g.outro)} <a href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "do-zero")}>${esc(g.botao)}</a></p><p>${esc(g.diagnostico)} <a href="${esc(zap(d.mensagens.diagnostico))}" ${externo} ${ev("diagnostico", "modelos")}>${esc(g.botaoDiagnostico)}</a></p></div>`,
     planos: `<div class="planos-topo"><div><h2 class="titulo">${esc(pl.titulo)}</h2><p class="intro">${esc(pl.intro)}</p></div><fieldset class="alternar" id="alternar"><legend class="so-leitor">${esc(pl.periodo)}</legend>${["mensal", "anual"].map((x, i) => `<label><input type="radio" name="periodo" value="${x}"${i ? "" : " checked"}><span>${esc(pl[x])}${i ? ` <small>${esc(economia)}</small>` : ""}</span></label>`).join("")}</fieldset></div><div class="planos" id="listaPlanos">${pl.itens.map(plano).join("")}</div><h3 class="limites-titulo">${esc(pl.limitesTitulo)}${selo}</h3><table class="limites"><thead><tr><td></td>${pl.itens.map((p) => `<th scope="col">${esc(p.nome)}</th>`).join("")}</tr></thead><tbody>${pl.limites.map(([nome, ...v]) => `<tr><th scope="row">${esc(nome)}</th>${v.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`,
-    processo: `<h2 class="titulo">${esc(d.processo.titulo)}</h2><ol class="etapas">${d.processo.passos.map(([p, t, x]) => `<li><p class="etapa-prazo">${esc(p)}</p><h3>${esc(t)}</h3><p>${esc(x)}</p></li>`).join("")}</ol>`,
+    processo: `<div class="lado"><h2 class="titulo">${esc(d.processo.titulo)}</h2><ol class="etapas">${d.processo.passos.map(([p, t, x]) => `<li><h3>${esc(t)}</h3><p>${esc(x)}</p><p class="etapa-prazo">${esc(p)}</p></li>`).join("")}</ol></div>`,
     atendimento: `<div class="atendimento"><div><h2 class="titulo">${esc(at.titulo)}</h2><p>${esc(at.texto)}</p><ul class="itens">${at.pontos.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div><figure><div class="provas">${at.provas.map(modeloDe).map((p) => `<img src="${esc(p.imagem)}" alt="${esc(`${r.modeloNome} ${nomeDe(p)}: ${p.modelo}`)}" loading="lazy" decoding="async" width="960" height="600">`).join("")}</div><figcaption>${esc(at.legenda)}</figcaption></figure></div>${at.casos.length ? `<h3 class="casos-titulo">${esc(at.tituloCasos)}</h3><div class="casos">${at.casos.map((x) => `<article>${x.imagem ? `<img src="${raiz}${esc(x.imagem)}" alt="" loading="lazy" width="960" height="600">` : ""}<h4>${esc(x.cliente)}</h4><p>${esc(x.resultado)}</p>${x.link ? `<a href="${esc(x.link)}" ${externo}>${esc(at.verCaso)}</a>` : ""}</article>`).join("")}</div>` : ""}`,
     duvidas: `<h2 class="titulo">${esc(d.duvidas.titulo)}</h2><div class="sv-perguntas">${d.duvidas.itens.map(([a, z], i) => `<details${i < 2 ? " open" : ""}><summary>${esc(a)}</summary><p>${esc(z)}</p></details>`).join("")}</div>`,
-    pedido: `<h2 class="titulo">${esc(d.pedido.titulo)}</h2><p>${esc(d.pedido.texto)}</p><div class="acoes"><a class="btn" href="#planos" ${ev("plano", "nao-escolhido")}>${esc(r.assinar)}</a><a class="btn btn-sec" href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "final")}>${esc(r.falar)}</a></div><p class="risco">${esc(d.risco)}</p>`,
-    barraPedir: `<a class="btn" href="#planos" ${ev("plano", "nao-escolhido")}>${esc(r.assinar)}</a>`,
+    pedido: `<h2 class="titulo">${esc(d.pedido.titulo)}</h2><p>${esc(d.pedido.texto)}</p><div class="acoes"><a class="btn" href="${comprar}" ${ev("plano", "nao-escolhido")}>${esc(r.assinar)}</a><a class="btn btn-sec" href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "final")}>${esc(r.falar)}</a></div><p class="risco">${esc(d.risco)}</p>`,
+    barraPedir: `<a class="btn" href="${comprar}" ${ev("plano", "nao-escolhido")}>${esc(r.assinar)}</a>`,
     servicos: `<h2>${esc(d.rodape.negocios)}</h2><ul>${linksServico((s) => !s.geral)}</ul>`,
     servicosGerais: `<h2>${esc(d.rodape.servicos)}</h2><ul>${linksServico((s) => s.geral)}</ul>`,
     rodapeContato: `<h2>${esc(d.rodape.contato)}</h2><ul><li><a href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "rodape")}>WhatsApp</a></li><li><a href="tel:+55${fone}" ${ev("telefone", "rodape")}>${esc(c.telefone)}</a></li><li><a href="mailto:${esc(c.email)}" ${ev("email", "rodape")}>${esc(c.email)}</a></li></ul>`,
@@ -256,14 +258,14 @@ function gerarServico(s, d) {
       <div class="sv-perguntas">${s.perguntas.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}</div>
     </section>
 
-    <section class="container secao contato">
+    <section class="faixa escura contato"><div class="container">
       <h2 class="titulo">Quer um assim para o seu negócio?</h2>
       <p>${esc(d.nome)}, engenheira de software formada pela UTFPR. Atendimento remoto, a partir de Piraju (SP).</p>
-      <div class="acoes centro"><a class="btn" href="${zap}" ${externo}>Pedir orçamento no WhatsApp</a></div>
+      <div class="acoes"><a class="btn" href="${zap}" ${externo}>Pedir orçamento no WhatsApp</a></div>
       <p class="sv-outros">Veja também: ${PUBLICOS.filter((o) => o !== s).map((o) => `<a href="../${o.pasta}/">${esc(o.menu)}</a>`).join("")}<a href="../#projetos">Outros modelos</a></p>
-    </section>
+    </div></section>
   </main>
-  <footer class="rodape"><p>© ${new Date().getFullYear()} ${esc(d.nome)}</p></footer>
+  <footer class="rodape escura"><p class="container">© ${new Date().getFullYear()} ${esc(d.nome)}</p></footer>
 </body>
 </html>
 `);
