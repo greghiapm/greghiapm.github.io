@@ -1,8 +1,9 @@
-/* Worker do greghi.dev. Os arquivos do site saem direto da Cloudflare; aqui só chega o que não é arquivo:
+/* Worker do greghi.dev. Quase todos os arquivos saem direto da Cloudflare; aqui chegam as páginas dos modelos (enderecos.js) e o que não é arquivo:
    o servidor da pizzaria, as assinaturas, o contador de cliques e os endereços que não existem (que continuam respondendo 404). */
 import { pizzaria } from './pizzaria.js';
 import { clique } from './cliques.js';
 import { assinaturas, limpeza } from './assinaturas.js';
+import { apiPermitida, destino } from './enderecos.js';
 import { proteger } from './comum.js';
 
 function rotaDaApi(pathname) {
@@ -14,8 +15,13 @@ function rotaDaApi(pathname) {
 
 export default {
   async fetch(request, env) {
-    const rota = rotaDaApi(new URL(request.url).pathname);
+    const url = new URL(request.url);
+    const rota = rotaDaApi(url.pathname);
+    if (rota && !apiPermitida(url)) return proteger(new Response(null, { status: 404 }));
     if (!rota) {
+      const outro = destino(url);
+      // 301: o Google passa a conhecer o endereço novo. Uma hora de cache, para poder voltar atrás.
+      if (outro) return proteger(new Response(null, { status: 301, headers: { Location: outro, 'Cache-Control': 'public, max-age=3600' } }));
       const r = await env.ASSETS.fetch(request);
       return r.status === 404 ? proteger(r) : r; // o _headers não põe CSP nos endereços que não existem
     }

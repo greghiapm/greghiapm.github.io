@@ -146,4 +146,6 @@ function palco() {
   if (document.readyState === "complete") iniciar(); else addEventListener("load", iniciar);
 }
 
-interacoes();
+// No endereço das demonstrações, a página inicial leva ao endereço da loja.
+if (location.hostname === "modelos.greghi.dev") location.replace("https://greghi.dev" + location.pathname + location.search + location.hash);
+else interacoes();

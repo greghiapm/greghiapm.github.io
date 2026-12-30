@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { CABECALHOS } from "./servidor/comum.js";
+import { LOJA } from "./servidor/enderecos.js";
 
 const PULAR = new Set([".git", "node_modules"]);
 
@@ -17,7 +18,7 @@ const PULAR = new Set([".git", "node_modules"]);
 const GERAIS = Object.entries(CABECALHOS).map(([nome, valor]) => `${nome}: ${valor}`);
 
 const ESTILO_PADRAO = ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"];
-const csp = (hashes, conexoes, estilos, moldura, google) => [
+const csp = (hashes, conexoes, estilos, moldura, google, quadros) => [
   "default-src 'self'",
   // cloudflareinsights: contador de visitas (Web Analytics) que a própria Cloudflare põe na página; ele envia para /cdn-cgi/rum, no site
   ["script-src 'self' https://static.cloudflareinsights.com", ...google.script, ...hashes.map((h) => `'sha256-${h}'`)].join(" "),
@@ -25,6 +26,7 @@ const csp = (hashes, conexoes, estilos, moldura, google) => [
   "font-src 'self' https://fonts.gstatic.com",
   ["img-src 'self' data:", ...google.imagem].join(" "),
   ["connect-src 'self'", ...conexoes].join(" "),
+  ...(quadros.length ? ["frame-src " + quadros.join(" ")] : []),
   "form-action 'self'",
   `frame-ancestors ${moldura}`,
   "base-uri 'none'",
@@ -76,10 +78,11 @@ function percorrer(pasta) {
     if (!metaCsp(html)) semCsp.push(caminho);
     if (nome !== "index.html") soltas.push("/" + caminho.split("\\").join("/").replace(/\.html$/, ""));
     for (const m of html.matchAll(/data-ev="([a-z]+\|[a-z0-9-]{1,40})"/g)) alvos.add(m[1]);
-    const conjunto = porPasta.get(chave) || { hashes: new Set(), conexoes: new Set(), estilos: [], google: { script: [], imagem: [] } };
+    const conjunto = porPasta.get(chave) || { hashes: new Set(), conexoes: new Set(), estilos: [], quadros: new Set(), google: { script: [], imagem: [] } };
     const google = googleDaPagina(html);
     if (google.script.length) conjunto.google = google;
     conjunto.estilos.push(regraCsp(html, "style-src"));
+    for (const q of regraCsp(html, "frame-src")) conjunto.quadros.add(q);
     for (const h of scriptsEmbutidos(html)) conjunto.hashes.add(h);
     for (const c of conexoesDaPagina(html)) conjunto.conexoes.add(c);
     porPasta.set(chave, conjunto);
@@ -96,16 +99,19 @@ const RESERVADO = ["! Referrer-Policy", "Referrer-Policy: no-referrer", "! Cache
 const tipo = (t) => ["! Content-Type", `Content-Type: ${t}; charset=utf-8`];
 const TIPOS = [["/*.js", tipo("text/javascript")], ["/*.css", tipo("text/css")], ["/", tipo("text/html")], ["/*/", tipo("text/html")], ...soltas.sort().map((rota) => [rota, tipo("text/html")])];
 
+// Quem pode abrir uma demonstração em um quadro: a página inicial, no endereço principal e na cópia do GitHub Pages.
+const EMBUTEM = `'self' ${LOJA} ${LOJA.replace("//", "//www.")} https://greghiapm.github.io`;
+
 const blocos = [["/*", GERAIS]];
-for (const [pasta, { hashes, conexoes, estilos, google }] of [...porPasta].sort()) {
+for (const [pasta, { hashes, conexoes, estilos, google, quadros }] of [...porPasta].sort()) {
   const valor = "Content-Security-Policy: " + csp([...hashes].sort(), [...conexoes].sort(), estilosDaPasta(estilos),
     // A vitrine da página inicial abre as demonstrações em um quadro; as outras páginas ninguém pode embutir.
-    pasta.startsWith("projetos/") ? "'self'" : "'none'", google);
+    pasta.startsWith("projetos/") ? EMBUTEM : "'none'", google, [...quadros]);
   if (pasta === "") {
     // Só as páginas da raiz: "/*" pegaria as subpastas também.
     for (const rota of ["/", "/index.html", "/index"]) blocos.push([rota, [valor]]);
   } else {
-    blocos.push([posix.join("/", pasta, "*"), [valor, ...(COM_DADOS.has(pasta) ? RESERVADO : [])]]);
+    blocos.push([posix.join("/", pasta, "*"), [valor, ...(COM_DADOS.has(pasta) ? RESERVADO : []), ...(pasta.startsWith("projetos/") ? ["! X-Frame-Options"] : [])]]);
   }
 }
 // Uma regra só por endereço: a raiz já tem a dela

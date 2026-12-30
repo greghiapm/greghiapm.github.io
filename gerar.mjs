@@ -4,6 +4,7 @@
 // Uso: node gerar.mjs
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { MODELOS as MODELOS_EM } from "./servidor/enderecos.js";
 
 // Cada idioma tem o seu arquivo de dados e a sua página.
 // Partes que a página pode não ter (a versão em inglês não tem os links das páginas de serviço).
@@ -14,6 +15,9 @@ const PUBLICOS = [...SERVICOS, { pasta: "psicologos", menu: "Psicólogo" }];
 const MODELOS = new Function(readFileSync("modelos.js", "utf8") + "\nreturn MODELOS;")();
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const RAIZ = "https://greghi.dev/";
+const RAIZ_MODELOS = MODELOS_EM + "/"; // as demonstrações ficam em outro endereço (servidor/enderecos.js)
+// "projetos/cafe/index.html", como está no dados.js, vira o endereço completo da demonstração.
+const noAr = (demo) => demo.replace(/^(\.\.\/)?projetos\/(.*?)(index\.html)?$/, `${RAIZ_MODELOS}projetos/$2`);
 const IDIOMAS = [
   { idioma: "pt-BR", dados: "dados.js", html: "index.html", pasta: "" },
   { idioma: "en", dados: "en/dados.js", html: "en/index.html", pasta: "en/" },
@@ -35,7 +39,7 @@ function gerar(arqDados, arqHtml) {
     `\n  <link rel="alternate" hreflang="x-default" href="${RAIZ}">`;
   const externo = 'target="_blank" rel="noopener"';
   // À venda: todo projeto com "modelo". Cada um precisa de demonstração, de um plano e de um nicho que exista (ou vazio).
-  const modelos = d.projetos.filter((p) => p.modelo);
+  const modelos = d.projetos.filter((p) => p.modelo).map((p) => ({ ...p, demo: noAr(p.demo || "") }));
   const comTotal = (t) => t.replace("{total}", modelos.length);
   const nomePlano = (id) => pl.itens.find((x) => x.id === id)?.nome;
   modelos.forEach((p) => {
@@ -167,7 +171,7 @@ function gerar(arqDados, arqHtml) {
 // Página por tipo de cliente: mesmo visual da página inicial, sem depender do script.js.
 function gerarServico(s, d) {
   const url = `${RAIZ}${s.pasta}/`;
-  const demo = /^https?:/.test(s.demo) ? s.demo : `../${s.demo}`;
+  const demo = noAr(s.demo);
   const zap = esc(`https://wa.me/55${d.contato.telefone.replace(/\D/g, "")}?text=${encodeURIComponent(s.mensagem)}`);
   const externo = 'target="_blank" rel="noopener"';
   const ld = {
@@ -274,17 +278,19 @@ function gerarServico(s, d) {
 // Título de busca, autoria e faixa com link nas demonstrações (modelos.js). Pode rodar quantas vezes quiser.
 function marcarModelo(pasta, m, d) {
   const arq = `projetos/${pasta}/index.html`;
-  const url = `${RAIZ}projetos/${pasta}/`;
+  const url = `${RAIZ_MODELOS}projetos/${pasta}/`;
   let html = readFileSync(arq, "utf8").replace(/\s*<!-- gerado:(modelo-\w+) -->[\s\S]*?<!-- \/gerado:\1 -->/g, "");
   const trocar = (de, para) => { if (!de.test(html)) throw new Error(`${de} não encontrado em ${arq}`); html = html.replace(de, para); };
   const descricao = html.match(/<meta name="description" content="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&");
   const ld = { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: m.titulo, description: descricao, inLanguage: "pt-BR", isPartOf: { "@id": `${RAIZ}#site` }, author: { "@type": "Person", "@id": `${RAIZ}#pessoa`, name: d.nome, url: RAIZ } };
   trocar(/<title>[^<]*<\/title>/, () => `<title>${esc(m.titulo)}</title>`);
   trocar(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(m.titulo));
+  trocar(/(<link rel="canonical" href=")[^"]*/, (_, a) => a + url);
+  trocar(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + url);
   // A faixa usa um arquivo de estilo do próprio site: a trava da página precisa aceitar 'self'.
   trocar(/style-src [^;"]*/, (r) => r.includes("'self'") ? r : r.replace("style-src ", "style-src 'self' "));
   trocar(/\s*<\/head>/, () => `\n<!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script><!-- /gerado:modelo-head -->\n</head>`);
-  trocar(/\s*<\/body>/, () => `\n<!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="../../${m.ver[0]}/" target="_top">${esc(m.ver[1])}</a> <a href="../../#projetos" target="_top">Ver todos os modelos</a></p><!-- /gerado:modelo-faixa -->\n</body>`);
+  trocar(/\s*<\/body>/, () => `\n<!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="${RAIZ}${m.ver[0]}/" target="_top">${esc(m.ver[1])}</a> <a href="${RAIZ}#projetos" target="_top">Ver todos os modelos</a></p><!-- /gerado:modelo-faixa -->\n</body>`);
   writeFileSync(arq, html);
 }
 
@@ -335,10 +341,13 @@ Object.entries(MODELOS).forEach(([pasta, m]) => marcarModelo(pasta, m, gerados[0
   .flatMap((p) => readdirSync(p || ".").filter((a) => a.endsWith(".html")).map((a) => p + a)).forEach(atualizarCsp);
 ["index.html", "en/index.html", "assinar/index.html", "onboarding/index.html"].forEach(liberarGa4);
 const hoje = new Date().toISOString().slice(0, 10);
-const paginas = [...IDIOMAS.map((i) => i.pasta), ...PUBLICOS.map((s) => `${s.pasta}/`), ...Object.keys(MODELOS).map((m) => `projetos/${m}/`)];
-writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+const paginas = [...IDIOMAS.map((i) => i.pasta), ...PUBLICOS.map((s) => `${s.pasta}/`)].map((p) => RAIZ + p);
+const paginasModelos = Object.keys(MODELOS).map((m) => `${RAIZ_MODELOS}projetos/${m}/`);
+const mapa = (urls) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paginas.map((p) => `  <url><loc>${RAIZ}${p}</loc><lastmod>${hoje}</lastmod></url>`).join("\n")}
+${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod></url>`).join("\n")}
 </urlset>
-`);
-console.log(`index.html e sitemap.xml atualizados (${gerados[0].projetos.filter((p) => p.modelo).length} modelos, ${paginas.length} página(s)).`);
+`;
+writeFileSync("sitemap.xml", mapa(paginas));
+writeFileSync("sitemap-modelos.xml", mapa(paginasModelos)); // o robots.txt, igual nos dois endereços, aponta os dois
+console.log(`index.html e sitemap.xml atualizados (${gerados[0].projetos.filter((p) => p.modelo).length} modelos, ${paginas.length + paginasModelos.length} página(s)).`);
