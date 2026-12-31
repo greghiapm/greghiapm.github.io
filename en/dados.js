@@ -111,7 +111,7 @@ const DADOS = {
   },
 
   // See ../dados.js: the site is not published while this is false.
-  confirmado: false,
+  confirmado: true,
   aConfirmar: "Proposal, to be confirmed",
   combinados: {
     titulo: "The agreement, before you pay",

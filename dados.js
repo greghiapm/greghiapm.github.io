@@ -118,10 +118,9 @@ const DADOS = {
     ],
   },
 
-  // PROPOSTA: os limites acima, os prazos do antes e depois e os combinados abaixo viram compromisso com o cliente.
+  // Os limites acima, os prazos do antes e depois e os combinados abaixo são compromisso com o cliente (confirmados em 31/12/2026).
   // Enquanto "confirmado" for false, a página mostra o selo "a confirmar" e a publicação é barrada (gerar-cabecalhos.mjs --conferir).
-  // Antes de confirmar, escreva em "duvidas" a regra de cancelamento.
-  confirmado: false,
+  confirmado: true,
   aConfirmar: "Proposta, a confirmar",
   combinados: {
     titulo: "O combinado, antes de você pagar",
