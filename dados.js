@@ -120,14 +120,14 @@ const DADOS = {
 
   // PROPOSTA: os limites acima, os prazos do antes e depois e os combinados abaixo viram compromisso com o cliente.
   // Enquanto "confirmado" for false, a página mostra o selo "a confirmar" e a publicação é barrada (gerar-cabecalhos.mjs --conferir).
-  // Antes de confirmar, escreva em "duvidas" a regra de cancelamento e a de titularidade do domínio.
+  // Antes de confirmar, escreva em "duvidas" a regra de cancelamento.
   confirmado: false,
   aConfirmar: "Proposta, a confirmar",
   combinados: {
     titulo: "O combinado, antes de você pagar",
     colunas: [
       ["Fica comigo", ["Montar, publicar e hospedar o site", "Escrever os textos a partir do seu briefing", "Certificado, atualizações e cópia de segurança", "Corrigir o que parar de funcionar, sem contar como ajuste"]],
-      ["Fica com você", ["Responder ao briefing", "Aprovar a prévia ou pedir as mudanças", "Registrar o domínio, com a minha ajuda", "Avisar quando algo mudar no negócio"]],
+      ["Fica com você", ["Responder ao briefing", "Aprovar a prévia ou pedir as mudanças", "Registrar o domínio no seu nome, com a minha ajuda (menos em sites de entregas)", "Avisar quando algo mudar no negócio"]],
       ["Suporte", ["Pelo WhatsApp, de segunda a sexta, das 9h às 18h", "Site fora do ar: começo a resolver em até 4 horas úteis", "Ajuste do mês: publicado em até 2 dias úteis", "Página ou função nova: valor e prazo por escrito antes de começar"]],
     ],
     nota: "O prazo de 2 a 5 dias começa quando o briefing chega completo.",
@@ -158,6 +158,7 @@ const DADOS = {
   duvidas: {
     titulo: "Dúvidas comuns",
     itens: [
+      ["O domínio fica no nome de quem?", "No seu: o registro é feito no seu CPF ou CNPJ. A exceção são os sites de entregas, como o de uma pizzaria. Neles, o domínio fica no meu nome."],
       ["O que entra nos ajustes mensais?", "Trocas do dia a dia: textos, fotos, preços, horários, equipe e avisos. São até 2 pedidos por mês no Essencial e até 5 no Profissional. Página nova, função nova ou mudança completa de visual têm valor à parte, combinado antes de começar."],
       ["Existe alguma taxa escondida?", "Não. Não há taxa de adesão. O único custo por fora é o registro do domínio, que você paga direto ao Registro.br."],
       ["Preciso ter textos e fotos prontos?", "Não. Você conta o que faz no briefing, e eu escrevo os textos a partir disso. Fotos suas ajudam muito; sem elas, uso imagens de banco até você ter as suas."],

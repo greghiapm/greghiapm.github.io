@@ -117,7 +117,7 @@ const DADOS = {
     titulo: "The agreement, before you pay",
     colunas: [
       ["My part", ["Build, launch and host the site", "Write the text from your briefing", "Certificate, updates and backup", "Fix anything that stops working, not counted as a change"]],
-      ["Your part", ["Answer the briefing", "Approve the preview or ask for changes", "Register the domain, with my help", "Tell me when something changes in the business"]],
+      ["Your part", ["Answer the briefing", "Approve the preview or ask for changes", "Register the domain in your name, with my help (except for delivery sites)", "Tell me when something changes in the business"]],
       ["Support", ["On WhatsApp, Monday to Friday, 9am to 6pm (Brasília time)", "Site down: I start working on it within 4 business hours", "Monthly change: published within 2 business days", "New page or feature: price and timeline in writing first"]],
     ],
     nota: "The 2 to 5 days start when the complete briefing arrives.",
@@ -147,6 +147,7 @@ const DADOS = {
   duvidas: {
     titulo: "Common questions",
     itens: [
+      ["Whose name is the domain in?", "Yours: it is registered under your own tax ID. The exception is delivery sites, such as a pizzeria. For those, the domain is in my name."],
       ["What do the monthly changes cover?", "Everyday updates: text, photos, prices, hours, team and notices. Up to 2 requests a month on Essential and up to 5 on Professional. A new page, a new feature or a full redesign is priced separately, before I start."],
       ["Are there hidden fees?", "No. There is no setup fee. The only extra cost is the domain registration, which you pay directly to the registrar."],
       ["Do I need to have text and photos ready?", "No. You tell me what you do in the briefing, and I write the text from it. Your own photos help a lot; without them I use stock images until you have yours."],
