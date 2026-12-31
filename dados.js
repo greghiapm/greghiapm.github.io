@@ -84,7 +84,7 @@ const DADOS = {
   // Depois de preencher: node gerar.mjs e npm run banco:planos (o valor cobrado sai do banco, nunca do navegador).
   planos: {
     titulo: "Três planos. O que entra e o que não entra.",
-    intro: "Sem taxa de adesão. O único custo por fora é o registro do domínio, pago por você direto ao Registro.br.",
+    intro: "Sem taxa de adesão. O único custo por fora é o registro do domínio, pago por você direto ao Registro.br. Em sites de entregas, como o de uma pizzaria, eu pago o registro e o domínio fica no meu nome.",
     mensal: "Mensal",
     anual: "Anual",
     economia: "economize {p}%",
@@ -95,8 +95,8 @@ const DADOS = {
     porAno: "por ano",
     equivale: "equivale a {v} por mês",
     selo: "Recomendado",
-    riscoMensal: "Um pagamento por mês.",
-    riscoAnual: "Um pagamento por ano, sem cobrança mensal.",
+    riscoMensal: "Um pagamento por mês, sem tempo mínimo e sem multa.",
+    riscoAnual: "Um pagamento por ano. Se sair antes, recebe de volta o que sobrar.",
     mensagem: "Olá! Quero o plano {plano} ({periodo}). Pode me passar os detalhes?",
     itens: [
       { id: "essencial", nome: "Essencial", para: "Para ser encontrado e receber contatos.", mensal: null, anual: null, botao: "Assinar o Essencial", inclui: ["Site de uma página, com a sua marca", "Botão de WhatsApp em todas as telas", "Hospedagem, certificado e segurança", "Ajustes todo mês"] },
@@ -125,9 +125,10 @@ const DADOS = {
   combinados: {
     titulo: "O combinado, antes de você pagar",
     colunas: [
-      ["Fica comigo", ["Montar, publicar e hospedar o site", "Escrever os textos a partir do seu briefing", "Certificado, atualizações e cópia de segurança", "Corrigir o que parar de funcionar, sem contar como ajuste"]],
+      ["Fica comigo", ["Montar, publicar e hospedar o site", "Escrever os textos a partir do seu briefing", "Certificado, atualizações e cópia de segurança", "Corrigir o que parar de funcionar, sem contar como ajuste", "Em sites de entregas, registrar e pagar o domínio, que fica no meu nome"]],
       ["Fica com você", ["Responder ao briefing", "Aprovar a prévia ou pedir as mudanças", "Registrar o domínio no seu nome, com a minha ajuda (menos em sites de entregas)", "Avisar quando algo mudar no negócio"]],
       ["Suporte", ["Pelo WhatsApp, de segunda a sexta, das 9h às 18h", "Site fora do ar: começo a resolver em até 4 horas úteis", "Ajuste do mês: publicado em até 2 dias úteis", "Página ou função nova: valor e prazo por escrito antes de começar"]],
+      ["Cancelamento", ["Desistiu nos primeiros 7 dias: devolvo tudo o que você pagou", "Plano mensal: sem tempo mínimo e sem multa. O site fica no ar até o fim do mês já pago", "Plano anual: os meses usados são recalculados pelo preço mensal, sem o desconto, e eu devolvo o que sobrar", "O site só funciona enquanto a assinatura estiver ativa", "Em sites de entregas, você não leva o endereço do site se cancelar"]],
     ],
     nota: "O prazo de 2 a 5 dias começa quando o briefing chega completo.",
   },
@@ -157,9 +158,10 @@ const DADOS = {
   duvidas: {
     titulo: "Dúvidas comuns",
     itens: [
-      ["O domínio fica no nome de quem?", "No seu: o registro é feito no seu CPF ou CNPJ. A exceção são os sites de entregas, como o de uma pizzaria. Neles, o domínio fica no meu nome."],
+      ["O domínio fica no nome de quem?", "No seu: o registro é feito no seu CPF ou CNPJ. A exceção são os sites de entregas, como o de uma pizzaria. Neles, eu pago o registro e o domínio fica no meu nome. Por isso, se você cancelar, não leva o endereço do site."],
+      ["Como funciona o cancelamento?", "Você avisa pelo WhatsApp. Nos primeiros 7 dias, devolvo tudo o que você pagou. Depois disso, o plano mensal não tem tempo mínimo nem multa, e o site fica no ar até o fim do mês já pago. No plano anual, os meses usados são recalculados pelo preço mensal, sem o desconto, e eu devolvo o que sobrar. O site só funciona enquanto a assinatura estiver ativa."],
       ["O que entra nos ajustes mensais?", "Trocas do dia a dia: textos, fotos, preços, horários, equipe e avisos. São até 2 pedidos por mês no Essencial e até 5 no Profissional. Página nova, função nova ou mudança completa de visual têm valor à parte, combinado antes de começar."],
-      ["Existe alguma taxa escondida?", "Não. Não há taxa de adesão. O único custo por fora é o registro do domínio, que você paga direto ao Registro.br."],
+      ["Existe alguma taxa escondida?", "Não. Não há taxa de adesão. O único custo por fora é o registro do domínio, que você paga direto ao Registro.br. Em sites de entregas, quem paga o registro sou eu."],
       ["Preciso ter textos e fotos prontos?", "Não. Você conta o que faz no briefing, e eu escrevo os textos a partir disso. Fotos suas ajudam muito; sem elas, uso imagens de banco até você ter as suas."],
       ["O site é rápido no celular? Serve para anúncios?", "Sim. As páginas são leves e feitas primeiro para o celular, que é onde o clique do anúncio costuma cair. O site também conta os cliques no WhatsApp, para você saber se o anúncio trouxe contato."],
       ["O meu site fica igual ao modelo?", "Não. O modelo é o ponto de partida. Entram a sua marca, as suas fotos, os seus serviços e as regras do seu atendimento."],

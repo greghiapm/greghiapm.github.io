@@ -149,7 +149,7 @@ table { border-collapse: collapse; width: 100%; text-align: left; }
 .limites thead > tr > * { border: 0; font-family: var(--titulos); }
 .limites tbody th { font-weight: 400; color: var(--suave); }
 .limites td { font-weight: 500; }
-.combinados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin-top: 3.5rem; }
+.combinados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin-top: 3.5rem; }
 .combinados h3 { color: var(--acento); padding-bottom: 0.9rem; }
 .combinados ul { list-style: none; }
 .combinados li { padding-block: 0.8rem; border-top: 1px solid var(--borda); }

@@ -77,7 +77,7 @@ const DADOS = {
   // Prices come from ../dados.js (one place only).
   planos: {
     titulo: "Three plans. What is in and what is not.",
-    intro: "No setup fee. The only extra cost is the domain registration, which you pay directly to the registrar.",
+    intro: "No setup fee. The only extra cost is the domain registration, which you pay directly to the registrar. For delivery sites, such as a pizzeria, I pay for the registration and the domain is in my name.",
     mensal: "Monthly",
     anual: "Yearly",
     economia: "save {p}%",
@@ -88,8 +88,8 @@ const DADOS = {
     porAno: "per year",
     equivale: "equals {v} per month",
     selo: "Recommended",
-    riscoMensal: "One payment a month.",
-    riscoAnual: "One payment a year, no monthly charges.",
+    riscoMensal: "One payment a month, no minimum term and no penalty.",
+    riscoAnual: "One payment a year. If you leave early, you get back what is left.",
     mensagem: "Hi! I want the {plano} plan ({periodo}). Could you send me the details?",
     itens: [
       { id: "essencial", nome: "Essential", para: "To be found and get contacts.", botao: "Subscribe to Essential", inclui: ["One-page site with your brand", "WhatsApp button on every screen", "Hosting, certificate and security", "Changes every month"] },
@@ -116,9 +116,10 @@ const DADOS = {
   combinados: {
     titulo: "The agreement, before you pay",
     colunas: [
-      ["My part", ["Build, launch and host the site", "Write the text from your briefing", "Certificate, updates and backup", "Fix anything that stops working, not counted as a change"]],
+      ["My part", ["Build, launch and host the site", "Write the text from your briefing", "Certificate, updates and backup", "Fix anything that stops working, not counted as a change", "For delivery sites, register and pay for the domain, which is in my name"]],
       ["Your part", ["Answer the briefing", "Approve the preview or ask for changes", "Register the domain in your name, with my help (except for delivery sites)", "Tell me when something changes in the business"]],
       ["Support", ["On WhatsApp, Monday to Friday, 9am to 6pm (Brasília time)", "Site down: I start working on it within 4 business hours", "Monthly change: published within 2 business days", "New page or feature: price and timeline in writing first"]],
+      ["Cancellation", ["Changed your mind in the first 7 days: I refund everything you paid", "Monthly plan: no minimum term and no penalty. The site stays live until the end of the month already paid", "Yearly plan: the months used are recalculated at the monthly price, without the discount, and I refund what is left", "The site only works while the subscription is active", "For delivery sites, you do not keep the site address if you cancel"]],
     ],
     nota: "The 2 to 5 days start when the complete briefing arrives.",
   },
@@ -147,9 +148,10 @@ const DADOS = {
   duvidas: {
     titulo: "Common questions",
     itens: [
-      ["Whose name is the domain in?", "Yours: it is registered under your own tax ID. The exception is delivery sites, such as a pizzeria. For those, the domain is in my name."],
+      ["Whose name is the domain in?", "Yours: it is registered under your own tax ID. The exception is delivery sites, such as a pizzeria. For those, I pay for the registration and the domain is in my name. So if you cancel, you do not keep the site address."],
+      ["How does cancellation work?", "You tell me on WhatsApp. In the first 7 days, I refund everything you paid. After that, the monthly plan has no minimum term and no penalty, and the site stays live until the end of the month already paid. On the yearly plan, the months used are recalculated at the monthly price, without the discount, and I refund what is left. The site only works while the subscription is active."],
       ["What do the monthly changes cover?", "Everyday updates: text, photos, prices, hours, team and notices. Up to 2 requests a month on Essential and up to 5 on Professional. A new page, a new feature or a full redesign is priced separately, before I start."],
-      ["Are there hidden fees?", "No. There is no setup fee. The only extra cost is the domain registration, which you pay directly to the registrar."],
+      ["Are there hidden fees?", "No. There is no setup fee. The only extra cost is the domain registration, which you pay directly to the registrar. For delivery sites, I pay for the registration."],
       ["Do I need to have text and photos ready?", "No. You tell me what you do in the briefing, and I write the text from it. Your own photos help a lot; without them I use stock images until you have yours."],
       ["Is the site fast on phones? Does it work for ads?", "Yes. Pages are light and made for phones first, which is where most ad clicks land. The site also counts WhatsApp clicks, so you know whether the ad brought contacts."],
       ["Will my site look exactly like the model?", "No. The model is the starting point. Your brand, photos, services and the way you work go into it."],
