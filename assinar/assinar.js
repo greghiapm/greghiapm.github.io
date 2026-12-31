@@ -72,7 +72,9 @@ function mostrar(tela) { for (const t of ["formulario", "pagar", "conversar"]) $
 function escolherTela() {
   if (!$("pagar").hidden) return;
   const plano = planoDe($("plano").value), modelo = modeloDe($("modelo").value);
-  if (plano.compra && (simulado || valorAtual())) return mostrar("formulario");
+  const pagaAqui = plano.compra && (simulado || valorAtual());
+  $("intro").textContent = pagaAqui ? "Confira o resumo, preencha os seus dados e pague. Leva uns 2 minutos." : "Confira o resumo e continue pelo WhatsApp.";
+  if (pagaAqui) return mostrar("formulario");
   const com = modelo ? `, partindo do modelo ${modelo.nome} (${modelo.tipo.toLowerCase()})` : "";
   $("conversarTitulo").textContent = plano.compra ? "Vamos fechar pelo WhatsApp" : "O Sob Medida começa por uma conversa";
   $("conversarTexto").textContent = plano.compra ? "O pagamento pelo site ainda não está aberto para este plano. Mande a mensagem pronta e eu respondo com o valor e os próximos passos."
