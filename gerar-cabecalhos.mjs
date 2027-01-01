@@ -27,7 +27,7 @@ const csp = (hashes, conexoes, estilos, moldura, google) => [
   ["connect-src 'self'", ...conexoes].join(" "),
   "form-action 'self'",
   `frame-ancestors ${moldura}`,
-  "base-uri 'self'",
+  "base-uri 'none'",
   "object-src 'none'",
   "upgrade-insecure-requests",
 ].join("; ");
@@ -63,7 +63,7 @@ function estilosDaPasta(listas) {
 const porPasta = new Map();
 // Cliques e etapas que saem de script (script.js, assinar/ e onboarding/), sem data-ev no HTML.
 const DE_SCRIPT = ["mensal", "anual"].map((x) => `periodo|${x}`).concat(["checkout", "assinatura", "briefing"].flatMap((e) => ["essencial", "profissional"].map((p) => `${e}|${p}`)));
-const semCsp = [], alvos = new Set(DE_SCRIPT);
+const semCsp = [], soltas = [], alvos = new Set(DE_SCRIPT);
 function percorrer(pasta) {
   for (const nome of readdirSync(pasta)) {
     if (PULAR.has(nome)) continue;
@@ -74,6 +74,7 @@ function percorrer(pasta) {
     const html = readFileSync(caminho, "utf8");
     if (/^\s*(google-site-verification:|$)/.test(html)) continue; // arquivos de verificação do Google: não são páginas
     if (!metaCsp(html)) semCsp.push(caminho);
+    if (nome !== "index.html") soltas.push("/" + caminho.split("\\").join("/").replace(/\.html$/, ""));
     for (const m of html.matchAll(/data-ev="([a-z]+\|[a-z0-9-]{1,40})"/g)) alvos.add(m[1]);
     const conjunto = porPasta.get(chave) || { hashes: new Set(), conexoes: new Set(), estilos: [], google: { script: [], imagem: [] } };
     const google = googleDaPagina(html);
@@ -91,6 +92,10 @@ percorrer(".");
 const COM_DADOS = new Set(["assinar", "onboarding"]);
 const RESERVADO = ["! Referrer-Policy", "Referrer-Policy: no-referrer", "! Cache-Control", "Cache-Control: no-store"];
 
+// A Cloudflare não informa a codificação sozinha. As páginas terminam em "/", menos as soltas (ex.: /projetos/curso/membros).
+const tipo = (t) => ["! Content-Type", `Content-Type: ${t}; charset=utf-8`];
+const TIPOS = [["/*.js", tipo("text/javascript")], ["/*.css", tipo("text/css")], ["/", tipo("text/html")], ["/*/", tipo("text/html")], ...soltas.sort().map((rota) => [rota, tipo("text/html")])];
+
 const blocos = [["/*", GERAIS]];
 for (const [pasta, { hashes, conexoes, estilos, google }] of [...porPasta].sort()) {
   const valor = "Content-Security-Policy: " + csp([...hashes].sort(), [...conexoes].sort(), estilosDaPasta(estilos),
@@ -103,6 +108,8 @@ for (const [pasta, { hashes, conexoes, estilos, google }] of [...porPasta].sort(
     blocos.push([posix.join("/", pasta, "*"), [valor, ...(COM_DADOS.has(pasta) ? RESERVADO : [])]]);
   }
 }
+// Uma regra só por endereço: a raiz já tem a dela
+for (const [rota, linhas] of TIPOS) { const igual = blocos.find((b) => b[0] === rota); igual ? igual[1].push(...linhas) : blocos.push([rota, linhas]); }
 if (blocos.length > 100) throw new Error(`A Cloudflare aceita até 100 regras no _headers; ficaram ${blocos.length}.`);
 
 const texto = "# Gerado por gerar-cabecalhos.mjs. Não edite à mão.\n" +

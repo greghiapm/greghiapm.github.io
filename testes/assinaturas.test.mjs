@@ -2,11 +2,16 @@
 // Precisa de um PostgreSQL vazio só para teste: DATABASE_URL="postgres://...@localhost/teste" npm run testar
 // O teste APAGA o banco indicado; por segurança só aceita banco com nome terminado em "teste".
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
+import { once } from "node:events";
 import { readFileSync, readdirSync } from "node:fs";
+import { createServer } from "node:http";
 import { after, before, beforeEach, test } from "node:test";
+import { fileURLToPath } from "node:url";
 import pg from "pg";
 import servidor from "../servidor/index.js";
+import { tokenOnboarding } from "../servidor/assinaturas.js";
 import { asaasFalso, briefing, CNPJ, CNPJ_LETRAS, CPF, limitador, navegador, pedido, PNG, r2Falso } from "./apoio.mjs";
 import { PRIVACIDADE } from "../lib/catalogo.js";
 import { mascaraDocumento, mascaraTelefone, telefoneValido, tipoDocumento } from "../lib/validacao.js";
@@ -55,6 +60,11 @@ async function comprarEPagar(extra) {
   assert.equal((await aviso("PAYMENT_RECEIVED", c.cobranca.id)).status, 200);
   assert.equal((await c.n.pedir("GET", "/api/assinar/situacao")).dados.situacao, "pago");
   return c;
+}
+// O link que a Ana manda, refeito como no banco:briefings
+async function link() {
+  const b = await linha("SELECT id, token_nonce FROM onboarding_briefings ORDER BY created_at DESC LIMIT 1");
+  return tokenOnboarding(env.ONBOARDING_SECRET, b.id, b.token_nonce);
 }
 const status = async (id) => (await linha("SELECT status FROM subscriptions WHERE id = $1", [id])).status;
 
@@ -240,6 +250,7 @@ test("onboarding: rascunho, arquivos, envio único e isolamento entre clientes",
   const visto = await n.pedir("GET", new URL(logo).pathname);
   assert.equal(visto.cabecalhos.get("Content-Type"), "image/png");
   assert.equal(visto.cabecalhos.get("X-Content-Type-Options"), "nosniff");
+  assert.match(visto.cabecalhos.get("Content-Disposition"), /^inline; filename="logo-[0-9a-f-]{36}\.png"$/);
 
   const { n: outra } = await comprarEPagar();
   assert.equal((await outra.pedir("GET", new URL(logo).pathname)).status, 404);
@@ -261,15 +272,103 @@ test("onboarding: rascunho, arquivos, envio único e isolamento entre clientes",
 
 test("link do onboarding: entra com o token certo e só com ele; estorno fecha o acesso", async () => {
   const { n, cobranca } = await comprarEPagar();
-  const token = n.cookies.get("__Host-briefing");
+  const token = await link();
   const outro = navegador(servidor, env);
+  assert.equal((await navegador(servidor, env).pedir("GET", "/api/onboarding", undefined, { Cookie: `__Host-briefing=${token}` })).status, 401, "o token do link não serve de cookie");
   assert.equal((await outro.pedir("POST", "/api/onboarding/entrar", { token: "A".repeat(43) })).status, 401);
   assert.equal((await outro.pedir("POST", "/api/onboarding/entrar", { token: { a: 1 } })).status, 401);
-  assert.equal((await outro.pedir("POST", "/api/onboarding/entrar", { token })).status, 200);
+  const juntos = await Promise.all([outro, navegador(servidor, env)].map((x) => x.pedir("POST", "/api/onboarding/entrar", { token })));
+  assert.deepEqual(juntos.map((r) => r.status).sort(), [200, 401], "o link vale uma vez, mesmo com dois cliques juntos");
+  if (juntos[0].status === 401) { await bd.query("UPDATE onboarding_briefings SET link_used_at = NULL"); assert.equal((await outro.pedir("POST", "/api/onboarding/entrar", { token })).status, 200); }
+  assert.notEqual(outro.cookies.get("__Host-briefing"), token);
   assert.equal((await outro.pedir("GET", "/api/onboarding")).status, 200);
   cobranca.status = "REFUNDED";
   await aviso("PAYMENT_REFUNDED", cobranca.id);
   assert.equal((await outro.pedir("GET", "/api/onboarding")).status, 401);
+});
+
+test("sair encerra todos os acessos, e o checkout não abre outro", async () => {
+  const { n } = await comprarEPagar();
+  const celular = navegador(servidor, env);
+  assert.equal((await celular.pedir("POST", "/api/onboarding/entrar", { token: await link() })).status, 200);
+  const { n: outra } = await comprarEPagar();
+  const copia = new Map(n.cookies);
+  const r = await n.pedir("POST", "/api/onboarding/sair");
+  assert.equal(r.status, 200);
+  assert.ok(r.novos.length === 2 && r.novos.every((c) => /=; .*Max-Age=0;/.test(c)));
+  for (const [nome, valor] of copia) n.cookies.set(nome, valor);
+  assert.equal((await n.pedir("GET", "/api/onboarding")).status, 401);
+  assert.equal((await n.pedir("GET", "/api/assinar/situacao")).status, 401);
+  assert.equal((await celular.pedir("GET", "/api/onboarding")).status, 401);
+  assert.equal((await outra.pedir("GET", "/api/onboarding")).status, 200, "o outro cliente continua");
+  assert.equal((await outra.pedir("POST", "/api/onboarding/sair", undefined, { Origin: "https://evil.example" })).status, 403);
+});
+
+test("acesso ao briefing: vence parado, tem limite de navegadores e não se repete ao consultar o pedido", async () => {
+  const { n } = await comprarEPagar();
+  const total = async () => (await linha("SELECT count(*)::int AS n FROM briefing_sessions")).n;
+  assert.equal((await n.pedir("GET", "/api/assinar/situacao")).dados.situacao, "pago");
+  assert.equal(await total(), 1);
+  await bd.query("UPDATE briefing_sessions SET last_seen_at = now() - interval '6 days'");
+  assert.equal((await n.pedir("GET", "/api/onboarding")).status, 200);
+  assert.ok((await linha("SELECT last_seen_at > now() - interval '1 minute' AS x FROM briefing_sessions")).x, "usar renova o prazo parado");
+  await bd.query("UPDATE briefing_sessions SET last_seen_at = now() - interval '8 days'");
+  assert.equal((await n.pedir("GET", "/api/onboarding")).status, 401);
+  await limpar();
+  assert.equal(await total(), 0);
+  const pedido = n.cookies.get("__Host-pedido");
+  for (let i = 0; i < 7; i++) assert.equal((await navegador(servidor, env).pedir("GET", "/api/assinar/situacao", undefined, { Cookie: `__Host-pedido=${pedido}` })).status, 200);
+  assert.equal(await total(), 5);
+  await bd.query("UPDATE briefing_sessions SET expires_at = now()");
+  await limpar();
+  assert.equal(await total(), 0);
+});
+
+test("trocar o ONBOARDING_SECRET derruba links e acessos; renovar todos conserta", async () => {
+  const { n } = await comprarEPagar();
+  const token = await link();
+  env.ONBOARDING_SECRET = "n".repeat(40);
+  assert.equal((await n.pedir("GET", "/api/onboarding")).status, 401);
+  assert.equal((await navegador(servidor, env).pedir("POST", "/api/onboarding/entrar", { token })).status, 401);
+  const rodar = (...x) => execFileSync(process.execPath, [fileURLToPath(new URL("../banco/briefings.mjs", import.meta.url)), ...x], { env: { ...process.env, ONBOARDING_SECRET: env.ONBOARDING_SECRET } }).toString();
+  assert.match(rodar(), /outro ONBOARDING_SECRET/);
+  const novo = rodar("--renovar", "todos").match(/#t=([\w-]{43})/)[1];
+  assert.equal((await navegador(servidor, env).pedir("POST", "/api/onboarding/entrar", { token: novo })).status, 200);
+  assert.match(rodar(), /link já usado/);
+});
+
+test("recusas ficam registradas, sem token nem dado de cliente, e com teto", async () => {
+  const { n } = await comprarEPagar();
+  registros.length = 0;
+  const intruso = navegador(servidor, env);
+  await intruso.pedir("POST", "/api/onboarding/entrar", { token: "A".repeat(43) });
+  await intruso.pedir("POST", "/api/webhooks/payments", {}, { "asaas-access-token": "segredo-errado" });
+  await n.pedir("PUT", "/api/onboarding/rascunho", {}, { Origin: "https://evil.example" });
+  assert.deepEqual(registros, ["recusado 401 POST /api/onboarding/entrar", "recusado 401 POST /api/webhooks/payments", "recusado 403 PUT /api/onboarding/rascunho"]);
+  env.LIMITE_LEITURA = limitador(1);
+  for (let i = 0; i < 3; i++) await intruso.pedir("POST", "/api/webhooks/payments", {});
+  assert.equal(registros.length, 4);
+});
+
+test("Asaas que redireciona: a chave não segue para o outro endereço", async () => {
+  let recebidos = 0;
+  const outro = createServer((_, res) => { recebidos++; res.end("{}"); }).listen(0, "127.0.0.1");
+  const desvio = createServer((_, res) => { res.writeHead(307, { Location: `http://127.0.0.1:${outro.address().port}/` }); res.end(); }).listen(0, "127.0.0.1");
+  await Promise.all([outro, desvio].map((s) => s.listening || once(s, "listening")));
+  env.ASAAS_URL = `http://127.0.0.1:${desvio.address().port}`;
+  assert.equal((await navegador(servidor, env).pedir("POST", "/api/assinar", pedido())).status, 502);
+  assert.equal(recebidos, 0);
+  outro.close(); desvio.close();
+});
+
+test("endereço que não existe sai com CSP; arquivo do site não é alterado", async () => {
+  const pagina = new Response("arquivo");
+  env.ASSETS.fetch = () => pagina;
+  assert.equal(await servidor.fetch(new Request("http://localhost:8787/"), env), pagina);
+  env.ASSETS.fetch = () => new Response("nada", { status: 404 });
+  const r = await servidor.fetch(new Request("http://localhost:8787/x"), env);
+  assert.equal(r.status, 404);
+  assert.match(r.headers.get("Content-Security-Policy"), /default-src 'none'/);
 });
 
 test("outra origem, limites e chave geral", async () => {

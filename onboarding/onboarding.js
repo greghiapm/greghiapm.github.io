@@ -175,6 +175,27 @@ function concluir(dados) {
   scrollTo({ top: 0 });
 }
 
+// ---------- sair ----------
+$("sair").addEventListener("click", async () => {
+  $("sair").disabled = true;
+  $("erroSair").hidden = true;
+  try {
+    clearTimeout(espera);
+    if (!$("briefing").hidden) await guardar(); // o que foi digitado por último não se perde
+    await servico.sair();
+  } catch (e) {
+    if (e.codigo !== "sem_acesso") { $("erroSair").textContent = "Não consegui encerrar o acesso. Tente de novo."; $("erroSair").hidden = false; $("sair").disabled = false; return; }
+  }
+  clearTimeout(espera);
+  form.reset(); arquivos.logo = []; arquivos.fotos = []; pedido = null;
+  for (const id of ["lista-logo", "lista-fotos"]) $(id).replaceChildren();
+  $("titulo").textContent = ""; $("resumoZap").removeAttribute("href");
+  for (const id of ["briefing", "pronto", "sessao"]) $(id).hidden = true;
+  $("saiu").hidden = false;
+  $("saiuTitulo").focus({ preventScroll: true });
+  scrollTo({ top: 0 });
+});
+
 // ---------- início ----------
 async function iniciar() {
   $("ajuda").href = zap("Olá! Estou preenchendo o briefing do meu site e preciso de ajuda.");
@@ -185,7 +206,8 @@ async function iniciar() {
   if (token) history.replaceState(null, "", location.pathname);
   let b;
   try {
-    if (token) await servico.entrar(token);
+    // link que já foi usado neste navegador: o acesso está no cookie, e a busca abaixo resolve
+    if (token) await servico.entrar(token).catch((e) => { if (e.codigo !== "sem_acesso") throw e; });
     b = await servico.briefing();
   } catch (e) {
     if (!/^(sem_acesso|desligado)$/.test(e.codigo)) $("semAcessoTexto").textContent = mensagemDe(e);
@@ -193,6 +215,7 @@ async function iniciar() {
     return;
   }
   pedido = b.pedido;
+  $("sessao").hidden = false;
   if (b.enviado) return concluir(b.rascunho);
   const r = b.rascunho || {};
   for (const c of TEXTOS) form[c].value = r[c] || "";

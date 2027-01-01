@@ -4,7 +4,8 @@
    POST /api/assinar                 -> cria a assinatura no Asaas; devolve o Pix ou o link da página de cartão
    GET  /api/assinar/situacao        -> { situacao } do pedido deste navegador (cookie); se pago, abre o onboarding
    POST /api/webhooks/payments       -> avisos do Asaas
-   POST /api/onboarding/entrar       -> troca o token do link por cookie
+   POST /api/onboarding/entrar       -> troca o token do link, que vale uma vez, por um acesso novo em cookie
+   POST /api/onboarding/sair         -> encerra o acesso ao briefing em todos os navegadores
    GET  /api/onboarding              -> pedido e rascunho
    PUT  /api/onboarding/rascunho     -> guarda o rascunho
    POST /api/onboarding/arquivos     -> recebe um logo ou uma foto (?tipo=logo|foto, corpo = o arquivo)
@@ -22,7 +23,8 @@ import { BRIEFING, errosDe, PEDIDO, RASCUNHO } from './esquemas.js';
 
 const HORA = 3600 * 1000;
 const VALIDADE_CHECKOUT = 48 * HORA;
-const VALIDADE_ONBOARDING = 30 * 24 * HORA;
+const VALIDADE_ONBOARDING = 30 * 24 * HORA; // do link e de cada acesso
+const MAX_ACESSOS = 5; // navegadores ao mesmo tempo no mesmo briefing; o mais antigo sai. Parado por 7 dias também sai (buscarBriefing)
 const MAX_POR_DOCUMENTO = 5; // pedidos em 24 horas; o limitador da Cloudflare é aproximado, este é exato
 const MAX_POR_DIA = 50; // pedidos sem pagamento em 24 horas, somando todo mundo: acima disso a venda segue pelo WhatsApp
 const POR_VEZ = 10; // quantos registros cada etapa da limpeza trata por hora (o plano grátis da Cloudflare limita as chamadas)
@@ -59,8 +61,9 @@ async function lerJson(request, max) {
 const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const sortear = () => b64(crypto.getRandomValues(new Uint8Array(32)));
 const resumo = async (t) => b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
-/* Token do onboarding: 256 bits, impossível de adivinhar sem o segredo. O banco guarda o sorteio e o hash, nunca o token;
-   como ele pode ser refeito com o segredo, a página de pagamento e "npm run banco:briefings" conseguem entregar o acesso depois. */
+/* Token do link do onboarding: 256 bits, impossível de adivinhar sem o segredo. O banco guarda o sorteio e o hash, nunca o token;
+   como ele pode ser refeito com o segredo, "npm run banco:briefings" consegue mostrar o link depois. Vale uma vez.
+   O acesso de cada navegador é outro código, sorteado na hora. Trocar o ONBOARDING_SECRET derruba links e acessos. */
 export const tokenOnboarding = (segredo, briefingId, sorteio) => hmac(segredo, `onboarding:${briefingId}:${sorteio}`);
 async function hmac(segredo, texto) {
   const chave = await crypto.subtle.importKey('raw', new TextEncoder().encode(segredo), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -251,6 +254,8 @@ export async function limpeza(env) {
           await bd.query('DELETE FROM customers WHERE id = $1', [c.id]);
         });
       });
+    // 4. acessos ao briefing que já venceram
+    await bd.query("DELETE FROM briefing_sessions WHERE expires_at < now() OR last_seen_at < now() - interval '7 days'");
   });
 }
 
@@ -258,15 +263,17 @@ async function situacao(request, env) {
   if (!ligado(request, env)) return erro(503, 'desligado');
   const token = lerCookie(request, COOKIE_PEDIDO);
   if (!token) return erro(401, 'sem_pedido');
+  const acesso = lerCookie(request, COOKIE_BRIEFING);
   return comBanco(env, async (bd) => {
     const s = await uma(bd,
-      `SELECT s.status, s.amount_cents, s.billing_cycle, pl.slug, b.id AS briefing, b.token_nonce
+      `SELECT s.status, s.amount_cents, s.billing_cycle, pl.slug, b.id AS briefing
          FROM subscriptions s JOIN plans pl ON pl.id = s.plan_id LEFT JOIN onboarding_briefings b ON b.subscription_id = s.id
         WHERE s.checkout_token_hash = $1 AND s.checkout_expires_at > now()`, [await resumo(token)]);
     if (!s) return erro(401, 'sem_pedido');
     if (s.status !== 'active' || !s.briefing) return json({ situacao: { past_due: 'recusado', canceled: 'cancelado' }[s.status] || 'pendente' });
+    const jaEntrou = (await buscarBriefing(bd, env, acesso))?.id === s.briefing;
     return json({ situacao: 'pago', plano: s.slug, periodo: s.billing_cycle === 'yearly' ? 'anual' : 'mensal', valor: s.amount_cents }, 200,
-      [cookie(COOKIE_BRIEFING, await tokenOnboarding(env.ONBOARDING_SECRET, s.briefing, s.token_nonce), VALIDADE_ONBOARDING)]);
+      jaEntrou ? [] : [cookie(COOKIE_BRIEFING, await transacao(bd, () => abrirAcesso(bd, env, s.briefing)), VALIDADE_ONBOARDING)]);
   });
 }
 
@@ -351,18 +358,57 @@ async function aplicarPagamento(bd, env, pg_, recusado) {
 }
 
 // ---------- onboarding ----------
-const buscarBriefing = async (bd, token) => token && uma(bd,
-  `SELECT b.id, b.draft, b.data, b.submitted_at, s.billing_cycle, s.template_slug, pl.slug, c.company_name, c.whatsapp
-     FROM onboarding_briefings b JOIN subscriptions s ON s.id = b.subscription_id JOIN plans pl ON pl.id = s.plan_id JOIN customers c ON c.id = s.customer_id
-    WHERE b.token_hash = $1 AND b.token_expires_at > now() AND s.status <> 'canceled'`, [await resumo(token)]);
+const hashDoAcesso = (env, token) => hmac(env.ONBOARDING_SECRET, `acesso:${token}`);
+
+async function buscarBriefing(bd, env, token) {
+  if (!token) return null;
+  const hash = await hashDoAcesso(env, token);
+  const b = await uma(bd,
+    `SELECT b.id, b.subscription_id, b.draft, b.data, b.submitted_at, s.billing_cycle, s.template_slug, pl.slug, c.company_name, c.whatsapp, a.last_seen_at < now() - interval '1 hour' AS renovar
+       FROM briefing_sessions a JOIN onboarding_briefings b ON b.id = a.briefing_id JOIN subscriptions s ON s.id = b.subscription_id JOIN plans pl ON pl.id = s.plan_id JOIN customers c ON c.id = s.customer_id
+      WHERE a.token_hash = $1 AND a.expires_at > now() AND a.last_seen_at > now() - interval '7 days' AND s.status <> 'canceled'`, [hash]);
+  if (b?.renovar) await bd.query('UPDATE briefing_sessions SET last_seen_at = now() WHERE token_hash = $1', [hash]);
+  return b;
+}
+
+// Chame dentro de uma transação. Devolve o código que vai no cookie.
+async function abrirAcesso(bd, env, briefingId) {
+  const token = sortear();
+  await bd.query('SELECT 1 FROM onboarding_briefings WHERE id = $1 FOR UPDATE', [briefingId]); // um de cada vez, para a contagem ser exata
+  await bd.query('DELETE FROM briefing_sessions WHERE token_hash IN (SELECT token_hash FROM briefing_sessions WHERE briefing_id = $1 ORDER BY created_at DESC OFFSET $2)', [briefingId, MAX_ACESSOS - 1]);
+  await bd.query('INSERT INTO briefing_sessions (token_hash, briefing_id, expires_at) VALUES ($1, $2, $3)', [await hashDoAcesso(env, token), briefingId, new Date(Date.now() + VALIDADE_ONBOARDING)]);
+  console.log('acesso: aberto', briefingId);
+  return token;
+}
 
 async function entrar(request, env) {
   if (await passouDoLimite(env, request, 'entrar')) return erro(429, 'muitas_tentativas');
   const corpo = await lerJson(request, 500);
   if (corpo instanceof Response) return corpo;
   const token = typeof corpo?.token === 'string' && /^[A-Za-z0-9_-]{43}$/.test(corpo.token) ? corpo.token : null;
-  return comBanco(env, async (bd) => (await buscarBriefing(bd, token)
-    ? json({ ok: true }, 200, [cookie(COOKIE_BRIEFING, token, VALIDADE_ONBOARDING)]) : erro(401, 'sem_acesso')));
+  if (!token) return erro(401, 'sem_acesso');
+  return comBanco(env, async (bd) => {
+    const novo = await transacao(bd, async () => {
+      const b = await uma(bd,
+        `SELECT b.id, b.token_nonce FROM onboarding_briefings b JOIN subscriptions s ON s.id = b.subscription_id
+          WHERE b.token_hash = $1 AND b.token_expires_at > now() AND b.link_used_at IS NULL AND s.status <> 'canceled' FOR UPDATE OF b`, [await resumo(token)]);
+      // refazer o token confere se ele nasceu do segredo atual: depois de uma troca, link antigo não entra
+      if (!b || await tokenOnboarding(env.ONBOARDING_SECRET, b.id, b.token_nonce) !== token) return null;
+      await bd.query('UPDATE onboarding_briefings SET link_used_at = now(), updated_at = now() WHERE id = $1', [b.id]);
+      return abrirAcesso(bd, env, b.id);
+    });
+    return novo ? json({ ok: true }, 200, [cookie(COOKIE_BRIEFING, novo, VALIDADE_ONBOARDING)]) : erro(401, 'sem_acesso');
+  });
+}
+
+// Encerra todos os acessos deste briefing, e também o do checkout, que abriria outro.
+async function sair(b, bd) {
+  await transacao(bd, async () => {
+    await bd.query('DELETE FROM briefing_sessions WHERE briefing_id = $1', [b.id]);
+    await bd.query('UPDATE subscriptions SET checkout_expires_at = now(), updated_at = now() WHERE id = $1', [b.subscription_id]);
+  });
+  console.log('acesso: encerrado', b.id);
+  return json({ ok: true }, 200, [cookie(COOKIE_BRIEFING, '', 0), cookie(COOKIE_PEDIDO, '', 0)]);
 }
 
 const verOnboarding = (b) => json({
@@ -407,7 +453,7 @@ async function receberArquivo(b, request, env) {
 async function verArquivo(b, nome, env) {
   const arquivo = RE_ARQUIVO.test(nome) && await env.ARQUIVOS.get(pastaDe(b) + nome);
   if (!arquivo) return erro(404, 'nao_encontrado');
-  return new Response(arquivo.body, { headers: { 'Content-Type': arquivo.httpMetadata.contentType, 'Referrer-Policy': 'no-referrer' } });
+  return new Response(arquivo.body, { headers: { 'Content-Type': arquivo.httpMetadata.contentType, 'Content-Disposition': `inline; filename="${nome}"`, 'Referrer-Policy': 'no-referrer' } });
 }
 
 async function enviarBriefing(b, request, env, bd) {
@@ -436,7 +482,20 @@ async function enviarBriefing(b, request, env, bd) {
 }
 
 // ---------- rotas ----------
+// Para os registros: sem o nome do arquivo e sem endereço comprido
+const rotaCurta = (rota) => rota.replace(/arquivos\/.+/, 'arquivos/X').slice(0, 80);
+
+/* Registra o que foi recusado (sem acesso, outra origem, limite), sem IP nem token. No máximo 300 por minuto no total,
+   para um ataque não encher os registros. */
 export async function assinaturas(request, env) {
+  const r = await atender(request, env);
+  if ([401, 403, 429].includes(r.status) && env.LIMITE_LEITURA && !(await passouDoLimiteDe(env.LIMITE_LEITURA, 'registro'))) {
+    console.error('recusado', r.status, rotaCurta(`${request.method} ${new URL(request.url).pathname}`));
+  }
+  return r;
+}
+
+async function atender(request, env) {
   const { pathname, origin } = new URL(request.url);
   const rota = `${request.method} ${pathname}`;
   try {
@@ -457,9 +516,10 @@ export async function assinaturas(request, env) {
     if (request.method !== 'GET' && (!(await dentroDoLimite(env.LIMITE_ESCRITA, request, 'onboarding', { falhaPassa: false }))
       || await passouDoLimiteDe(env.LIMITE_ESCRITA, `briefing:${await resumo(token)}`))) return erro(429, 'muitas_tentativas');
     return await comBanco(env, async (bd) => {
-      const b = await buscarBriefing(bd, token);
+      const b = await buscarBriefing(bd, env, token);
       if (!b) return erro(401, 'sem_acesso');
       if (rota === 'GET /api/onboarding') return verOnboarding(b);
+      if (rota === 'POST /api/onboarding/sair') return sair(b, bd);
       if (rota === 'PUT /api/onboarding/rascunho') return guardarRascunho(b, request, env, bd);
       if (rota === 'POST /api/onboarding/arquivos') return receberArquivo(b, request, env);
       if (rota === 'POST /api/onboarding') return enviarBriefing(b, request, env, bd);
@@ -467,7 +527,7 @@ export async function assinaturas(request, env) {
       return erro(404, 'nao_encontrado');
     });
   } catch (e) {
-    console.error('assinaturas', rota.replace(/arquivos\/.+/, 'arquivos/X'), e.code || e.status || e.name); // só o código: a mensagem do banco pode ter dados
+    console.error('assinaturas', rotaCurta(rota), e.code || e.status || e.name); // só o código: a mensagem do banco pode ter dados
     return erro(500, 'interno');
   }
 }

@@ -99,7 +99,7 @@ Enquanto faltar qualquer item abaixo, `/assinar` não pede dados e leva ao Whats
 | Asaas | `servidor/asaas.js` | `npx wrangler secret put ASAAS_API_KEY` e `ASAAS_AMBIENTE: "producao"` no `wrangler.jsonc` |
 | Aviso de pagamento | painel do Asaas, Webhooks | URL `https://greghi.dev/api/webhooks/payments`, com o mesmo texto de `npx wrangler secret put ASAAS_WEBHOOK_TOKEN` (32 ou mais caracteres sorteados) |
 | Volta depois do cartão | painel do Asaas, dados comerciais | cadastre `https://greghi.dev` como site da conta |
-| Acesso ao briefing | servidor | `npx wrangler secret put ONBOARDING_SECRET` (32 ou mais caracteres sorteados; se mudar, os links antigos param) |
+| Acesso ao briefing | servidor | `npx wrangler secret put ONBOARDING_SECRET` (32 ou mais caracteres sorteados). Se mudar, links e acessos antigos param: rode `npm run banco:briefings -- --renovar todos` e mande os links novos |
 | Aviso de privacidade | `lib/config.js`, `privacidade` | endereço da página publicada e depois `npm run gerar`; sem ele, o servidor também recusa pedidos |
 | GA4 | `lib/config.js`, `ga4` | `G-...` e depois `npm run gerar`, que libera o Google na trava de segurança |
 
@@ -112,6 +112,9 @@ Para trocar de gateway, escreva outro arquivo com as mesmas funções. O cartão
 tokenização no navegador, e receber o número aqui faria ele passar pelo nosso servidor.
 
 **No dia a dia.** `DATABASE_URL=... ONBOARDING_SECRET=... npm run banco:briefings` lista quem pagou, o link do briefing e as respostas.
+- O link do briefing abre uma vez e vale 30 dias. Ele vira um acesso só daquele navegador, que dura até 30 dias, ou 7 dias parado, em até 5
+  navegadores. O botão Sair encerra todos. Para mandar outro link: `npm run banco:briefings -- --renovar ID`.
+- Os registros da Cloudflare mostram `recusado` (sem acesso, outra origem ou limite), `acesso: aberto` e `acesso: encerrado`, sem IP e sem dados do cliente.
 - Estorno feito no Asaas cancela a assinatura aqui, mas não apaga a assinatura lá: apague também, ou ela gera a próxima cobrança.
 - Contestação de cartão (chargeback) aparece em destaque no `banco:briefings` e não tira o acesso sozinha: resolva no Asaas.
 - De hora em hora (`triggers.crons`), a limpeza encerra no Asaas os pedidos sem pagamento há 48 horas, liga os avisos de cobrança

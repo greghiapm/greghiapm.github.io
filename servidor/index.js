@@ -15,7 +15,10 @@ function rotaDaApi(pathname) {
 export default {
   async fetch(request, env) {
     const rota = rotaDaApi(new URL(request.url).pathname);
-    if (!rota) return env.ASSETS.fetch(request);
+    if (!rota) {
+      const r = await env.ASSETS.fetch(request);
+      return r.status === 404 ? proteger(r) : r; // o _headers não põe CSP nos endereços que não existem
+    }
     try { return proteger(await rota(request, env)); }
     catch (e) { // nunca devolve o detalhe do erro a quem chamou
       console.error('api', e && e.name);

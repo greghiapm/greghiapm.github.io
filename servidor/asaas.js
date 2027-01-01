@@ -28,11 +28,12 @@ export class ErroGateway extends Error {
 }
 
 async function chamar(env, metodo, caminho, corpo) {
-  // ASAAS_URL existe só para os testes (servidor falso no próprio computador)
-  const resposta = await fetch((env.ASAAS_URL || BASES[env.ASAAS_AMBIENTE]) + caminho, {
+  // ASAAS_URL existe só para os testes (servidor falso no próprio computador): com cobrança de verdade é ignorado
+  const resposta = await fetch((env.ASAAS_AMBIENTE === 'sandbox' && env.ASAAS_URL || BASES[env.ASAAS_AMBIENTE]) + caminho, {
     method: metodo,
     headers: { access_token: env.ASAAS_API_KEY, 'User-Agent': 'site-assinaturas', ...(corpo && { 'Content-Type': 'application/json' }) },
     body: corpo && JSON.stringify(corpo),
+    redirect: 'manual', // a chave nunca segue para outro endereço: redirecionamento cai no erro abaixo
     signal: AbortSignal.timeout(8000),
   });
   if (!resposta.ok) throw new ErroGateway(resposta.status); // o corpo do erro pode repetir dados do cliente: não vai para o registro

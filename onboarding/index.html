@@ -37,7 +37,7 @@
 
     <section id="semAcesso" hidden>
       <h1>Não encontrei o seu briefing</h1>
-      <p class="intro" id="semAcessoTexto">Abra esta página no mesmo navegador em que você pagou, ou use o link que recebeu. Se não der certo, chame no WhatsApp e eu mando um link novo.</p>
+      <p class="intro" id="semAcessoTexto">Abra esta página no mesmo navegador em que você pagou, ou use o link que recebeu. O link abre uma vez só. Se não der certo, chame no WhatsApp e eu mando um link novo.</p>
       <div class="acoes"><a class="btn" id="pedirLink" target="_blank" rel="noopener" data-ev="whatsapp|briefing">Pedir o link no WhatsApp</a><a class="btn btn-sec" href="../#planos">Ver os planos</a></div>
     </section>
 
@@ -112,6 +112,18 @@
       </ol>
       <div class="acoes"><a class="btn" id="resumoZap" target="_blank" rel="noopener" data-ev="whatsapp|briefing">Mandar o resumo no WhatsApp</a><a class="btn btn-sec" href="../">Voltar ao site</a></div>
     </section>
+
+    <section id="saiu" hidden>
+      <h1 id="saiuTitulo" tabindex="-1">Você saiu do briefing</h1>
+      <p class="intro">O acesso foi encerrado em todos os aparelhos. O que você já tinha salvo continua guardado. Para voltar, peça um link novo no WhatsApp.</p>
+      <div class="acoes"><a class="btn btn-sec" href="../">Voltar ao site</a></div>
+    </section>
+
+    <div id="sessao" hidden>
+      <p class="aviso" id="erroSair" role="alert" hidden></p>
+      <p class="dica">Está em um computador que não é seu? Sair encerra o acesso em todos os aparelhos, e você precisa de um link novo para voltar.</p>
+      <div class="acoes"><button class="btn btn-sec" type="button" id="sair">Sair do briefing</button></div>
+    </div>
   </main>
 </body>
 </html>
