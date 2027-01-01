@@ -38,6 +38,7 @@ function combinar(mudou) {
 }
 
 const valorAtual = () => precos[$("plano").value]?.[periodo()] ?? null;
+const tabela = () => valorAtual() ?? planoDe($("plano").value)[periodo()] ?? null; // só para mostrar: quem cobra é o servidor
 
 function resumo(mudou) {
   combinar(mudou);
@@ -54,7 +55,7 @@ function resumo(mudou) {
     $("modeloVisto").querySelector("span").textContent = "Demonstração com negócio fictício. O seu site leva a sua marca, os seus textos e as suas fotos.";
   }
   $("periodo").hidden = !plano.compra;
-  const valor = valorAtual();
+  const valor = tabela();
   $("totalRotulo").textContent = !plano.compra ? "Total" : anual ? "Total por ano" : "Total por mês";
   $("total").textContent = !plano.compra ? "Na proposta" : valor ? reais(valor) : "Preço a definir";
   $("total").classList.toggle("sem-preco", plano.compra && !valor);
@@ -77,9 +78,9 @@ function escolherTela() {
   if (pagaAqui) return mostrar("formulario");
   const com = modelo ? `, partindo do modelo ${modelo.nome} (${modelo.tipo.toLowerCase()})` : "";
   $("conversarTitulo").textContent = plano.compra ? "Vamos fechar pelo WhatsApp" : "O Sob Medida começa por uma conversa";
-  $("conversarTexto").textContent = plano.compra ? "O pagamento pelo site ainda não está aberto para este plano. Mande a mensagem pronta e eu respondo com o valor e os próximos passos."
+  $("conversarTexto").textContent = plano.compra ? `O pagamento pelo site ainda não está aberto para este plano. Mande a mensagem pronta e eu respondo com ${tabela() ? "a forma de pagamento" : "o valor"} e os próximos passos.`
     : "Você conta o que precisa e recebe a proposta por escrito, com o que está incluído, o prazo e o valor.";
-  $("conversarBotao").href = zap(plano.compra ? `Olá! Quero assinar o plano ${plano.nome} (${periodo()})${com}.` : `Olá! Quero uma proposta do plano ${plano.nome}${com}.`);
+  $("conversarBotao").href = zap(plano.compra ? `Olá! Quero assinar o plano ${plano.nome} (${periodo()}${tabela() ? `, ${reais(tabela())}` : ""})${com}.` : `Olá! Quero uma proposta do plano ${plano.nome}${com}.`);
   $("conversarBotao").dataset.ev = "whatsapp|checkout";
   mostrar("conversar");
 }

@@ -99,8 +99,8 @@ const DADOS = {
     riscoAnual: "Um pagamento por ano. Se sair antes, recebe de volta o que sobrar.",
     mensagem: "Olá! Quero o plano {plano} ({periodo}). Pode me passar os detalhes?",
     itens: [
-      { id: "essencial", nome: "Essencial", para: "Para ser encontrado e receber contatos.", mensal: null, anual: null, botao: "Assinar o Essencial", inclui: ["Site de uma página, com a sua marca", "Botão de WhatsApp em todas as telas", "Hospedagem, certificado e segurança", "Ajustes todo mês"] },
-      { id: "profissional", nome: "Profissional", para: "Para mostrar tudo e receber pedidos.", mensal: null, anual: null, destaque: true, botao: "Assinar o Profissional", inclui: ["Tudo do Essencial", "Várias páginas ou catálogo", "Pedido ou formulário que chega no WhatsApp", "Textos de cada página preparados para o Google"] },
+      { id: "essencial", nome: "Essencial", para: "Para ser encontrado e receber contatos.", mensal: 12900, anual: 129000, botao: "Assinar o Essencial", inclui: ["Site de uma página, com a sua marca", "Botão de WhatsApp em todas as telas", "Hospedagem, certificado e segurança", "Ajustes todo mês"] },
+      { id: "profissional", nome: "Profissional", para: "Para mostrar tudo e receber pedidos.", mensal: 19900, anual: 199000, destaque: true, botao: "Assinar o Profissional", inclui: ["Tudo do Essencial", "Várias páginas ou catálogo", "Pedido ou formulário que chega no WhatsApp", "Textos de cada página preparados para o Google"] },
       { id: "sob-medida", nome: "Sob Medida", para: "Para vender ou atender pelo próprio site.", proposta: "Valor na proposta", risco: "Você só contrata depois de aprovar a proposta por escrito.", botao: "Pedir proposta", inclui: ["Tudo do Profissional", "Loja virtual, agenda ou área do cliente", "Ligação com o que você já usa, como planilha e Google Agenda", "Regras do seu atendimento"] },
     ],
     // Limites de cada plano, na ordem de "itens". Aparecem na página inicial e no resumo do checkout.

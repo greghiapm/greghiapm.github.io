@@ -320,7 +320,7 @@ function atualizarCsp(arq) {
 
 // Catálogo do checkout, lido pelo navegador e pelo servidor: só nomes e regras. O valor cobrado sai do banco.
 function gravarCatalogo(d) {
-  const planos = d.planos.itens.map((p, i) => ({ id: p.id, nome: p.nome, inclui: p.inclui, limites: d.planos.limites.map((l) => [l[0], l[i + 1]]), compra: !p.proposta }));
+  const planos = d.planos.itens.map((p, i) => ({ id: p.id, nome: p.nome, inclui: p.inclui, limites: d.planos.limites.map((l) => [l[0], l[i + 1]]), compra: !p.proposta, mensal: p.mensal || null, anual: p.anual || null }));
   const modelos = d.projetos.filter((p) => p.modelo).map((p) => ({ id: slug(p), nome: nomeDe(p), tipo: maiuscula(p.modelo), plano: p.plano, imagem: p.imagem }));
   if (new Set(modelos.map((m) => m.id)).size !== modelos.length) throw new Error("Dois modelos com o mesmo nome curto.");
   writeFileSync("lib/catalogo.js", `// Gerado por gerar.mjs a partir do dados.js e do lib/config.js. Não edite aqui.
