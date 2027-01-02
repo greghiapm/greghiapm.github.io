@@ -1,6 +1,7 @@
 # Páginas da loja: o index.html leva ao endereço limpo com 301 (sem isto a Cloudflare responde 307, temporário).
 # As demonstrações (/projetos/...) são tratadas em servidor/enderecos.js.
 /index.html / 301
+/sites-wix/index.html /criacao-de-sites/ 301
 # A página de sites Wix saiu do ar: quem chega por link antigo vai para a de criação de sites.
 /sites-wix /criacao-de-sites/ 301
 /sites-wix/* /criacao-de-sites/ 301
