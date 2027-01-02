@@ -1,45 +1,8 @@
-# Design System e regras de conversão: greghi.dev
+# greghi.dev: sites por assinatura para PMEs
 
-Regra obrigatória para o **greghi.dev**. Consolida a identidade visual, a eliminação de clichês de IA e os padrões de conversão por assinatura para PMEs brasileiras.
-
-O site usa CSS próprio, sem Tailwind: as classes citadas abaixo são referência de medida. As cores ficam em variáveis no topo do `style.css`; use sempre as variáveis, nunca um valor solto.
-
-## 1. Identidade e tokens (obrigatórios)
-
-- **Marca:** `greghi.dev`, engenharia de software e desenvolvimento web full-stack por assinatura, com SLA claro, termos de assinatura e cancelamento explícitos e prova operacional.
-- **Autoria visível de Ana Paula Mourão Greghi:** PENDENTE de confirmação. Até lá, não crie seção nem assinatura nova com o nome.
-- **Paleta (papéis estritos, sem inversão aleatória):** decidida em 02/01/2027: fica o bronze. Não use roxo nem lilás, mesmo que outro texto peça.
-
-| Papel | Variável | Valor |
-| --- | --- | --- |
-| Fundo base, respiro principal | `--fundo` | `#faf9f6` |
-| Contraste alto: texto principal e faixas de autoridade | `--texto`, `--caixa` | `#1f1d1a` |
-| Ação primária: só CTA dominante e estados ativos | `--acao` | `#eaa827` |
-| Superfície secundária: faixas de respiro e callouts discretos | `--superficie-2` | `#efece5` |
-| Acento editorial: linhas finas, números, bordas de ênfase | `--acento` | `#865a14` (no escuro, `#d9a95a`) |
-
-- Ao trocar uma cor, confira o contraste nos temas claro e escuro: no mínimo 4,5:1 em texto.
-- **Tipografia:**
-  - Títulos: `Manrope` (`600` a `800`, `tracking-tight`, `leading-[1.08]` nos títulos principais).
-  - Corpo e interface: `DM Sans` (`400` a `500`, `max-w-[65ch]` em parágrafos, legibilidade alta no celular). Vale também para botões, tabelas e formulários.
-
-## 2. Proibições visuais (eliminar aparência de template ou IA)
-
-- **Proibido:** `rounded-2xl`/`rounded-3xl` em excesso, sombras difusas (`shadow-lg`, `shadow-xl`), gradientes saturados, blobs decorativos, glassmorphism gratuito e ícones genéricos dentro de círculos.
-- **Proibido:** grades repetitivas de cards idênticos em sequência, réguas em cadeia (use uma linha por grupo e espaço entre os itens) e animações artificiais (`bounce`, `scale-105` em tudo, entradas lentas). Use bordas finas (cor do texto a cerca de 12%), geometria seca (`rounded-sm` ou `rounded-md`), layouts assimétricos (ex.: 4/8 colunas) e transições rápidas (150 a 200 ms).
-- **Proibido:** vender por jargão isolado de stack sem tradução de negócio, ou esconder regras de contratação.
-
-## 3. Arquitetura de conversão e rotas
-
-- **Hero (acima da dobra):** proposta direta para PMEs, contraste tipográfico nítido, **um único CTA dominante** para `/assinar`, com link secundário discreto para os exemplos, e leitura imediata no celular.
-- **Prova e confiança antes do preço:** blocos de *antes e depois* comentados (o problema resolvido, não só a imagem), seletor de nichos com prévia real e quebra de objeções (autoria do domínio e do código, textos, suporte, cancelamento, SLA).
-- **Escada de planos (`Essencial`, `Profissional`, `Sob Medida`):** diga *para quem* é cada plano, com alternador mensal/anual de leitura imediata e destaque contido no plano recomendado, por borda na cor de acento.
-- **Compra e pós-compra:** rotas `/assinar` (Pix e cartão tokenizado, preço validado no servidor) e `/onboarding` (briefing estruturado), com alvos de toque de pelo menos 44px e eventos do funil (ex.: GA4) sem degradar o desempenho.
-  - "Cartão tokenizado" aqui é a página segura do Asaas: nenhum dado de cartão passa por este site nem fica guardado nele.
-  - A versão em inglês não tem checkout: o CTA leva aos planos, e os planos, ao WhatsApp.
-
-## 4. Regra de execução para o agente
-
-- Em auditorias ou refatorações, liste primeiro os desvios visuais e de conversão encontrados, aplique alterações incrementais preservando segurança e rotas existentes, e sinalize lacunas de conteúdo real (cases, métricas, prints) em vez de inventar provas.
-
-O `README.md` explica como editar o conteúdo, gerar as páginas e testar.
+- Visual, texto ou conversão: use antes a skill `design-greghi`. CSS próprio, sem Tailwind; cores só pelas variáveis do `style.css`; contraste mínimo 4,5:1 nos dois temas.
+- Paleta decidida: fica o bronze; não use roxo nem lilás. PENDENTE: autoria de Ana Paula Mourão Greghi; não crie seção nem assinatura nova com o nome.
+- Sem sombra difusa, gradiente saturado, glassmorphism ou cards idênticos em série. Um só CTA dominante, para `/assinar`; em inglês, planos e depois WhatsApp.
+- Preço validado no servidor; cartão só na página do Asaas. Preserve segurança e rotas. Nunca invente provas: sinalize a lacuna.
+- Auditoria: liste os desvios antes de editar. Não edite trechos `<!-- gerado -->`: mude a fonte e rode `npm run gerar`, `npm run conferir` e `npm run testar`.
+- O `README.md` explica como editar o conteúdo, gerar as páginas e testar.
