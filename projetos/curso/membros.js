@@ -107,7 +107,7 @@ const VIEWS = {
         <button class="btn" type="submit">Entrar</button>
         <a href="#/recuperar">Esqueci minha senha</a>
       </form>
-      <p class="dica">Ainda não é aluno? <a href="index.html#oferta">Conheça a Trilha Aquarela</a>.</p>${NOTA_SEG}</div>`;
+      <p class="dica">Ainda não é aluno? <a href="./#oferta">Conheça a Trilha Aquarela</a>.</p>${NOTA_SEG}</div>`;
     avisoLogin = '';
     $('f-login').addEventListener('submit', async (e) => {
       e.preventDefault(); $('lg-erro').textContent = '';

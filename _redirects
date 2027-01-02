@@ -1,0 +1,4 @@
+# Páginas da loja: o index.html leva ao endereço limpo com 301 (sem isto a Cloudflare responde 307, temporário).
+# As demonstrações (/projetos/...) são tratadas em servidor/enderecos.js.
+/index.html / 301
+/:pasta/index.html /:pasta/ 301

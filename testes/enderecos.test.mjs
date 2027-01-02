@@ -10,6 +10,12 @@ test("demonstração no endereço da loja vai para o dos modelos, com caminho e 
   assert.equal(vai("https://www.greghi.dev/projetos/curso/membros.html"), "https://modelos.greghi.dev/projetos/curso/membros.html");
   assert.equal(vai("https://modelos.greghi.dev/projetos/cafe/"), null);
 });
+test("index.html de uma demonstração vai direto para a página final, em um salto", () => {
+  for (const base of ["https://greghi.dev", "https://www.greghi.dev", "https://modelos.greghi.dev"]) {
+    assert.equal(vai(base + "/projetos/piano/index.html?a=1"), "https://modelos.greghi.dev/projetos/piano/?a=1");
+  }
+  assert.equal(vai("https://modelos.greghi.dev/projetos/piano/"), null);
+});
 test("loja, checkout e briefing não abrem no endereço dos modelos", () => {
   for (const p of ["/", "/en/", "/assinar/?plano=essencial", "/onboarding/", "/projetos-falsos/"]) {
     assert.equal(vai("https://modelos.greghi.dev" + p), "https://greghi.dev" + p);

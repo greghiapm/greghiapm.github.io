@@ -9,11 +9,15 @@ const HOSTS_DA_LOJA = new Set(['greghi.dev', 'www.greghi.dev']);
 const eModelo = (caminho) => /^\/projetos(\/|$)/.test(caminho);
 
 /* Endereço para onde o pedido deve ir, ou null se ele já está no lugar certo.
+   O index.html sai aqui mesmo, para a página final abrir em um salto só (as páginas da loja fazem isso no _redirects).
    Em outros endereços (computador, prévia da Cloudflare) nada é separado. */
 export function destino(url) {
   const { hostname, pathname, search } = url;
-  if (HOSTS_DA_LOJA.has(hostname) && eModelo(pathname)) return MODELOS + pathname + search;
-  if (hostname === new URL(MODELOS).hostname && !eModelo(pathname)) return LOJA + pathname + search;
+  const noDosModelos = hostname === new URL(MODELOS).hostname;
+  if (eModelo(pathname)) {
+    const limpo = pathname.replace(/\/index\.html$/, '/');
+    if (HOSTS_DA_LOJA.has(hostname) || (noDosModelos && limpo !== pathname)) return MODELOS + limpo + search;
+  } else if (noDosModelos) return LOJA + pathname + search;
   return null;
 }
 
