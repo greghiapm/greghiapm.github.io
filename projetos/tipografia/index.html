@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-OkS53+/Ugs9DiRjKjtQUKKAomTL8NfnIHPmkN5VBFYs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uAiyJtxpac3cRGTMxY8c1uYA8BrM4NrUquO0iqPie88=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para gráfica e produtos personalizados | Prensa</title>
 <meta name="description" content="Site demonstrativo de uma oficina fictícia de letterpress: digite o texto, veja a prova impressa e calcule o orçamento.">
@@ -100,6 +100,7 @@ footer small{font-size:14px;color:#d6ddff}
 @media(max-width:860px){.acv .foto{height:64vw}.hero,.two,.acv,.ofi{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.of{grid-template-columns:minmax(0,1fr);gap:14px}.of button{justify-self:start}}
 @media(max-width:560px){.flow div{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
+<link rel="stylesheet" href="../comum/pedido.css">
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://modelos.greghi.dev/projetos/tipografia/","url":"https://modelos.greghi.dev/projetos/tipografia/","name":"Modelo de site para gráfica e produtos personalizados | Prensa","description":"Site demonstrativo de uma oficina fictícia de letterpress: digite o texto, veja a prova impressa e calcule o orçamento.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
@@ -146,6 +147,7 @@ footer small{font-size:14px;color:#d6ddff}
     <label for="qtd">Tiragem: <span id="qv"></span><input id="qtd" type="range" min="50" max="500" step="50" value="150"></label>
     <fieldset><legend>Cores</legend><div class="chips" id="cores" style="--x:1"></div></fieldset>
     <div class="sum"><b id="tot"></b><span id="un"></span><span id="pz"></span></div>
+    <button class="btn" type="button" id="pedir">Pedir esta impressão</button>
   </div>
 </div></section>
 
@@ -162,6 +164,7 @@ footer small{font-size:14px;color:#d6ddff}
   <small>Oficina fictícia, criada como projeto de portfólio. Preços, datas e vagas são exemplos. <a href="https://greghi.dev/#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#tipografia">Créditos das fotos</a></small>
 </div></footer>
 
+<script src="../comum/pedido.js"></script>
 <script>
 {
 const fams=[
@@ -218,7 +221,8 @@ const sab=[],d=new Date();d.setHours(12);
 while(sab.length<3){d.setDate(d.getDate()+1);if(d.getDay()===6)sab.push(new Date(d))}
 const ocup=[7,4,8];
 $('ofs').innerHTML=sab.map((s,i)=>{const l=8-ocup[i];return`<div class="of"><div><b>${s.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</b><span>Sábado, das 9h às 13h</span></div><div><div class="lugares" aria-hidden="true">${Array.from({length:8},(_,n)=>`<i class="${n<ocup[i]?'cheio':''}"></i>`).join('')}</div><span>${l?`${l} de 8 vagas livres`:'Turma completa'}</span></div><button class="btn" type="button" data-i="${i}" data-l="${l}">${l?'Reservar vaga':'Entrar na lista de espera'}</button></div>`}).join('');
-$('ofs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const dia=sab[b.dataset.i].toLocaleDateString('pt-BR',{day:'numeric',month:'long'});$('ofmsg').textContent=+b.dataset.l?`Vaga de ${dia} separada só nesta demonstração: o site é fictício e nada foi enviado.`:`Turma de ${dia} completa: seu nome entraria na lista de espera, só nesta demonstração. Nada foi enviado.`}});
+$('ofs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const dia=sab[b.dataset.i].toLocaleDateString('pt-BR',{day:'numeric',month:'long'});Pedido.mostrar($('ofmsg'),Pedido.texto(+b.dataset.l?'Olá! Quero uma vaga na oficina.':'Olá! Quero entrar na lista de espera da oficina.',[['Dia',`${dia}, sábado, das 9h às 13h`]]))}});
+$('pedir').addEventListener('click',()=>Pedido.mostrar($('pedir'),Pedido.texto('Olá! Quero pedir uma impressão.',[['Peça',prods[$('prod').value].n],['Tiragem',`${$('qtd').value} unidades`],['Cores',cores.find(c=>c.id===st.cor).n],['Linha principal',$('txt').value],['Linha de baixo',$('txt2').value],['Tipos',fams.find(f=>f.id===st.fam).n],['Tinta',tintas.find(x=>x.id===st.tin).n],['Papel',papeis.find(x=>x.id===st.pap).n],['Total estimado',$('tot').textContent],['Prazo',$('pz').textContent]])));
 }
 </script>
 <!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="https://greghi.dev/criacao-de-sites/" target="_top">Criação de sites</a> <a href="https://greghi.dev/#projetos" target="_top">Ver todos os modelos</a></p><!-- /gerado:modelo-faixa -->

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-OddonNGYEuP2ofyfwnmAwhzoQpbtwMVYQxlhJXphmn0=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-f80pJbRI1yzEIo7YvdeA/i1FzA3ZAHglmIQZEoYsSJs=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QvDMSxnlsv6cH87mv9BoouazpRYsOYMtxTkH5vNnqzg=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-rkm9X46uQm9G89y5lzpQ7UcX7KbUBpi81h4mnkZw3pY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para escritório de arquitetura com portfólio de obras | Vão Livre</title>
@@ -110,7 +110,6 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
 .opcoes input{width:18px;min-height:0;height:18px;accent-color:var(--planta)}
 .opcoes label:has(input:checked){border-color:var(--planta);background:var(--planta2)}
 #a-ok{font-size:15px;color:var(--suave);min-height:1.4em}
-.mensagem{background:#E7F5D9;color:#1B3A12;border-radius:4px 14px 14px 14px;padding:12px 14px;white-space:pre-wrap;font-size:15px;line-height:1.45}
 footer{background:var(--tinta);color:#fff;padding-block:40px}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:baseline}
 footer p{color:#B9C0C8;font-size:15px;max-width:62ch}
@@ -119,10 +118,11 @@ footer p{color:#B9C0C8;font-size:15px;max-width:62ch}
 @media(max-width:560px){.obras,.campos{grid-template-columns:minmax(0,1fr)}.topo .btn{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../comum/pedido.css">
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://modelos.greghi.dev/projetos/arquitetura/","url":"https://modelos.greghi.dev/projetos/arquitetura/","name":"Modelo de site para escritório de arquitetura com portfólio de obras | Vão Livre","description":"Site demonstrativo de um escritório de arquitetura fictício: projetos com filtro e ficha de cada obra, etapas do trabalho e pedido de orçamento pelo WhatsApp.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
-<div class="aviso">Site demonstrativo de portfólio. O escritório e os projetos são fictícios, e nenhum pedido é enviado.</div>
+<div class="aviso">Site demonstrativo de portfólio. O escritório e os projetos são fictícios, e a mensagem só sai se você enviar.</div>
 
 <nav class="topo" aria-label="Principal"><div class="in">
   <a class="marca" href="#inicio"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="10" width="24" height="16" fill="none" stroke="#1E46C7" stroke-width="3"/><path d="M2 10 L14 2 L26 10" fill="none" stroke="#1E46C7" stroke-width="3"/><rect x="11" y="16" width="6" height="10" fill="#D2582A"/></svg>Vão Livre</a>
@@ -196,7 +196,6 @@ footer p{color:#B9C0C8;font-size:15px;max-width:62ch}
       <label>WhatsApp<input id="a-fone" inputmode="tel" autocomplete="tel-national" placeholder="(14) 91234-5678"></label>
       <button class="btn" type="submit">Montar mensagem</button>
       <p id="a-ok" role="status" aria-live="polite"></p>
-      <div id="a-msg" hidden></div>
     </form>
   </div>
 </div></section>
@@ -206,6 +205,7 @@ footer p{color:#B9C0C8;font-size:15px;max-width:62ch}
   <b>Vão Livre Arquitetura</b>
   <p>Escritório fictício, criado para demonstração. Os projetos, nomes e lugares desta página não existem. <a href="https://greghi.dev/#projetos">Voltar ao portfólio</a>.</p>
 </div></footer>
+<script src="../comum/pedido.js"></script>
 <script>{
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -280,7 +280,7 @@ $('pedido').addEventListener('submit', (e) => {
   e.preventDefault();
   const nome = $('a-nome'), fone = $('a-fone'), area = $('a-area'), cidade = $('a-cidade');
   [nome, fone, area, cidade].forEach((c) => c.removeAttribute('aria-invalid'));
-  const erro = (c, t) => { c.setAttribute('aria-invalid', 'true'); c.focus(); $('a-ok').textContent = t; $('a-msg').hidden = true; };
+  const erro = (c, t) => { c.setAttribute('aria-invalid', 'true'); c.focus(); $('a-ok').textContent = t; };
   const m2 = parseInt(area.value, 10);
   if (!(m2 >= 10 && m2 <= 5000)) return erro(area, 'Digite a área aproximada em m², por exemplo 150.');
   if (cidade.value.trim().length < 2) return erro(cidade, 'Digite a cidade da obra.');
@@ -288,11 +288,10 @@ $('pedido').addEventListener('submit', (e) => {
   if (fone.value.replace(/\D/g, '').length < 10) return erro(fone, 'Digite o WhatsApp com DDD, por exemplo (14) 91234-5678.');
   const sit = document.querySelector('input[name=situacao]:checked').value;
   const etapa = document.querySelector('input[name=etapa]:checked').value;
-  const texto = `Olá! Quero um orçamento de projeto.\nTipo: ${$('a-tipo').value}\nSituação: ${sit}\nÁrea aproximada: ${m2} m²\nCidade da obra: ${cidade.value.trim()}\nQuero: ${etapa}\nNome: ${nome.value.trim()}`;
-  $('a-ok').textContent = 'É uma demonstração e nada foi enviado. O escritório receberia esta mensagem no WhatsApp:';
-  $('a-msg').innerHTML = '<p class="mensagem"></p>';
-  $('a-msg').firstChild.textContent = texto;
-  $('a-msg').hidden = false;
+  $('a-ok').textContent = '';
+  Pedido.mostrar($('a-ok'), Pedido.texto('Olá! Quero um orçamento de projeto.', [
+    ['Tipo', $('a-tipo').value], ['Situação', sit], ['Área aproximada', `${m2} m²`], ['Cidade da obra', cidade.value], ['Quero', etapa], ['Nome', nome.value], ['WhatsApp', fone.value],
+  ]));
 });
 
 desenharFiltros();

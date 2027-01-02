@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-PwrHvboxLMUz+ytWdgAWX9bj8NBPMpPueiJtNeZjwGg=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-oVURu2LGf+wWatXgeqqwAPRrEhOJGnesXfGwWDLZavg=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HLqWB+fuFD8O4ytJMHQgordr1LHFIPToyTzigoqh7E4=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-LORuA0DukLbgprge09of/FLToP7Wyyhh/ScEaewaQ2U=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para pousada com reserva pelo WhatsApp | Pousada Remanso</title>
@@ -111,7 +111,6 @@ a{color:inherit}
 .conta .btn:hover{background:#F6BC62}
 .conta .btn:disabled{background:var(--sol)}
 #r-ok{font-size:16px;color:#F6D48E;min-height:1.5em}
-.mensagem{background:#E7F5D9;color:#1B3A12;border-radius:4px var(--r) var(--r) var(--r);padding:12px 14px;white-space:pre-wrap;font-size:16px;line-height:1.45;margin-top:4px}
 
 .branca{background:var(--branco)}
 .dupla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
@@ -141,6 +140,7 @@ footer p{color:#C4D8D3;font-size:16px;max-width:60ch}
 @media(max-width:480px){.regras dl{grid-template-columns:minmax(0,1fr);gap:4px}.regras dd{margin-bottom:18px}.topo .btn{padding:0 16px}.quarto{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto;padding:12px}.quarto img{grid-column:1/-1;grid-row:auto;height:auto;aspect-ratio:8/5;margin-bottom:8px}.quarto p{grid-column:2}.quarto .preco{grid-column:2;text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../comum/pedido.css">
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://modelos.greghi.dev/projetos/pousada/","url":"https://modelos.greghi.dev/projetos/pousada/","name":"Modelo de site para pousada com reserva pelo WhatsApp | Pousada Remanso","description":"Site demonstrativo de uma pousada fictícia à beira do rio: calendário de diárias com datas ocupadas, preço por temporada e pedido de reserva pelo WhatsApp.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
@@ -182,7 +182,6 @@ footer p{color:#C4D8D3;font-size:16px;max-width:60ch}
         <label for="r-fone">WhatsApp<input id="r-fone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(14) 90000-0000"></label>
         <button class="btn" type="submit" id="r-ir" disabled>Pedir reserva</button>
         <p id="r-ok" role="status"></p>
-        <div id="r-msg" hidden></div>
       </form>
     </aside>
   </div>
@@ -228,6 +227,7 @@ footer p{color:#C4D8D3;font-size:16px;max-width:60ch}
   <p>Estrada da Balsa, km 4 (endereço de exemplo). WhatsApp (14) 95555-0163. Projeto demonstrativo de portfólio: a pousada não existe. <a href="https://greghi.dev/#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#pousada">Créditos das fotos</a></p>
 </div></footer>
 
+<script src="../comum/pedido.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -299,7 +299,7 @@ $('meses').addEventListener('click', (e) => {
   const t = +b.dataset.t;
   if (st.ini && !st.fim && t > st.ini) st.fim = t;
   else { st.ini = t; st.fim = null; }
-  $('r-msg').hidden = true; $('r-ok').textContent = '';
+  $('r-ok').textContent = '';
   tudo();
   const mesmo = $('meses').querySelector(`[data-t="${t}"]`);
   if (mesmo) mesmo.focus();
@@ -364,15 +364,15 @@ $('pedido').addEventListener('submit', (e) => {
   e.preventDefault();
   const nome = $('r-nome'), fone = $('r-fone');
   [nome, fone].forEach((c) => c.removeAttribute('aria-invalid'));
-  const erro = (c, t) => { c.setAttribute('aria-invalid', 'true'); c.focus(); $('r-ok').textContent = t; $('r-msg').hidden = true; };
+  const erro = (c, t) => { c.setAttribute('aria-invalid', 'true'); c.focus(); $('r-ok').textContent = t; };
   if (nome.value.trim().length < 3) return erro(nome, 'Digite seu nome completo.');
   if (fone.value.replace(/\D/g, '').length < 10) return erro(fone, 'Digite o WhatsApp com DDD, por exemplo (14) 91234-5678.');
   const l = listaNoites(), a = avaliar(st.quarto, l);
-  const texto = `Olá! Quero fazer uma reserva.\nQuarto: ${QUARTOS[st.quarto].nome}\nEntrada: ${longa(new Date(st.ini))}\nSaída: ${longa(new Date(st.fim))} (${plural(l.length, 'diária', 'diárias')})\nHóspedes: ${st.pessoas}\nTotal: ${brl(a.total)}\nNome: ${nome.value.trim()}`;
-  $('r-ok').textContent = 'É uma demonstração e nada foi enviado. A pousada receberia esta mensagem no WhatsApp:';
-  $('r-msg').innerHTML = '<p class="mensagem"></p>';
-  $('r-msg').firstChild.textContent = texto;
-  $('r-msg').hidden = false;
+  $('r-ok').textContent = '';
+  Pedido.mostrar($('r-ok'), Pedido.texto('Olá! Quero fazer uma reserva.', [
+    ['Quarto', QUARTOS[st.quarto].nome], ['Entrada', longa(new Date(st.ini))], ['Saída', `${longa(new Date(st.fim))} (${plural(l.length, 'diária', 'diárias')})`],
+    ['Hóspedes', st.pessoas], ['Total', brl(a.total)], ['Nome', nome.value], ['WhatsApp', fone.value],
+  ]));
 });
 
 tudo();

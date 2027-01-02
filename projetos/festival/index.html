@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5UT7rkSw56z8JbSpI27sjVUKAl/2p1thFLQ7wr66sWs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WeQ2KfO4zseIb4o8j10m1qjZosK5m1TxkH1Nt1Po3XY=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para festival e evento com ingressos | Ponteio</title>
 <meta name="description" content="Site demonstrativo de um festival fictício de viola caipira: programação por palco, agenda pessoal e venda de ingressos.">
@@ -101,6 +101,7 @@ footer small{font-size:14px}
   header .in,.chegar{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+<link rel="stylesheet" href="../comum/pedido.css">
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://modelos.greghi.dev/projetos/festival/","url":"https://modelos.greghi.dev/projetos/festival/","name":"Modelo de site para festival e evento com ingressos | Ponteio","description":"Site demonstrativo de um festival fictício de viola caipira: programação por palco, agenda pessoal e venda de ingressos.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
@@ -139,7 +140,7 @@ footer small{font-size:14px}
   <div class="cart">
     <span>Total</span><b id="tot">R$ 0,00</b>
     <span id="cnt" aria-live="polite">Nenhum ingresso escolhido</span>
-    <button class="btn" type="button" id="buy" disabled>Comprar</button>
+    <button class="btn" type="button" id="buy" disabled>Pedir ingressos</button>
     <p id="msg" role="status"></p>
   </div>
 </div></section>
@@ -160,6 +161,7 @@ footer small{font-size:14px}
   <small>Festival fictício, criado como projeto de portfólio. Artistas, local, horários e preços são inventados. <a href="https://greghi.dev/#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#festival">Créditos das fotos</a></small>
 </div></footer>
 
+<script src="../comum/pedido.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -224,7 +226,7 @@ const drawT=()=>{
   $('buy').disabled=!n;
 };
 $('tick').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,Math.min(10,q[i]+ +b.dataset.d));$('msg').textContent='';drawT();$('tick').querySelector(`[data-i="${i}"][data-d="${b.dataset.d}"]`).focus()});
-$('buy').addEventListener('click',()=>{$('msg').textContent='Compra simulada: o festival é fictício e nada foi cobrado.'});
+$('buy').addEventListener('click',()=>{Pedido.mostrar($('msg'),Pedido.texto('Olá! Quero ingressos para o Festival Ponteio.',[...T.map((t,i)=>[t.n,q[i]?`${q[i]} × ${brl(t.p)}`:'']),['Total',$('tot').textContent]]))});
 drawT();
 }
 </script>

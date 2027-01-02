@@ -46,6 +46,13 @@ Abra o `index.html` com dois cliques no navegador.
 
 Para atualizar depois: edite, `git add .`, `git commit -m "..."`, `git push`.
 
+## Módulos dos modelos (`projetos/comum/`)
+
+- `pedido.js` e `pedido.css`: montam a mensagem, mostram para a pessoa conferir e abrem o WhatsApp. O site não guarda nem
+  envia nada. No site de um cliente, ponha o número na etiqueta: `<script src="pedido.js" data-whats="55DDDNUMERO">`.
+- `midia.js`: fotos enviadas por quem cuida do site, em modo de demonstração (IndexedDB). O contrato de cada foto está no
+  início do arquivo e vale também para o modo cliente, em que `key` aponta para o armazenamento daquele cliente.
+
 ## Segurança das demonstrações com login
 As demos com login ou acesso restrito (`projetos/cafe`, `projetos/curso`, `projetos/morada-serra` e o PIN do painel em
 `projetos/delivery`) usam o mesmo arquivo `projetos/comum/seguranca.js`. Tudo roda só no navegador e os dados ficam no

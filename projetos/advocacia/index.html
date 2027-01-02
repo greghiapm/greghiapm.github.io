@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9/uTezUUG68svSsAKHgxrH5Ree7T/qkSd26sqMVfU2g=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-idUkdOiQk8id0rCG6MoIBw8ITXIOOieyQAperiIQEcg=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qrHhSuvnCMnBVQCY+E0rLN05EyHT1RUI66Go6DVPEHk=' https://static.cloudflareinsights.com; style-src 'self' 'sha256-idUkdOiQk8id0rCG6MoIBw8ITXIOOieyQAperiIQEcg=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para advogado e escritório de advocacia | Queiroga &amp; Amarante</title>
@@ -147,10 +147,11 @@ footer .fim{grid-column:1/-1;border-top:1px solid #33433F;padding-top:18px;font-
 @media(max-width:480px){.topo .in{gap:12px}.topo .btn{padding:0 12px;font-size:15px;min-height:44px}.marca{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../comum/pedido.css">
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://modelos.greghi.dev/projetos/advocacia/","url":"https://modelos.greghi.dev/projetos/advocacia/","name":"Modelo de site para advogado e escritório de advocacia | Queiroga & Amarante","description":"Site demonstrativo de um escritório de advocacia fictício: triagem do caso com lista de documentos, áreas de atuação, equipe e agendamento da primeira conversa.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
-<div class="aviso">Site demonstrativo de portfólio. O escritório e os advogados são fictícios e nenhum dado é enviado.</div>
+<div class="aviso">Site demonstrativo de portfólio. O escritório e os advogados são fictícios e a mensagem só sai se você enviar.</div>
 
 <nav class="topo" aria-label="Principal"><div class="in">
   <a class="marca" href="#inicio">Queiroga &amp; Amarante <span>Advogados</span></a>
@@ -243,6 +244,7 @@ footer .fim{grid-column:1/-1;border-top:1px solid #33433F;padding-top:18px;font-
   <p class="fim">Projeto demonstrativo de portfólio: o escritório não existe e os textos e prazos são ilustrativos e não substituem a orientação de um advogado. <a href="https://greghi.dev/#projetos">Voltar ao portfólio</a></p>
 </div></footer>
 
+<script src="../comum/pedido.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -392,7 +394,12 @@ $('ag-form').addEventListener('submit', (e) => {
   const digitos = fone.value.replace(/\D/g, '').length;
   if (digitos < 10) return erro(fone, 'Digite o WhatsApp com DDD, por exemplo (14) 91234-5678.');
   if (!aceite.checked) { aceite.focus(); return erro(null, 'Marque a autorização para usarmos seus dados no agendamento.'); }
-  $('ag-ok').textContent = `Pedido montado para ${porExtenso(dias[ag.dia])}, às ${ag.hora}. Este site é uma demonstração e nada foi enviado.`;
+  $('ag-ok').textContent = '';
+  // só o assunto vai na mensagem: o relato e os documentos ficam para a conversa com o advogado
+  Pedido.mostrar($('ag-ok'), Pedido.texto('Olá! Quero marcar a primeira conversa.', [
+    ['Assunto', $('ag-area').value], ['Dia', porExtenso(dias[ag.dia])], ['Horário', ag.hora], ['Como', document.querySelector('[name=modo]:checked').value],
+    ['Com', CASOS.find((x) => x.area === $('ag-area').value).adv], ['Nome', nome.value], ['WhatsApp', fone.value],
+  ]));
 });
 
 passo1(false);

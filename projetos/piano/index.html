@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-pME4S35ll5RzoydPpOGg5QqIcM+v5kaREoGX3FDbMJM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rrV/NMNg0Ep1cjQsPVCPuReHOtZWtDxG26j6xdC+PcA=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site com agendamento online para serviços | Lá 440</title>
 <meta name="description" content="Site demonstrativo de um afinador de pianos fictício, com agendamento online por dia, horário e região.">
@@ -97,6 +97,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;al
 footer small{font-size:14px;color:#c9c9c4}
 @media(max-width:860px){header .top{grid-template-columns:minmax(0,1fr);gap:0;margin-inline:calc(-1*max(5vw,16px))}header .top>div{padding:24px max(5vw,16px) 28px}header .foto{order:-1;height:72vw}.step,.sum,.quando{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
 </style>
+<link rel="stylesheet" href="../comum/pedido.css">
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://modelos.greghi.dev/projetos/piano/","url":"https://modelos.greghi.dev/projetos/piano/","name":"Modelo de site com agendamento online para serviços | Lá 440","description":"Site demonstrativo de um afinador de pianos fictício, com agendamento online por dia, horário e região.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
@@ -140,7 +141,7 @@ footer small{font-size:14px;color:#c9c9c4}
     <form id="f">
       <label for="nome">Nome<input id="nome" required pattern=".*\S.*" autocomplete="name"></label>
       <label for="tel">WhatsApp<input id="tel" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000" aria-describedby="ok"></label>
-      <button class="btn" type="submit" id="go" disabled>Confirmar agendamento</button>
+      <button class="btn" type="submit" id="go" disabled>Pedir este horário</button>
       <p id="ok" role="status"></p>
     </form>
   </div>
@@ -164,6 +165,7 @@ footer small{font-size:14px;color:#c9c9c4}
   <small>Serviço fictício, criado como projeto de portfólio. Preços e horários são exemplos. (11) 5555-0440. <a href="https://greghi.dev/#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#piano">Créditos das fotos</a></small>
 </div></footer>
 
+<script src="../comum/pedido.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -233,7 +235,9 @@ const sum=()=>{
 };
 $('f').addEventListener('submit',e=>{e.preventDefault();const dig=$('tel').value.replace(/\D/g,'');
   if(dig.length<10||dig.length>11){$('ok').textContent='Digite o WhatsApp com DDD, por exemplo (11) 91234-5678.';$('tel').setAttribute('aria-invalid','true');$('tel').focus();return}
-  $('tel').removeAttribute('aria-invalid');$('ok').textContent='Agendamento montado só nesta demonstração: o serviço é fictício e nada foi enviado.'});
+  $('tel').removeAttribute('aria-invalid');$('ok').textContent='';
+  const s=svcs.find(x=>x.id===st.svc);
+  Pedido.mostrar($('ok'),Pedido.texto('Olá! Quero marcar uma visita.',[['Serviço',s.n],['Região',regs[st.reg][0]],['Dia',new Date(st.day).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})],['Horário',st.slot],['Total com deslocamento',brl(s.p+regs[st.reg][1])],['Nome',$('nome').value],['WhatsApp',$('tel').value]]))});
 drawSvc();drawCal();drawSlots();sum();
 }
 </script>

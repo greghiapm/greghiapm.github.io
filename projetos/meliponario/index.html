@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-VkrCqujKn4dFLGbTT52pA1er4HtprjrW1G8JennMBMU=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GN2eFtD6MYn3aX9mMXWmVvqG3HSCWWWL+gPzGW5w5Yg=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de loja virtual de mel e produtos artesanais | Guaraipo</title>
 <meta name="description" content="Loja fictícia de mel de abelhas sem ferrão, com perfil de sabor de cada mel, sacola e calendário de colheita.">
@@ -103,6 +103,7 @@ footer small{font-size:14px;color:#cfe2cf}
 @media(max-width:860px){.hero,.two,.adote{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.cr{grid-template-columns:minmax(0,1fr)}.months{margin-left:0}}
 @media(max-width:480px){.months span:nth-child(even){visibility:hidden}}
 </style>
+<link rel="stylesheet" href="../comum/pedido.css">
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://modelos.greghi.dev/projetos/meliponario/","url":"https://modelos.greghi.dev/projetos/meliponario/","name":"Modelo de loja virtual de mel e produtos artesanais | Guaraipo","description":"Loja fictícia de mel de abelhas sem ferrão, com perfil de sabor de cada mel, sacola e calendário de colheita.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
@@ -169,6 +170,7 @@ footer small{font-size:14px;color:#cfe2cf}
   <div class="buy"><button class="btn" type="button" id="fin">Finalizar pedido</button><button class="x" type="button" id="fechar" style="padding:0 16px;font-size:16px">Fechar</button></div>
 </div></dialog>
 
+<script src="../comum/pedido.js"></script>
 <script>
 {
 const meis=[
@@ -215,7 +217,11 @@ det.addEventListener('click',e=>{if(e.target.id!=='add')return;bag[sel]=(bag[sel
 $('items').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;bag[b.dataset.k]=Math.max(0,bag[b.dataset.k]+ +b.dataset.d);drawBag();($('items').querySelector(`[data-k="${b.dataset.k}"][data-d="${b.dataset.d}"]`)||$('fin')).focus()});
 bagBtn.addEventListener('click',()=>{$('cmsg').textContent='';drawBag();dlg.showModal()});
 $('fechar').addEventListener('click',()=>dlg.close());
-$('fin').addEventListener('click',()=>{$('cmsg').textContent=Object.values(bag).some(v=>v>0)?'Pedido montado só nesta demonstração: o meliponário é fictício e nada foi cobrado.':'Ponha ao menos um pote na sacola.'});
+$('fin').addEventListener('click',()=>{
+  const ids=Object.keys(bag).filter(k=>bag[k]>0);
+  $('cmsg').textContent=ids.length?'':'Ponha ao menos um pote na sacola.';
+  if(ids.length)Pedido.mostrar($('cmsg'),Pedido.texto('Olá! Quero fazer um pedido de mel.',[...ids.map(k=>{const m=meis.find(x=>x.id===k);return['',`${bag[k]} × ${m.n}, ${brl(m.p)} cada`]}),['Total sem a entrega',$('tt').textContent]]));
+});
 drawBag();
 
 const pot=(x,y,r,c,lab)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.2}" fill="${c}" stroke="#7a4a1c" stroke-width="2.5"/><ellipse cx="${x-r*.35}" cy="${y-r*.45}" rx="${r*.25}" ry="${r*.35}" fill="#fff" opacity=".45"/>`;
@@ -248,7 +254,7 @@ cal.innerHTML=meis.map(m=>{let[a,b]=m.col;const seg=(s,e,cls)=>`<span class="${c
   return`<div class="cr"><b>${m.n}</b><div class="ct">${parts.join('')}</div></div>`}).join('');
 document.querySelector('.months').innerHTML=meses.map(m=>`<span>${m}</span>`).join('');
 
-$('adotar').addEventListener('click',()=>{$('msg').textContent='Adoção registrada só nesta demonstração: o meliponário é fictício e nada foi cobrado.'});
+$('adotar').addEventListener('click',()=>{Pedido.mostrar($('msg'),Pedido.texto('Olá! Quero adotar uma caixa de abelhas.',[['Valor',`${brl(480)} por ano`]]))});
 }
 </script>
 <!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="https://greghi.dev/criacao-de-loja-virtual/" target="_top">Criação de loja virtual</a> <a href="https://greghi.dev/#projetos" target="_top">Ver todos os modelos</a></p><!-- /gerado:modelo-faixa -->

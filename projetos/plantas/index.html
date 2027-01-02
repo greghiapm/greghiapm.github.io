@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XtTZ8GMPapiZcQ4nUj7mMMo1AEHRr8Nh6eNoko/g8Tk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Xh7+suuzgPNhulzyqkQmaRtXaSZyxU0pTKqhSTKvaE4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de loja de plantas com quiz de recomendação | Folha Alta</title>
 <meta name="description" content="Loja fictícia de plantas com um teste de quatro perguntas que indica as espécies certas para a casa do cliente.">
@@ -88,6 +88,7 @@ footer small{font-size:14px}
 @media(max-width:860px){header .in{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.clin{grid-template-columns:minmax(0,1fr)}#scene img{aspect-ratio:1.6}}
 @media(prefers-reduced-motion:no-preference){.ray{transition:opacity .5s}.cat{transition:opacity .4s}}
 </style>
+<link rel="stylesheet" href="../comum/pedido.css">
 <!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://modelos.greghi.dev/projetos/plantas/","url":"https://modelos.greghi.dev/projetos/plantas/","name":"Modelo de loja de plantas com quiz de recomendação | Folha Alta","description":"Loja fictícia de plantas com um teste de quatro perguntas que indica as espécies certas para a casa do cliente.","inLanguage":"pt-BR","isPartOf":{"@id":"https://greghi.dev/#site"},"author":{"@type":"Person","@id":"https://greghi.dev/#pessoa","name":"Ana Paula Mourão Greghi","url":"https://greghi.dev/"}}</script><!-- /gerado:modelo-head -->
 </head>
 <body>
@@ -126,6 +127,7 @@ footer small{font-size:14px}
   <small>Loja fictícia, criada como projeto de portfólio. Preços são exemplos. Em caso de dúvida sobre toxicidade, consulte o veterinário. <a href="https://greghi.dev/#projetos">Voltar ao portfólio</a>. <a href="../comum/creditos.html#plantas">Créditos das fotos</a></small>
 </div></footer>
 
+<script src="../comum/pedido.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -179,6 +181,7 @@ const rank=()=>{
   }).sort((a,b)=>b.m-a.m);
   return{ok:sc.filter(p=>!(A.pet==='sim'&&p.tx)),bad:A.pet==='sim'?sc.filter(p=>p.tx&&p.m>=50):[]};
 };
+const indicadas=()=>{const {ok}=rank(),bons=ok.filter(p=>p.m>=50);return(bons.length>1?bons:ok.slice(0,2)).slice(0,4)};
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const draw=()=>{
   const prog=`<div class="prog">${Q.map((_,i)=>`<i class="${i<step||step>=4?'on':''}"></i>`).join('')}</div>`;
@@ -186,7 +189,7 @@ const draw=()=>{
     const q=Q[step];
     $('quiz').innerHTML=`${prog}<span class="qn">Pergunta ${step+1} de 4</span><h3>${q.t}</h3><div class="ans">${q.o.map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${A[q.k]===o[0]}"><svg viewBox="0 0 36 36" aria-hidden="true">${ic[o[0]]}</svg><span>${o[1]}<small>${o[2]}</small></span></button>`).join('')}</div><div class="nav2"><button class="btn ghost" type="button" id="back" ${step?'':'hidden'}>Voltar</button></div>`;
   }else{
-    const {ok,bad}=rank(),bons=ok.filter(p=>p.m>=50),top=(bons.length>1?bons:ok.slice(0,2)).slice(0,4);
+    const {bad}=rank(),top=indicadas();
     $('quiz').innerHTML=`${prog}<h3>As que mais combinam com você</h3><div class="res">${top.map(p=>`<div class="pl"><img src="fotos/${p.f}.webp" width="96" height="96" alt=""><b>${p.n}</b><span class="pr">${brl(p.v)}</span><div class="mt">Combina ${p.m}% com as suas respostas</div><small>${p.c}${p.tx?'':' Segura para gatos e cães.'}</small></div>`).join('')}</div>
     ${bad.length?`<div class="avoid"><b>Evite com o seu bicho:</b> ${bad.map(p=>p.n).join(', ')}. Combinariam com a sua casa, mas são tóxicas para gatos e cães se mordidas.</div>`:''}
     <div class="nav2"><button class="btn ghost" type="button" id="redo">Refazer o teste</button><button class="btn" type="button" id="sep">Separar para retirada</button></div><p id="msg" role="status">${msg}</p>`;
@@ -198,9 +201,9 @@ $('quiz').addEventListener('click',e=>{
   if(b.dataset.v){A[Q[step].k]=b.dataset.v;step++;msg=''}
   else if(b.id==='back')step--;
   else if(b.id==='redo'){step=0;for(const k in A)delete A[k];msg=''}
-  else if(b.id==='sep')msg='Plantas separadas só nesta demonstração: a loja é fictícia e nada foi reservado.';
   draw();
   ($('quiz').querySelector('.ans button')||$('quiz').querySelector('#'+(b.id||'redo'))||$('quiz').querySelector('button'))?.focus();
+  if(b.id==='sep')Pedido.mostrar($('msg'),Pedido.texto('Olá! Fiz o teste no site e quero separar para retirada:',indicadas().map(p=>['',`${p.n}, ${brl(p.v)}`])));
 });
 draw();
 }
