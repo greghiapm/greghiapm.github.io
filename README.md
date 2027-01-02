@@ -102,8 +102,9 @@ Enquanto faltar qualquer item abaixo, `/assinar` não pede dados e leva ao Whats
 | O que ligar | Onde | Como |
 |---|---|---|
 | Preços | `dados.js`, `planos.itens` | `mensal` e `anual` em centavos |
-| Banco PostgreSQL | `wrangler.jsonc`, `HYPERDRIVE` | `npx wrangler hyperdrive create greghi --connection-string="postgres://..."` e tire o comentário com o id |
 | Tabelas e preços no banco | `banco/` | `DATABASE_URL="postgres://..." npm run banco:migrar` e depois `banco:planos` |
+| Usuário do site no banco | `banco/usuario.mjs` | `DATABASE_URL=... npm run banco:usuario`: cria `greghi_site`, que só lê e grava o que o site usa, e mostra o endereço dele uma vez. Rode de novo depois de cada `banco:migrar` |
+| Ligação com o banco | `wrangler.jsonc`, `HYPERDRIVE` | `npx wrangler hyperdrive create greghi --connection-string="..."` com o endereço do `greghi_site`, nunca o do dono do banco, e tire o comentário com o id |
 | Logos e fotos do briefing | `wrangler.jsonc`, `ARQUIVOS` | `npx wrangler r2 bucket create greghi-briefings` (privado, sem endereço público) e tire o comentário |
 | Asaas | `servidor/asaas.js` | `npx wrangler secret put ASAAS_API_KEY` e `ASAAS_AMBIENTE: "producao"` no `wrangler.jsonc` |
 | Aviso de pagamento | painel do Asaas, Webhooks | URL `https://greghi.dev/api/webhooks/payments`, com o mesmo texto de `npx wrangler secret put ASAAS_WEBHOOK_TOKEN` (32 ou mais caracteres sorteados) |
