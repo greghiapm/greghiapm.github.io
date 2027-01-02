@@ -34,7 +34,7 @@ const DADOS = {
     titulo: "Made for people with no time for IT",
     itens: [
       ["Live in days", "A 5-minute briefing. A preview in 2 to 5 days. Launch when you approve."],
-      ["Maintenance and security included", "Hosting, certificate and updates are on me. You never open a control panel."],
+      ["Maintenance and security included", "Hosting, security certificate (https) and updates are on me. You never open a control panel."],
       ["The site changes with your business", "New price, new hours, new team? Ask on WhatsApp, and the change is part of the monthly fee."],
       ["Built to sell in your area", "A WhatsApp button always at hand, a clear service area and text prepared for Google search."],
     ],
@@ -54,7 +54,7 @@ const DADOS = {
     ],
     nota: "* Measured on 30 Dec 2026 with a simulated phone, slow 4G at 1.6 Mbps and a first visit. In the same test, the guesthouse and solar energy models took 0.8 s, delivery 1.9 s and the online store 3.5 s. Photos and features on your site change this time. The models are demonstrations with fictional businesses. The catalog is part of Professional. Booking is part of Custom.",
     entregaTitulo: "What you get at launch",
-    entrega: ["Site live on your domain, with a security certificate", "Phone, tablet and desktop versions", "WhatsApp button with a ready message", "Text written from your briefing", "Title and description of each page for Google", "Count of visits and WhatsApp clicks"],
+    entrega: ["Site live on your domain, with a security certificate (https)", "Phone, tablet and desktop versions", "WhatsApp button with a ready message", "Text written from your briefing", "Title and description of each page for Google", "Count of visits and WhatsApp clicks"],
   },
 
   galeria: {
@@ -92,11 +92,13 @@ const DADOS = {
     riscoAnual: "One payment a year. If you leave early, you get back what is left.",
     mensagem: "Hi! I want the {plano} plan ({periodo}). Could you send me the details?",
     itens: [
-      { id: "essencial", nome: "Essential", para: "To be found and get contacts.", botao: "Subscribe to Essential", inclui: ["One-page site with your brand", "WhatsApp button on every screen", "Hosting, certificate and security", "Changes every month"] },
+      { id: "essencial", nome: "Essential", para: "To be found and get contacts.", botao: "Subscribe to Essential", inclui: ["One-page site with your brand", "WhatsApp button on every screen", "Hosting and security certificate (https)", "Changes every month"] },
       { id: "profissional", nome: "Professional", para: "To show everything and receive orders.", destaque: true, botao: "Subscribe to Professional", inclui: ["Everything in Essential", "Several pages or a catalog", "Orders or forms that reach you on WhatsApp", "Text prepared for Google search"] },
       { id: "sob-medida", nome: "Custom", para: "To sell or serve customers on the site itself.", proposta: "Price in the proposal", risco: "You only commit after approving the written proposal.", botao: "Ask for a proposal", inclui: ["Everything in Professional", "Online store, booking or customer area", "Links to what you already use, such as spreadsheets and Google Calendar", "The rules of your business"] },
     ],
-    limitesTitulo: "Limits of each plan",
+    limitesTitulo: "What changes between the plans",
+    iguaisTitulo: "The same on Essential and Professional",
+    iguaisNota: "On Custom, hosting and the security certificate (https) are also included. The rest is set in the proposal.",
     limites: [
       ["Pages", "1 page", "Up to 8 pages", "In the proposal"],
       ["Catalog", "Not included", "Up to 100 items", "In the proposal"],
@@ -104,7 +106,7 @@ const DADOS = {
       ["Review rounds before launch", "2", "2", "In the proposal"],
       ["Changes per month", "Up to 2 requests", "Up to 5 requests", "In the proposal"],
       ["Time for each change", "2 business days", "2 business days", "In the proposal"],
-      ["Hosting and certificate", "Included", "Included", "Included"],
+      ["Hosting and security certificate (https)", "Included", "Included", "Included"],
       ["Setup fee", "None", "None", "In the proposal"],
       ["Payment", "Pix or card", "Pix or card", "In the proposal"],
     ],
@@ -116,7 +118,7 @@ const DADOS = {
   combinados: {
     titulo: "The agreement, before you pay",
     colunas: [
-      ["My part", ["Build, launch and host the site", "Write the text from your briefing", "Certificate, updates and backup", "Fix anything that stops working, not counted as a change", "For delivery sites, register and pay for the domain, which is in my name"]],
+      ["My part", ["Build, launch and host the site", "Write the text from your briefing", "Security certificate (https), updates and backup", "Fix anything that stops working, not counted as a change", "For delivery sites, register and pay for the domain, which is in my name"]],
       ["Your part", ["Answer the briefing", "Approve the preview or ask for changes", "Register the domain in your name, with my help (except for delivery sites)", "Tell me when something changes in the business"]],
       ["Support", ["On WhatsApp, Monday to Friday, 9am to 6pm (Brasília time)", "Site down: I start working on it within 4 business hours", "Monthly change: published within 2 business days", "New page or feature: price and timeline in writing first"]],
       ["Cancellation", ["Changed your mind in the first 7 days: I refund everything you paid", "Monthly plan: no minimum term and no penalty. The site stays live until the end of the month already paid", "Yearly plan: the months used are recalculated at the monthly price, without the discount, and I refund what is left", "The site only works while the subscription is active", "For delivery sites, you do not keep the site address if you cancel"]],

@@ -72,6 +72,14 @@ function gerar(arqDados, arqHtml) {
         isPartOf: { "@id": b.endereco + "#site" }, author: { "@id": pessoa["@id"] },
         mainEntity: { "@type": "ItemList", numberOfItems: modelos.length, itemListElement: modelos.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `${maiuscula(p.modelo)}: ${nomeDe(p)}`, url: new URL(p.demo.replace(/index\.html$/, ""), b.endereco).href })) },
       },
+      // Planos e preços para buscadores e assistentes: os mesmos valores que a página mostra.
+      {
+        "@type": "Service", "@id": b.endereco + "#assinatura", name: b.titulo.split(" | ")[0], serviceType: b.assuntos[0], provider: { "@id": pessoa["@id"] }, areaServed: "BR", url: b.endereco + "#planos",
+        offers: d.planos.itens.flatMap((p) => ["mensal", "anual"].map((x) => [p, x, PRECOS.find((q) => q.id === p.id)?.[x]])).filter(([, , v]) => v).map(([p, x, v]) => ({
+          "@type": "Offer", name: `${p.nome} (${d.planos[x].toLowerCase()})`, description: p.para, url: b.endereco + "#planos",
+          priceSpecification: { "@type": "UnitPriceSpecification", price: (v / 100).toFixed(2), priceCurrency: "BRL", billingDuration: 1, unitCode: x === "anual" ? "ANN" : "MON" },
+        })),
+      },
       pessoa,
     ],
   };
@@ -112,6 +120,8 @@ function gerar(arqDados, arqHtml) {
 
   const selo = d.confirmado ? "" : ` <small class="a-confirmar">${esc(d.aConfirmar)}</small>`;
   const cp = d.comparar, cb = d.combinados;
+  // A tabela mostra só o que diferencia os planos; o que é igual nos dois primeiros vira uma lista curta.
+  const iguais = pl.limites.filter((l) => l[1] === l[2]), mudam = pl.limites.filter((l) => l[1] !== l[2]);
   if (pl.limites.some((l) => l.length !== pl.itens.length + 1)) throw new Error(`"limites" precisa de um valor por plano em ${arqDados}`);
   const linhaComparar = ([tema, antes, depois, prova]) => {
     const m = prova && modeloDe(prova[0]);
@@ -144,7 +154,7 @@ function gerar(arqDados, arqHtml) {
     filtros: `<h2 class="titulo">${esc(g.titulo)}</h2><p class="intro">${esc(g.intro)}</p><div class="filtros" id="filtros" role="group" aria-label="${esc(r.nichos)}">${[{ id: "todos", nome: g.todos }, ...g.nichos].map((n, i) => `<button type="button" data-nicho="${n.id}" ${ev("filtro", n.id)} aria-pressed="${!i}" aria-controls="listaProjetos">${esc(n.nome)}</button>`).join("")}</div><p class="contagem" id="contagem" aria-live="polite" data-texto="${esc(comTotal(g.contagem))}"></p>`,
     listaProjetos: modelos.map(cartao).join("\n"),
     verTodos: `<button type="button" class="btn btn-sec ver-todos" id="verTodos">${esc(comTotal(r.verTodos))}</button><div class="outros"><p>${esc(g.outro)} <a href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "do-zero")}>${esc(g.botao)}</a></p><p>${esc(g.diagnostico)} <a href="${esc(zap(d.mensagens.diagnostico))}" ${externo} ${ev("diagnostico", "modelos")}>${esc(g.botaoDiagnostico)}</a></p></div>`,
-    planos: `<div class="planos-topo"><div><h2 class="titulo">${esc(pl.titulo)}</h2><p class="intro">${esc(pl.intro)}</p></div><fieldset class="alternar" id="alternar"><legend class="so-leitor">${esc(pl.periodo)}</legend>${["mensal", "anual"].map((x, i) => `<label><input type="radio" name="periodo" value="${x}"${i ? "" : " checked"}><span>${esc(pl[x])}${i ? ` <small>${esc(economia)}</small>` : ""}</span></label>`).join("")}</fieldset></div><div class="planos" id="listaPlanos">${pl.itens.map(plano).join("")}</div><h3 class="limites-titulo">${esc(pl.limitesTitulo)}${selo}</h3><table class="limites"><thead><tr><td></td>${pl.itens.map((p) => `<th scope="col">${esc(p.nome)}</th>`).join("")}</tr></thead><tbody>${pl.limites.map(([nome, ...v]) => `<tr><th scope="row">${esc(nome)}</th>${v.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`,
+    planos: `<div class="planos-topo"><div><h2 class="titulo">${esc(pl.titulo)}</h2><p class="intro">${esc(pl.intro)}</p></div><fieldset class="alternar" id="alternar"><legend class="so-leitor">${esc(pl.periodo)}</legend>${["mensal", "anual"].map((x, i) => `<label><input type="radio" name="periodo" value="${x}"${i ? "" : " checked"}><span>${esc(pl[x])}${i ? ` <small>${esc(economia)}</small>` : ""}</span></label>`).join("")}</fieldset></div><div class="planos" id="listaPlanos">${pl.itens.map(plano).join("")}</div><h3 class="limites-titulo">${esc(pl.limitesTitulo)}${selo}</h3><table class="limites"><thead><tr><td></td>${pl.itens.map((p) => `<th scope="col">${esc(p.nome)}</th>`).join("")}</tr></thead><tbody>${mudam.map(([nome, ...v]) => `<tr><th scope="row">${esc(nome)}</th>${v.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table><div class="iguais"><h3>${esc(pl.iguaisTitulo)}</h3><dl>${iguais.map(([nome, v]) => `<div><dt>${esc(nome)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p class="nota">${esc(pl.iguaisNota)}</p></div>`,
     processo: `<div class="lado"><h2 class="titulo">${esc(d.processo.titulo)}</h2><ol class="etapas">${d.processo.passos.map(([p, t, x]) => `<li><h3>${esc(t)}</h3><p>${esc(x)}</p><p class="etapa-prazo">${esc(p)}</p></li>`).join("")}</ol></div>`,
     atendimento: `<div class="atendimento"><div><h2 class="titulo">${esc(at.titulo)}</h2><p>${esc(at.texto)}</p><ul class="itens">${at.pontos.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div><figure><div class="provas">${at.provas.map(modeloDe).map((p) => `<img src="${esc(p.imagem)}" alt="${esc(`${r.modeloNome} ${nomeDe(p)}: ${p.modelo}`)}" loading="lazy" decoding="async" width="960" height="600">`).join("")}</div><figcaption>${esc(at.legenda)}</figcaption></figure></div>${at.casos.length ? `<h3 class="casos-titulo">${esc(at.tituloCasos)}</h3><div class="casos">${at.casos.map((x) => `<article>${x.imagem ? `<img src="${raiz}${esc(x.imagem)}" alt="" loading="lazy" width="960" height="600">` : ""}<h4>${esc(x.cliente)}</h4><p>${esc(x.resultado)}</p>${x.link ? `<a href="${esc(x.link)}" ${externo}>${esc(at.verCaso)}</a>` : ""}</article>`).join("")}</div>` : ""}`,
     duvidas: `<h2 class="titulo">${esc(d.duvidas.titulo)}</h2><div class="sv-perguntas">${d.duvidas.itens.map(([a, z], i) => `<details${i < 2 ? " open" : ""}><summary>${esc(a)}</summary><p>${esc(z)}</p></details>`).join("")}</div>`,

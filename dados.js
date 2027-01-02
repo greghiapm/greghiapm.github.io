@@ -36,7 +36,7 @@ const DADOS = {
     titulo: "Feito para quem não tem tempo de lidar com TI",
     itens: [
       ["No ar em dias", "Um briefing de 5 minutos. Prévia em 2 a 5 dias. Publicação quando você aprovar."],
-      ["Manutenção e segurança inclusas", "Hospedagem, certificado e atualizações ficam comigo. Você não abre painel nenhum."],
+      ["Manutenção e segurança inclusas", "Hospedagem, certificado de segurança (https) e atualizações ficam comigo. Você não abre painel nenhum."],
       ["O site muda com o seu negócio", "Mudou o preço, o horário ou a equipe? Peça pelo WhatsApp. O ajuste entra na mensalidade."],
       ["Pensado para vender na sua cidade", "Botão de WhatsApp em todas as telas, região de atendimento clara e textos preparados para a busca do Google."],
     ],
@@ -58,7 +58,7 @@ const DADOS = {
     ],
     nota: "* Medido em 30/12/2026, com celular simulado, 4G lento de 1,6 Mbps e primeira visita. Na mesma medição, pousada e energia solar levaram 0,8 s, delivery 1,9 s e a loja virtual 3,5 s. Fotos e recursos do seu site mudam esse tempo. Os modelos são demonstrações com negócios fictícios. Catálogo faz parte do Profissional. Agenda faz parte do Sob Medida.",
     entregaTitulo: "O que você recebe na publicação",
-    entrega: ["Site publicado no seu domínio, com certificado de segurança", "Versão para celular, tablet e computador", "Botão de WhatsApp com mensagem pronta", "Textos escritos a partir do seu briefing", "Título e descrição de cada página para o Google", "Contagem de visitas e de cliques no WhatsApp"],
+    entrega: ["Site publicado no seu domínio, com certificado de segurança (https)", "Versão para celular, tablet e computador", "Botão de WhatsApp com mensagem pronta", "Textos escritos a partir do seu briefing", "Título e descrição de cada página para o Google", "Contagem de visitas e de cliques no WhatsApp"],
   },
 
   // Filtros da galeria. Cada modelo diz o seu "nicho" (vazio = aparece só em "Todos") e o "plano" que ele pede.
@@ -99,12 +99,15 @@ const DADOS = {
     riscoAnual: "Um pagamento por ano. Se sair antes, recebe de volta o que sobrar.",
     mensagem: "Olá! Quero o plano {plano} ({periodo}). Pode me passar os detalhes?",
     itens: [
-      { id: "essencial", nome: "Essencial", para: "Para ser encontrado e receber contatos.", mensal: 12900, anual: 129000, botao: "Assinar o Essencial", inclui: ["Site de uma página, com a sua marca", "Botão de WhatsApp em todas as telas", "Hospedagem, certificado e segurança", "Ajustes todo mês"] },
+      { id: "essencial", nome: "Essencial", para: "Para ser encontrado e receber contatos.", mensal: 12900, anual: 129000, botao: "Assinar o Essencial", inclui: ["Site de uma página, com a sua marca", "Botão de WhatsApp em todas as telas", "Hospedagem e certificado de segurança (https)", "Ajustes todo mês"] },
       { id: "profissional", nome: "Profissional", para: "Para mostrar tudo e receber pedidos.", mensal: 19900, anual: 199000, destaque: true, botao: "Assinar o Profissional", inclui: ["Tudo do Essencial", "Várias páginas ou catálogo", "Pedido ou formulário que chega no WhatsApp", "Textos de cada página preparados para o Google"] },
       { id: "sob-medida", nome: "Sob Medida", para: "Para vender ou atender pelo próprio site.", proposta: "Valor na proposta", risco: "Você só contrata depois de aprovar a proposta por escrito.", botao: "Pedir proposta", inclui: ["Tudo do Profissional", "Loja virtual, agenda ou área do cliente", "Ligação com o que você já usa, como planilha e Google Agenda", "Regras do seu atendimento"] },
     ],
     // Limites de cada plano, na ordem de "itens". Aparecem na página inicial e no resumo do checkout.
-    limitesTitulo: "Limites de cada plano",
+    // Na página, as linhas iguais no Essencial e no Profissional saem da tabela e viram a lista "iguais".
+    limitesTitulo: "O que muda entre os planos",
+    iguaisTitulo: "Igual no Essencial e no Profissional",
+    iguaisNota: "No Sob Medida, hospedagem e certificado de segurança (https) também estão inclusos. O resto é definido na proposta.",
     limites: [
       ["Páginas", "1 página", "Até 8 páginas", "Na proposta"],
       ["Catálogo", "Não inclui", "Até 100 itens", "Na proposta"],
@@ -112,7 +115,7 @@ const DADOS = {
       ["Rodadas de revisão antes de publicar", "2", "2", "Na proposta"],
       ["Ajustes por mês", "Até 2 pedidos", "Até 5 pedidos", "Na proposta"],
       ["Prazo de cada ajuste", "2 dias úteis", "2 dias úteis", "Na proposta"],
-      ["Hospedagem e certificado", "Inclusos", "Inclusos", "Inclusos"],
+      ["Hospedagem e certificado de segurança (https)", "Inclusos", "Inclusos", "Inclusos"],
       ["Taxa de adesão", "Não tem", "Não tem", "Na proposta"],
       ["Pagamento", "Pix ou cartão", "Pix ou cartão", "Na proposta"],
     ],
@@ -125,7 +128,7 @@ const DADOS = {
   combinados: {
     titulo: "O combinado, antes de você pagar",
     colunas: [
-      ["Fica comigo", ["Montar, publicar e hospedar o site", "Escrever os textos a partir do seu briefing", "Certificado, atualizações e cópia de segurança", "Corrigir o que parar de funcionar, sem contar como ajuste", "Em sites de entregas, registrar e pagar o domínio, que fica no meu nome"]],
+      ["Fica comigo", ["Montar, publicar e hospedar o site", "Escrever os textos a partir do seu briefing", "Certificado de segurança (https), atualizações e cópia de segurança", "Corrigir o que parar de funcionar, sem contar como ajuste", "Em sites de entregas, registrar e pagar o domínio, que fica no meu nome"]],
       ["Fica com você", ["Responder ao briefing", "Aprovar a prévia ou pedir as mudanças", "Registrar o domínio no seu nome, com a minha ajuda (menos em sites de entregas)", "Avisar quando algo mudar no negócio"]],
       ["Suporte", ["Pelo WhatsApp, de segunda a sexta, das 9h às 18h", "Site fora do ar: começo a resolver em até 4 horas úteis", "Ajuste do mês: publicado em até 2 dias úteis", "Página ou função nova: valor e prazo por escrito antes de começar"]],
       ["Cancelamento", ["Desistiu nos primeiros 7 dias: devolvo tudo o que você pagou", "Plano mensal: sem tempo mínimo e sem multa. O site fica no ar até o fim do mês já pago", "Plano anual: os meses usados são recalculados pelo preço mensal, sem o desconto, e eu devolvo o que sobrar", "O site só funciona enquanto a assinatura estiver ativa", "Em sites de entregas, você não leva o endereço do site se cancelar"]],
