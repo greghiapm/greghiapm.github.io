@@ -157,9 +157,6 @@
 /site-para-pousada/*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ogXC7uyZCCbyYS9TKlpkF7Whq4qX4j31mTNHiFnIHoc='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
 
-/sites-wix/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ogXC7uyZCCbyYS9TKlpkF7Whq4qX4j31mTNHiFnIHoc='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
-
 /*.js
   ! Content-Type
   Content-Type: text/javascript; charset=utf-8

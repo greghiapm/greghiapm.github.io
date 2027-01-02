@@ -344,9 +344,6 @@ const DADOS = {
     },
     {
       titulo: "Tribuna · Speaker search on Wix",
-      modelo: "agency website with search",
-      nicho: "escritorios",
-      plano: "sob-medida",
       descricao: "Clients describe the event and get the names that fit best.",
       tecnologias: ["Wix Headless", "Wix CMS", "JavaScript", "HTML", "CSS"],
       demo: "https://headless-kthfjzqcqji-greghiapm-1409.wix-site-host.com",

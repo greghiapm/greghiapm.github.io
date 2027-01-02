@@ -356,9 +356,6 @@ const DADOS = {
     },
     {
       titulo: "Tribuna · Busca de palestrantes em Wix",
-      modelo: "site de agência com busca",
-      nicho: "escritorios",
-      plano: "sob-medida",
       descricao: "O cliente descreve o evento e recebe os nomes que mais combinam.",
       tecnologias: ["Wix Headless", "Wix CMS", "JavaScript", "HTML", "CSS"],
       demo: "https://headless-kthfjzqcqji-greghiapm-1409.wix-site-host.com",
