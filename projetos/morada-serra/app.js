@@ -4,8 +4,7 @@
   const D = window.MORADA_DADOS, F = window.MoradaFotos;
   const P = 'morada-';
   const POR_PAGINA = 6;
-  const WA_NUM = '5500900000000'; // número fictício de exemplo
-  const WA_TXT = '(00) 90000-0000';
+  const WA_NUM = ''; // número da imobiliária (55 + DDD + número). Vazio na demonstração: a pessoa escolhe para quem mandar
 
   /* ---------- utilitários ---------- */
   const $ = (s, r = document) => r.querySelector(s);
@@ -650,9 +649,8 @@
         <label for="ct-tel">Telefone (opcional)<input id="ct-tel" type="tel" autocomplete="tel" placeholder="(14) 99999-0000"></label>
         <label for="ct-msg">Mensagem<textarea id="ct-msg" rows="4" maxlength="500" required>${esc(mensagemPronta(im))}</textarea></label>
         <p class="erro" id="ct-erro" aria-live="assertive"></p>
-        <p class="nota">Demonstração: o contato fica só neste navegador. O botão abre o WhatsApp com a mensagem pronta para um número fictício.</p>
+        <p class="nota">Demonstração: o contato fica só neste navegador. O botão abre o WhatsApp com a mensagem pronta, e você escolhe para quem mandar. No seu site, a conversa abre direto com a imobiliária.</p>
         <button type="submit" class="btn">Enviar pelo WhatsApp</button>
-        <p class="wa-num">WhatsApp da equipe: ${WA_TXT} (número fictício de exemplo)</p>
       </form>
       <div id="ct-ok" aria-live="polite"></div></section>`;
   }
@@ -905,7 +903,7 @@
     const novos = ld.filter((x) => x.status === 'novo').length;
     $('#ld-resumo').textContent = `${plural(ld.length, 'lead', 'leads')} no total · ${plural(novos, 'novo', 'novos')}`;
   });
-  const fotosTxt = (i) => { const n = F.proprias(i.id).length; return n ? plural(n, 'foto', 'fotos') : F.temExemplo(i) ? 'fotos de exemplo' : 'sem fotos'; };
+  const fotosTxt = (i) => { const n = F.guarda.proprias(i.id).length; return n ? plural(n, 'foto', 'fotos') : F.temExemplo(i) ? 'fotos de exemplo' : 'sem fotos'; };
   function renderImoveisAdm() {
     const cat = catalogo();
     $('#im-resumo').textContent = `${plural(cat.length, 'imóvel', 'imóveis')} · ${cat.filter((i) => i.oculto).length} oculto(s)`;
@@ -943,7 +941,7 @@
     $('#ed-quartos').value = im ? im.quartos : 2; $('#ed-banh').value = im ? im.banheiros : 1; $('#ed-vagas').value = im ? im.vagas : 1;
     $('#ed-cond').value = im ? im.condominio : 0; $('#ed-iptu').value = im ? im.iptuAnual : 0;
     $('#ed-pet').checked = im ? im.pet : false; $('#ed-mob').checked = im ? im.mobiliado : false; $('#ed-desc').value = im ? im.desc : '';
-    editor = { fotos: F.proprias(im ? im.id : '').map((f) => ({ ...f })), coverId: im ? im.coverId : null, preparando: false, salvando: false, removida: null };
+    editor = { fotos: F.guarda.proprias(im ? im.id : '').map((f) => ({ ...f })), preparando: false, salvando: false, removida: null };
     $('#ed-descartar').hidden = true; avisoFotos(''); desenharFotos();
     editor.inicio = retrato(); editor.inicioFotos = retratoFotos();
     dlgI.showModal(); dlgI.scrollTop = 0; $('#ed-titulo').focus();
@@ -951,11 +949,11 @@
   $('#novoImovel').addEventListener('click', () => { if (exigirSessao()) abrirEditor(null); });
 
   /* Rascunho do editor: as fotos só vão para o banco em "Salvar imóvel". */
-  let editor = null; // { fotos, coverId, inicio, preparando, salvando, removida }
+  let editor = null; // { fotos, inicio, preparando, salvando, removida }
   const retrato = () => JSON.stringify([$$('input:not([type=file]), select, textarea', $('#formImovel')).filter((c) => !c.closest('#ed-fotos-lista')).map((c) => c.type === 'checkbox' ? c.checked : c.value), retratoFotos()]);
-  const retratoFotos = () => JSON.stringify([editor.coverId, editor.fotos.map((f) => [f.id, f.ambiente, f.caption])]);
+  const retratoFotos = () => JSON.stringify(editor.fotos.map((f) => [f.id, f.isCover, f.ambiente, f.caption]));
   const avisoFotos = (txt, desfazer) => { $('#ed-fotos-st').textContent = txt; $('#ed-desfazer').hidden = !desfazer; };
-  const novas = () => { const gravadas = new Set(F.proprias($('#ed-id').value).map((f) => f.id)); return [...editor.fotos, ...(editor.removida ? [editor.removida.foto] : [])].filter((f) => !gravadas.has(f.id)); };
+  const novas = () => { const gravadas = new Set(F.guarda.proprias($('#ed-id').value).map((f) => f.id)); return [...editor.fotos, ...(editor.removida ? [editor.removida.foto] : [])].filter((f) => !gravadas.has(f.id)); };
   function fecharEditor() { F.soltar(novas()); editor = null; if (dlgI.open) dlgI.close(); }
   function pedirFechar() {
     if (!editor || editor.salvando) return;
@@ -969,26 +967,25 @@
   dlgI.addEventListener('cancel', (e) => { if (e.target !== dlgI) return; e.preventDefault(); pedirFechar(); }); // gesto de voltar no celular
 
   function desenharFotos() {
-    const { fotos } = editor, id = $('#ed-id').value;
-    editor.coverId = F.capaValida(fotos, editor.coverId);
-    const cheio = fotos.length >= F.MAX_FOTOS;
-    $('#ed-fotos-dica').textContent = !F.disponivel ? 'Este navegador não permite guardar fotos (pode ser a navegação privada). Os outros campos funcionam.'
-      : `${fotos.length} de ${F.MAX_FOTOS} fotos. JPG, PNG ou WebP, até 15 MB cada.${!fotos.length && F.temExemplo({ id }) ? ' Este imóvel mostra fotos de exemplo; ao salvar a primeira foto sua, elas saem.' : ''}`;
-    $('#ed-fotos-add').disabled = !F.disponivel || cheio || editor.preparando;
+    const fotos = editor.fotos = F.comCapa(editor.fotos), id = $('#ed-id').value;
+    const cheio = fotos.length >= F.guarda.maxFotos;
+    $('#ed-fotos-dica').textContent = !F.guarda.disponivel ? 'Este navegador não permite guardar fotos (pode ser a navegação privada). Os outros campos funcionam.'
+      : `${fotos.length} de ${F.guarda.maxFotos} fotos. JPG, PNG ou WebP, até 15 MB cada.${!fotos.length && F.temExemplo({ id }) ? ' Este imóvel mostra fotos de exemplo; ao salvar a primeira foto sua, elas saem.' : ''}`;
+    $('#ed-fotos-add').disabled = !F.guarda.disponivel || cheio || editor.preparando;
     $('#ed-salvar').disabled = editor.preparando || editor.salvando;
     $('#ed-fotos-lista').innerHTML = fotos.map((f, k) => {
-      const capa = f.id === editor.coverId, n = k + 1;
-      return `<li data-id="${esc(f.id)}"><div class="ed-mini" draggable="true"><img src="${esc(f.srcMini)}" width="${+f.width}" height="${+f.height}" alt="Foto ${n}" draggable="false">${capa ? '<b>Capa</b>' : ''}</div>
-        <div class="ed-campos"><label>Ambiente<select data-campo="ambiente" aria-label="Ambiente da foto ${n}"><option value="">Não informar</option>${F.AMBIENTES.map((a) => `<option${a === f.ambiente ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+      const capa = f.isCover, n = k + 1;
+      return `<li data-id="${esc(f.id)}"><div class="ed-mini" draggable="true"><img src="${esc(f.urlMini)}" width="${+f.width}" height="${+f.height}" alt="Foto ${n}" draggable="false">${capa ? '<b>Capa</b>' : ''}</div>
+        <div class="ed-campos"><label>Ambiente<select data-campo="ambiente" aria-label="Ambiente da foto ${n}"><option value="">Não informar</option>${F.guarda.ambientes.map((a) => `<option${a === f.ambiente ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
           <label>Legenda<input type="text" data-campo="caption" maxlength="${F.MAX_LEGENDA}" value="${esc(f.caption)}" aria-label="Legenda da foto ${n}"></label></div>
         <div class="ed-botoes"><button type="button" class="btn ghost" data-ac="antes" aria-label="Mover foto ${n} para antes"${k === 0 ? ' disabled' : ''}>‹</button><button type="button" class="btn ghost" data-ac="depois" aria-label="Mover foto ${n} para depois"${n === fotos.length ? ' disabled' : ''}>›</button>
           <button type="button" class="btn ghost" data-ac="capa" aria-pressed="${capa}" aria-label="Usar foto ${n} como capa">Capa</button><button type="button" class="btn ghost" data-ac="excluir" aria-label="Excluir foto ${n}">Excluir</button></div></li>`;
     }).join('');
   }
   async function adicionarFotos(arquivos) {
-    const ed = editor; if (!ed || ed.preparando || ed.salvando || !F.disponivel) return;
-    const vagas = F.MAX_FOTOS - ed.fotos.length, fila = arquivos.slice(0, vagas), erros = [];
-    if (arquivos.length > vagas) erros.push(`O limite é de ${F.MAX_FOTOS} fotos: ${plural(arquivos.length - vagas, 'ficou', 'ficaram')} de fora.`);
+    const ed = editor; if (!ed || ed.preparando || ed.salvando || !F.guarda.disponivel) return;
+    const vagas = F.guarda.maxFotos - ed.fotos.length, fila = arquivos.slice(0, vagas), erros = [];
+    if (arquivos.length > vagas) erros.push(`O limite é de ${F.guarda.maxFotos} fotos: ${plural(arquivos.length - vagas, 'ficou', 'ficaram')} de fora.`);
     ed.preparando = true; desenharFotos();
     let ok = 0;
     for (const [k, arq] of fila.entries()) { // uma por vez, para não esgotar a memória do celular
@@ -1009,10 +1006,10 @@
   listaF.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ac]'); if (!b || editor.salvando) return;
     const id = b.closest('li').dataset.id, k = editor.fotos.findIndex((f) => f.id === id), ac = b.dataset.ac;
-    if (ac === 'capa') { editor.coverId = id; avisoFotos(`Foto ${k + 1} é a capa.`, !!editor.removida); }
+    if (ac === 'capa') { editor.fotos = F.comCapa(editor.fotos, id); avisoFotos(`Foto ${k + 1} é a capa.`, !!editor.removida); }
     else if (ac === 'excluir') {
-      const eraCapa = editor.coverId === id;
-      if (editor.removida) { const r = editor.removida.foto; editor.removida = null; if (!F.proprias($('#ed-id').value).some((f) => f.id === r.id)) F.soltar([r]); }
+      const eraCapa = F.capaDe(editor.fotos) === id;
+      if (editor.removida) { const r = editor.removida.foto; editor.removida = null; if (!F.guarda.proprias($('#ed-id').value).some((f) => f.id === r.id)) F.soltar([r]); }
       editor.removida = { foto: editor.fotos.splice(k, 1)[0], k, eraCapa };
       avisoFotos(`Foto ${k + 1} removida.`, true);
     } else { const para = k + (ac === 'antes' ? -1 : 1); editor.fotos = F.mover(editor.fotos, id, para); avisoFotos(`Foto movida para a posição ${para + 1}.`, !!editor.removida); }
@@ -1024,8 +1021,8 @@
   });
   $('#ed-desfazer').addEventListener('click', () => {
     const r = editor.removida; if (!r) return;
-    if (editor.fotos.length >= F.MAX_FOTOS) { avisoFotos(`Já há ${F.MAX_FOTOS} fotos. Exclua uma para trazer esta de volta.`, true); return; }
-    editor.fotos.splice(r.k, 0, r.foto); if (r.eraCapa) editor.coverId = r.foto.id;
+    if (editor.fotos.length >= F.guarda.maxFotos) { avisoFotos(`Já há ${F.guarda.maxFotos} fotos. Exclua uma para trazer esta de volta.`, true); return; }
+    editor.fotos.splice(r.k, 0, { ...r.foto, isCover: false }); if (r.eraCapa) editor.fotos = F.comCapa(editor.fotos, r.foto.id);
     editor.removida = null; desenharFotos(); avisoFotos('Foto de volta.'); $('#ed-fotos-add').focus();
   });
   // arrastar: fotos dentro da lista, ou arquivos do computador
@@ -1075,14 +1072,14 @@
       im = { id: 'MS-' + (maior + 1), ...dados, x: Math.round(c.x + (r() - .5) * 40), y: Math.round(c.y + (r() - .5) * 30), desde: chaveDia(new Date()), extras: [], oculto: false };
       cat.push(im);
     }
-    if (editor.coverId) im.coverId = editor.coverId; else delete im.coverId;
+    delete im.coverId; // formato antigo: a capa agora fica na foto (isCover)
     // o imóvel e as fotos ficam em lugares diferentes: se as fotos não couberem, o imóvel volta ao que era
     const ed = editor, anterior = ls.get('catalogo', null), temporarias = novas();
     if (!salvarCatalogo(cat)) { erro.textContent = NAO_SALVOU; return; }
     ed.salvando = true; $('#ed-salvar').disabled = true;
     let falhou = '';
     if (retratoFotos() !== ed.inicioFotos) {
-      try { await F.gravar(im.id, ed.fotos); F.soltar(temporarias); }
+      try { await F.guarda.gravar(im.id, ed.fotos); F.soltar(temporarias); ls.set('fotos-em', Date.now()); }
       catch (x) {
         if (anterior) ls.set('catalogo', anterior); else apagar('catalogo');
         falhou = 'Não foi possível guardar as fotos neste navegador. Nada foi alterado: tente com menos fotos ou libere espaço.';
@@ -1098,8 +1095,9 @@
   /* ---------- início ---------- */
   // imagem que não abriu vira um aviso no lugar, sem ícone quebrado
   document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') { const s = document.createElement('span'); s.className = 'sem-foto'; s.textContent = 'Foto indisponível'; e.target.replaceWith(s); } }, true);
+  const carregarFotos = () => F.guarda.carregar(Object.fromEntries(catalogo().filter((i) => i.coverId).map((i) => [i.id, i.coverId])));
   // outra aba salvou: busca as fotos de novo (com o editor aberto, espera fechar)
-  window.addEventListener('storage', (e) => { if (e.key === P + 'catalogo' && !editor) F.carregar().then(render); });
+  window.addEventListener('storage', (e) => { if ((e.key === P + 'catalogo' || e.key === P + 'fotos-em') && !editor) carregarFotos().then(render); });
   // espera as fotos guardadas, mas nunca mais que 1 segundo
-  Promise.race([F.carregar(), new Promise((ok) => setTimeout(ok, 1000))]).then(render);
+  Promise.race([carregarFotos(), new Promise((ok) => setTimeout(ok, 1000))]).then(render);
 })();
