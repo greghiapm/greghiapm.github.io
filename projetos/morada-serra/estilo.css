@@ -137,6 +137,8 @@ textarea{padding:10px 12px;resize:vertical}
 .thumbs button{flex:0 0 76px;aspect-ratio:400/260;padding:0;border:2px solid transparent;border-radius:var(--r);overflow:hidden;cursor:pointer;background:none}
 .thumbs button[aria-current=true]{border-color:var(--telha)}
 .thumbs img{width:100%;height:100%;display:block;object-fit:cover}
+.palco img.em-pe{object-fit:contain}
+.sem-foto{display:grid;place-items:center;width:100%;height:100%;min-height:44px;color:var(--ink);font-size:14px;font-weight:600;text-align:center}
 .cartao{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,24px);margin-bottom:20px}
 .cartao h2{font-size:24px}
 .ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 18px;margin:0}
@@ -214,6 +216,24 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:var(--r);width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 dialog::backdrop{background:#0b1a1299}
 .dlg{padding:24px}
+/* editor de imóvel */
+#formImovel{padding-bottom:0}
+.ed-sec{margin:10px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.ed-fotos{display:grid;gap:10px}
+.ed-fotos .nota{margin:0}
+#ed-fotos-lista{list-style:none;margin:0;padding:0}
+#ed-fotos-lista li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.ed-mini{position:relative;aspect-ratio:400/260;background:var(--line);border-radius:var(--r);overflow:hidden;cursor:grab}
+.ed-mini img{width:100%;height:100%;display:block;object-fit:cover}
+.ed-mini b{position:absolute;left:0;top:0;background:#0f2a1f;color:#fff;font-size:13px;padding:2px 8px}
+.ed-campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-content:start}
+.ed-botoes{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.ed-botoes .btn{min-height:44px;min-width:44px;padding:0 12px;font-size:15px}
+.ed-botoes [aria-pressed=true]{border-color:var(--mata);box-shadow:inset 0 0 0 1px var(--mata)}
+.ed-aviso{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ed-aviso p{margin:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.ed-barra{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line);margin-inline:-24px;padding:10px 24px 16px;display:grid;gap:8px}
+.ed-barra .erro:empty{display:none}
 .aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r);font-weight:700;z-index:60;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
 .aviso.on{opacity:1}
 .rodape{background:var(--mata-esc);color:#e5efe8}
@@ -238,6 +258,16 @@ dialog::backdrop{background:#0b1a1299}
   #lista .corpo{padding:12px 0 0}
   #lista .fav{top:28px;right:8px}#lista .card:first-child .fav{top:8px}
   .extras{columns:1}
+  /* tabelas do painel viram lista, com as ações sempre à vista */
+  #tabImoveis thead,#tabLeads thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #tabImoveis,#tabLeads,#tabImoveis tbody,#tabLeads tbody{display:block}
+  #tabImoveis tr,#tabLeads tr{display:flex;flex-wrap:wrap;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  #tabImoveis td,#tabLeads td{padding:0;border:0;text-align:left}
+  #tabImoveis td:nth-child(2),#tabImoveis td:nth-child(5),#tabLeads td:nth-child(n+3){flex:1 0 100%}
+  #tabImoveis .btn{min-height:44px}
+  #tabImoveis td:nth-child(5){margin-top:6px}
+  #ed-fotos-lista li{grid-template-columns:104px minmax(0,1fr)}
+  .ed-campos{grid-template-columns:minmax(0,1fr)}
   .dia{min-height:46px;font-size:11px}
   .dia b{font-size:15px}
 }

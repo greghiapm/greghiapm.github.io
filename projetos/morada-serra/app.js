@@ -10,9 +10,10 @@
   /* ---------- utilitários ---------- */
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const NAO_SALVOU = 'Não foi possível salvar: o armazenamento deste navegador está cheio ou bloqueado.';
   const ls = {
     get(k, d) { try { const v = localStorage.getItem(P + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) { avisar('Não foi possível salvar neste navegador.'); } },
+    set(k, v) { try { localStorage.setItem(P + k, JSON.stringify(v)); return true; } catch (e) { avisar(NAO_SALVOU); return false; } }, // false = não gravou: quem chama não pode dizer que deu certo
   };
   const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const brl0 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
@@ -49,8 +50,17 @@
   const ICO_VAZIO = '<svg viewBox="0 0 90 70" aria-hidden="true"><polygon points="0,70 30,20 50,46 64,30 90,70" fill="var(--line)"/><polygon points="34,70 34,48 48,36 62,48 62,70" fill="var(--telha)" opacity=".5"/></svg>';
 
   /* ---------- catálogo ---------- */
-  const catalogo = () => ls.get('catalogo', null) || D.imoveis.map((i) => ({ ...i, extras: [...i.extras] }));
-  const salvarCatalogo = (a) => ls.set('catalogo', a);
+  // Guarda só o que o corretor mudou ou cadastrou ({ v: 2, itens }); o resto vem sempre do imoveis.js.
+  // O formato antigo era o catálogo inteiro numa lista e continua sendo lido.
+  function catalogo() {
+    const s = ls.get('catalogo', null);
+    const itens = (Array.isArray(s) ? s : (s && Array.isArray(s.itens) ? s.itens : [])).filter((i) => i && /^MS-\d{1,9}$/.test(i.id));
+    const mudou = new Map(itens.map((i) => [i.id, i]));
+    const base = D.imoveis.map((i) => { const m = mudou.get(i.id); mudou.delete(i.id); return m || { ...i, extras: [...i.extras] }; });
+    return [...base, ...mudou.values()];
+  }
+  const ORIGINAL = new Map(D.imoveis.map((i) => [i.id, JSON.stringify(i)]));
+  const salvarCatalogo = (a) => ls.set('catalogo', { v: 2, itens: a.filter((i) => ORIGINAL.get(i.id) !== JSON.stringify(i)) });
   const publicos = () => catalogo().filter((i) => !i.oculto);
   const porId = (id) => catalogo().find((i) => i.id === id);
   const precoTxt = (im) => im.op === 'aluguel' ? `${moeda0(im.preco)}<small>/mês</small>` : moeda0(im.preco);
@@ -67,7 +77,7 @@
   function alternarFav(id) {
     const f = favs(); const i = f.indexOf(id);
     if (i >= 0) f.splice(i, 1); else f.push(id);
-    ls.set('favs', f);
+    if (!ls.set('favs', f)) return;
     const im = porId(id);
     avisar(i >= 0 ? `Removido dos favoritos: ${im.titulo}` : `Salvo nos favoritos: ${im.titulo}`);
     $$(`.fav[data-id="${id}"]`).forEach((b) => { b.setAttribute('aria-pressed', String(i < 0)); });
@@ -82,7 +92,7 @@
       if (c.length >= 3) { avisar('Você pode comparar até 3 imóveis. Remova um para adicionar outro.'); return false; }
       c.push(id);
     }
-    ls.set('comparar', c);
+    if (!ls.set('comparar', c)) return false;
     $$(`.cmp[data-id="${id}"]`).forEach((b) => { b.setAttribute('aria-pressed', String(i < 0)); b.textContent = i < 0 ? 'No comparador' : 'Comparar'; });
     avisar(i >= 0 ? 'Removido do comparador.' : `Adicionado ao comparador (${c.length}/3).`);
     atualizarBadges();
@@ -343,7 +353,7 @@
     if (nome.length < 3) return marcarErro($('#al-nome'), 'Dê um nome com pelo menos 3 letras.', $('#al-erro'));
     if (al.some((a) => a.nome.toLowerCase() === nome.toLowerCase())) return marcarErro($('#al-nome'), 'Já existe um alerta com esse nome.', $('#al-erro'));
     al.push({ id: uid('A'), nome, qs: filtrosQS({ ...filtrosAtuais, p: 1 }), resumo: resumoFiltros(filtrosAtuais), criado: new Date().toISOString() });
-    ls.set('alertas', al);
+    if (!ls.set('alertas', al)) { $('#al-erro').textContent = NAO_SALVOU; return; }
     dlgA.close();
     avisar(`Alerta "${nome}" salvo. Veja em Alertas.`);
   });
@@ -353,8 +363,8 @@
     if (!al.length) { box.innerHTML = vazio('Nenhum alerta salvo ainda. Faça uma busca e toque em “Salvar alerta”.', '<a class="btn peq" href="#/">Ir para a busca</a>'); return; }
     box.innerHTML = `<div class="itens">${al.map((a) => {
       const n = filtrar(publicos(), lerFiltros(a.qs)).length;
-      return `<div class="item" data-id="${a.id}"><div><p><strong>${esc(a.nome)}</strong></p><p class="meta">${esc(a.resumo)}</p><p class="meta">Criado em ${dataBR(a.criado)} · <span class="al-n">${plural(n, 'imóvel', 'imóveis')} agora</span></p></div>
-        <div class="im-acoes"><a class="btn peq" href="#/?${esc(a.qs)}">Abrir busca</a><button type="button" class="btn ghost peq al-excluir" data-id="${a.id}">Excluir</button></div></div>`;
+      return `<div class="item" data-id="${esc(a.id)}"><div><p><strong>${esc(a.nome)}</strong></p><p class="meta">${esc(a.resumo)}</p><p class="meta">Criado em ${dataBR(a.criado)} · <span class="al-n">${plural(n, 'imóvel', 'imóveis')} agora</span></p></div>
+        <div class="im-acoes"><a class="btn peq" href="#/?${esc(a.qs)}">Abrir busca</a><button type="button" class="btn ghost peq al-excluir" data-id="${esc(a.id)}">Excluir</button></div></div>`;
     }).join('')}</div>`;
   }
   $('#listaAlertas').addEventListener('click', (e) => {
@@ -375,7 +385,7 @@
     }
     document.title = `${im.titulo} · Morada Serra`;
     galIdx = 0;
-    const nomes = F.legendas(im);
+    const fotos = F.lista(im), nomes = fotos.map((f) => f.rotulo);
     const fav = favs().includes(im.id), cmp = cmps().includes(im.id);
     const m2 = im.preco / im.area;
     const aluguel = im.op === 'aluguel';
@@ -393,12 +403,12 @@
       </div>
       <div class="im-grid">
         <div>
-          <div class="galeria" id="galeria" tabindex="0" role="region" aria-roledescription="galeria" aria-label="Fotos do imóvel. Use as setas do teclado para navegar.">
-            <div class="palco" id="palco">${F.foto(im, 0, true)}</div>
-            <p class="contador" id="gal-cont" aria-live="polite">1 / ${nomes.length} · ${nomes[0]}</p>
-            <button type="button" class="gal-seta ant" id="gal-ant" aria-label="Foto anterior">‹</button>
+          <div class="galeria" id="galeria"${fotos.length > 1 ? ' tabindex="0" role="region" aria-roledescription="galeria" aria-label="Fotos do imóvel. Use as setas do teclado para navegar."' : ''}>
+            <div class="palco" id="palco">${F.foto(im, 0, { rotulo: true, grande: true, prioridade: true })}</div>
+            ${fotos.length ? `<p class="contador" id="gal-cont" aria-live="polite">1 / ${nomes.length} · ${esc(nomes[0])}</p>` : ''}
+            ${fotos.length > 1 ? `<button type="button" class="gal-seta ant" id="gal-ant" aria-label="Foto anterior">‹</button>
             <button type="button" class="gal-seta prox" id="gal-prox" aria-label="Próxima foto">›</button>
-            <div class="thumbs">${nomes.map((n, k) => `<button type="button" data-foto="${k}" aria-label="Ver foto ${k + 1}: ${n}" aria-current="${k === 0}">${F.foto(im, k)}</button>`).join('')}</div>
+            <div class="thumbs">${nomes.map((n, k) => `<button type="button" data-foto="${k}" aria-label="Ver foto ${k + 1}: ${esc(n)}" aria-current="${k === 0}">${F.foto(im, k)}</button>`).join('')}</div>` : ''}
           </div>
           <section class="cartao mt-20" aria-labelledby="h-ficha">
             <h2 id="h-ficha">Ficha técnica</h2>
@@ -438,17 +448,19 @@
     // galeria
     const ir = (k) => {
       galIdx = (k + nomes.length) % nomes.length;
-      $('#palco').innerHTML = F.foto(im, galIdx, true);
+      $('#palco').innerHTML = F.foto(im, galIdx, { rotulo: true, grande: true, prioridade: true });
       $('#gal-cont').textContent = `${galIdx + 1} / ${nomes.length} · ${nomes[galIdx]}`;
       $$('.thumbs button', box).forEach((b, i) => b.setAttribute('aria-current', String(i === galIdx)));
     };
-    $('#gal-ant').addEventListener('click', () => ir(galIdx - 1));
-    $('#gal-prox').addEventListener('click', () => ir(galIdx + 1));
-    $('.thumbs', box).addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) ir(+b.dataset.foto); });
-    $('#galeria').addEventListener('keydown', (e) => {
-      const m = { ArrowLeft: galIdx - 1, ArrowRight: galIdx + 1, Home: 0, End: nomes.length - 1 }[e.key];
-      if (m !== undefined) { e.preventDefault(); ir(m); }
-    });
+    if (fotos.length > 1) {
+      $('#gal-ant').addEventListener('click', () => ir(galIdx - 1));
+      $('#gal-prox').addEventListener('click', () => ir(galIdx + 1));
+      $('.thumbs', box).addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) ir(+b.dataset.foto); });
+      $('#galeria').addEventListener('keydown', (e) => {
+        const m = { ArrowLeft: galIdx - 1, ArrowRight: galIdx + 1, Home: 0, End: nomes.length - 1 }[e.key];
+        if (m !== undefined) { e.preventDefault(); ir(m); }
+      });
+    }
     $('#compartilhar').addEventListener('click', () => copiar(location.href.split('#')[0] + '#/imovel/' + im.id, 'Link do imóvel copiado.'));
     if (!aluguel) ligarSimulador(im);
     ligarVisita(im);
@@ -549,6 +561,7 @@
         <label for="vis-nome">Seu nome<input id="vis-nome" type="text" autocomplete="name" required minlength="3" maxlength="60"></label>
         <label for="vis-tel">Telefone com DDD<input id="vis-tel" type="tel" autocomplete="tel" required placeholder="(14) 99999-0000"></label>
         <p class="erro" id="vis-erro" aria-live="assertive"></p>
+        <p class="nota">Demonstração: nada é enviado. O nome e o telefone ficam só neste navegador.</p>
         <button type="submit" class="btn">Confirmar visita</button>
       </form>
       <div id="vis-ok" aria-live="polite"></div></section>`;
@@ -598,11 +611,12 @@
       if (nome.length < 3) return marcarErro($('#vis-nome'), 'Informe seu nome (pelo menos 3 letras).', erro);
       if (!telValido(tel)) { marcarErro($('#vis-tel'), 'Telefone inválido. Use DDD + número, ex.: (14) 99999-0000.', erro); $('#vis-tel').focus(); return; }
       const v = { id: uid('V'), imovelId: im.id, titulo: im.titulo, dia, hora, nome, telefone: tel, status: 'confirmada', criado: new Date().toISOString() };
-      const lista = visitas(); lista.push(v); ls.set('visitas', lista);
+      const lista = visitas(); lista.push(v);
+      if (!ls.set('visitas', lista)) { erro.textContent = NAO_SALVOU; return; }
       novoLead({ tipo: 'visita', nome, telefone: tel, imovelId: im.id, detalhe: `Visita em ${dataBR(dia, { day: '2-digit', month: '2-digit', year: 'numeric' })} às ${hora}`, ref: v.id });
       const quando = new Date(dia + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-      $('#vis-ok').innerHTML = `<p class="confirmacao" id="vis-conf"><strong>Visita confirmada!</strong> ${esc(cap(quando))} às ${hora}. Código ${v.id}. Um corretor vai ligar para ${esc(tel)} na véspera. <a href="#/visitas">Ver minhas visitas</a></p>`;
-      avisar('Visita confirmada.');
+      $('#vis-ok').innerHTML = `<p class="confirmacao" id="vis-conf"><strong>Visita registrada na demonstração.</strong> ${esc(cap(quando))} às ${hora}. Código ${v.id}. Ela aparece na área do corretor deste navegador; ninguém vai ligar. <a href="#/visitas">Ver minhas visitas</a></p>`;
+      avisar('Visita registrada na demonstração.');
       dia = null; hora = null; f.reset(); desenharDias(); desenharHoras();
     });
   }
@@ -610,16 +624,16 @@
     const vs = visitas().sort((a, b) => (a.dia + a.hora).localeCompare(b.dia + b.hora));
     const box = $('#listaVisitas');
     if (!vs.length) { box.innerHTML = vazio('Você ainda não agendou visitas. Abra um imóvel e escolha um horário.', '<a class="btn peq" href="#/">Buscar imóveis</a>'); return; }
-    box.innerHTML = `<div class="itens">${vs.map((v) => `<div class="item" data-id="${v.id}"><div>
+    box.innerHTML = `<div class="itens">${vs.map((v) => `<div class="item" data-id="${esc(v.id)}"><div>
         <p><strong><a href="#/imovel/${esc(v.imovelId)}">${esc(v.titulo)}</a></strong></p>
-        <p class="meta">${cap(new Date(v.dia + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))} às ${v.hora} · código ${v.id}</p>
+        <p class="meta">${cap(new Date(v.dia + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))} às ${esc(v.hora)} · código ${esc(v.id)}</p>
         <p class="meta">${esc(v.nome)} · ${esc(v.telefone)}</p></div>
-        <div class="im-acoes"><span class="status ${v.status}">${v.status === 'confirmada' ? 'Confirmada' : 'Cancelada'}</span>${v.status === 'confirmada' ? `<button type="button" class="btn ghost peq vis-cancelar" data-id="${v.id}">Cancelar visita</button>` : ''}</div></div>`).join('')}</div>`;
+        <div class="im-acoes"><span class="status ${esc(v.status)}">${v.status === 'confirmada' ? 'Confirmada' : 'Cancelada'}</span>${v.status === 'confirmada' ? `<button type="button" class="btn ghost peq vis-cancelar" data-id="${esc(v.id)}">Cancelar visita</button>` : ''}</div></div>`).join('')}</div>`;
   }
   $('#listaVisitas').addEventListener('click', (e) => {
     const b = e.target.closest('.vis-cancelar'); if (!b) return;
     const vs = visitas(); const v = vs.find((x) => x.id === b.dataset.id); if (!v) return;
-    v.status = 'cancelada'; ls.set('visitas', vs);
+    v.status = 'cancelada'; if (!ls.set('visitas', vs)) return;
     const ld = ls.get('leads', []); const l = ld.find((x) => x.ref === v.id);
     if (l) { l.detalhe += ' (cancelada pelo cliente)'; l.status = 'descartado'; ls.set('leads', ld); }
     renderVisitas(); avisar('Visita cancelada. O horário foi liberado.');
@@ -636,6 +650,7 @@
         <label for="ct-tel">Telefone (opcional)<input id="ct-tel" type="tel" autocomplete="tel" placeholder="(14) 99999-0000"></label>
         <label for="ct-msg">Mensagem<textarea id="ct-msg" rows="4" maxlength="500" required>${esc(mensagemPronta(im))}</textarea></label>
         <p class="erro" id="ct-erro" aria-live="assertive"></p>
+        <p class="nota">Demonstração: o contato fica só neste navegador. O botão abre o WhatsApp com a mensagem pronta para um número fictício.</p>
         <button type="submit" class="btn">Enviar pelo WhatsApp</button>
         <p class="wa-num">WhatsApp da equipe: ${WA_TXT} (número fictício de exemplo)</p>
       </form>
@@ -781,12 +796,13 @@
     for (let n = 1; n <= 3; n++) if (!validarEtapa(n)) { mostrarEtapa(n); validarEtapa(n); return; }
     const d = dadosAnuncio(), est = estimativa(d);
     const an = { id: uid('AN'), ...d, estimativa: Math.round(est.valor), criado: new Date().toISOString() };
-    const lista = ls.get('anuncios', []); lista.push(an); ls.set('anuncios', lista);
+    const lista = ls.get('anuncios', []); lista.push(an);
+    if (!ls.set('anuncios', lista)) { $('#an-erro').textContent = NAO_SALVOU; return; }
     novoLead({ tipo: 'anuncio', nome: d.nome, telefone: d.telefone, email: d.email, imovelId: '', detalhe: `${cap(d.tipo)} para ${d.op === 'aluguel' ? 'alugar' : 'vender'} em ${d.bairro}, ${d.cidade} · ${d.area} m² · estimativa ${moeda0(est.valor)}`, ref: an.id });
     fa.hidden = true; $('#passos').hidden = true;
     const ok = $('#an-ok');
     ok.hidden = false;
-    ok.innerHTML = `<h2>Anúncio recebido!</h2><p>Protocolo <strong id="an-protocolo">${an.id}</strong>. Um corretor da Morada Serra vai entrar em contato em até um dia útil para agendar as fotos e a avaliação presencial.</p><button type="button" class="btn ghost" id="an-novo">Anunciar outro imóvel</button>`;
+    ok.innerHTML = `<h2>Anúncio registrado na demonstração</h2><p>Protocolo <strong id="an-protocolo">${an.id}</strong>. Ele aparece na área do corretor deste navegador. Nada foi enviado e ninguém vai entrar em contato.</p><button type="button" class="btn ghost" id="an-novo">Anunciar outro imóvel</button>`;
     ok.focus();
     $('#an-novo').addEventListener('click', () => { fa.reset(); preencherBairros($('#an-bairro'), '', 'Selecione'); fa.hidden = false; $('#passos').hidden = false; ok.hidden = true; mostrarEtapa(1); });
   });
@@ -836,11 +852,20 @@
     S.acertou(P, email); S.registrar(P, 'login', email);
     ls.set('sessao', S.novaSessao({ email }));
     f.reset(); renderCorretor(); avisar('Bem-vindo à área do corretor.');
+    if (editor) { dlgI.showModal(); $('#ed-titulo').focus(); } // a sessão tinha expirado no meio de uma edição
   });
   $('#sair').addEventListener('click', () => { if (lerSessao()) S.registrar(P, 'logout'); apagar('sessao'); renderCorretor(); avisar('Você saiu da área do corretor.'); });
   // atividade renova o prazo de 15 min; a cada 20 s confere se a sessão expirou
   S.vigiar(() => { const s = lerSessao(); if (s && S.estadoSessao(s) === 'ok') ls.set('sessao', S.tocar(s)); },
-    () => { if ($('#painel').hidden || sessao()) return; const m = msgSessao || S.msgExpirou('ociosa'); renderCorretor(); avisar(m); });
+    () => { if (!$('#painel').hidden) exigirSessao(); });
+  /* Confere a sessão antes de qualquer gravação do painel. Se expirou, volta ao login e guarda a edição aberta. */
+  function exigirSessao() {
+    if (sessao()) return true;
+    const m = msgSessao || S.msgExpirou('ociosa');
+    if (dlgI.open) dlgI.close();
+    renderCorretor(); avisar(editor ? m + ' A edição continua de onde parou.' : m);
+    return false;
+  }
   function abrirAba(qual) {
     const leads = qual === 'leads';
     $('#aba-leads').setAttribute('aria-selected', String(leads)); $('#aba-imoveis').setAttribute('aria-selected', String(!leads));
@@ -865,33 +890,35 @@
     if (!ld.length) { $('#ld-lista').innerHTML = vazio(todos.length ? 'Nenhum lead desse tipo.' : 'Nenhum lead ainda. Visitas agendadas, contatos e anúncios aparecem aqui.'); return; }
     $('#ld-lista').innerHTML = `<div class="tabela-wrap"><table id="tabLeads"><caption class="sr">Leads recebidos</caption><thead><tr><th scope="col">Data</th><th scope="col">Tipo</th><th scope="col">Cliente</th><th scope="col">Imóvel / detalhe</th><th scope="col">Status</th></tr></thead><tbody>${ld.map((l) => {
       const im = l.imovelId ? porId(l.imovelId) : null;
-      return `<tr data-id="${l.id}" data-tipo="${l.tipo}"><td>${new Date(l.data).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</td><td>${TIPOS_LEAD[l.tipo] || esc(l.tipo)}</td>
+      return `<tr data-id="${esc(l.id)}" data-tipo="${esc(l.tipo)}"><td>${new Date(l.data).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</td><td>${TIPOS_LEAD[l.tipo] || esc(l.tipo)}</td>
         <td><strong>${esc(l.nome)}</strong><br><small>${esc(l.telefone || '')}${l.email ? ' · ' + esc(l.email) : ''}</small></td>
         <td>${im ? `<a href="#/imovel/${im.id}">${im.id} · ${esc(im.titulo)}</a><br>` : ''}<small>${esc(l.detalhe || '')}</small></td>
-        <td><label class="sr" for="st-${l.id}">Status do lead de ${esc(l.nome)}</label><select id="st-${l.id}" class="lead-status" data-id="${l.id}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === l.status ? 'selected' : ''}>${v}</option>`).join('')}</select></td></tr>`;
+        <td><label class="sr" for="st-${esc(l.id)}">Status do lead de ${esc(l.nome)}</label><select id="st-${esc(l.id)}" class="lead-status" data-id="${esc(l.id)}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === l.status ? 'selected' : ''}>${v}</option>`).join('')}</select></td></tr>`;
     }).join('')}</tbody></table></div>`;
   }
   $('#ld-filtro').addEventListener('change', renderLeads);
   $('#ld-lista').addEventListener('change', (e) => {
-    const s = e.target.closest('.lead-status'); if (!s) return;
+    const s = e.target.closest('.lead-status'); if (!s || !exigirSessao()) return;
     const ld = ls.get('leads', []); const l = ld.find((x) => x.id === s.dataset.id); if (!l) return;
-    l.status = s.value; ls.set('leads', ld);
+    l.status = s.value; if (!ls.set('leads', ld)) { renderLeads(); return; }
     avisar(`Lead de ${l.nome}: ${STATUS[l.status]}.`);
     const novos = ld.filter((x) => x.status === 'novo').length;
     $('#ld-resumo').textContent = `${plural(ld.length, 'lead', 'leads')} no total · ${plural(novos, 'novo', 'novos')}`;
   });
+  const fotosTxt = (i) => { const n = F.proprias(i.id).length; return n ? plural(n, 'foto', 'fotos') : F.temExemplo(i) ? 'fotos de exemplo' : 'sem fotos'; };
   function renderImoveisAdm() {
     const cat = catalogo();
     $('#im-resumo').textContent = `${plural(cat.length, 'imóvel', 'imóveis')} · ${cat.filter((i) => i.oculto).length} oculto(s)`;
     $('#im-lista').innerHTML = `<div class="tabela-wrap"><table id="tabImoveis"><caption class="sr">Imóveis do catálogo</caption><thead><tr><th scope="col">Código</th><th scope="col">Imóvel</th><th scope="col" class="num">Preço</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead><tbody>${cat.map((i) => `<tr data-id="${i.id}">
-      <td>${i.id}</td><td><strong>${esc(i.titulo)}</strong><br><small>${i.op === 'venda' ? 'Venda' : 'Aluguel'} · ${esc(cap(i.tipo))} · ${esc(i.bairro)}, ${esc(i.cidade)}</small></td>
+      <td>${i.id}</td><td><strong>${esc(i.titulo)}</strong><br><small>${i.op === 'venda' ? 'Venda' : 'Aluguel'} · ${esc(cap(i.tipo))} · ${esc(i.bairro)}, ${esc(i.cidade)} · ${fotosTxt(i)}</small></td>
       <td class="num">${precoTxt(i)}</td><td><span class="status ${i.oculto ? 'oculto' : ''}">${i.oculto ? 'Oculto' : 'Visível'}</span></td>
       <td><div class="im-acoes"><button type="button" class="btn ghost peq im-editar" data-id="${i.id}">Editar</button><button type="button" class="btn ghost peq im-ocultar" data-id="${i.id}">${i.oculto ? 'Mostrar' : 'Ocultar'}</button></div></td></tr>`).join('')}</tbody></table></div>`;
   }
   $('#im-lista').addEventListener('click', (e) => {
+    if (!e.target.closest('.im-ocultar, .im-editar') || !exigirSessao()) return;
     const oc = e.target.closest('.im-ocultar');
     if (oc) {
-      const cat = catalogo(); const im = cat.find((x) => x.id === oc.dataset.id); im.oculto = !im.oculto; salvarCatalogo(cat);
+      const cat = catalogo(); const im = cat.find((x) => x.id === oc.dataset.id); im.oculto = !im.oculto; if (!salvarCatalogo(cat)) return;
       renderImoveisAdm(); atualizarBadges();
       avisar(im.oculto ? `${im.id} oculto: não aparece mais na busca.` : `${im.id} visível novamente na busca.`);
       return;
@@ -906,6 +933,7 @@
   $('#ed-cidade').addEventListener('change', bairrosEd);
   function abrirEditor(id) {
     const im = id ? porId(id) : null;
+    if (id && !im) return;
     limparErros($('#formImovel')); $('#ed-erro').textContent = '';
     $('#dlgImovelT').textContent = im ? `Editar ${im.id}` : 'Cadastrar imóvel';
     $('#ed-id').value = im ? im.id : '';
@@ -915,14 +943,107 @@
     $('#ed-quartos').value = im ? im.quartos : 2; $('#ed-banh').value = im ? im.banheiros : 1; $('#ed-vagas').value = im ? im.vagas : 1;
     $('#ed-cond').value = im ? im.condominio : 0; $('#ed-iptu').value = im ? im.iptuAnual : 0;
     $('#ed-pet').checked = im ? im.pet : false; $('#ed-mob').checked = im ? im.mobiliado : false; $('#ed-desc').value = im ? im.desc : '';
-    dlgI.showModal(); $('#ed-titulo').focus();
+    editor = { fotos: F.proprias(im ? im.id : '').map((f) => ({ ...f })), coverId: im ? im.coverId : null, preparando: false, salvando: false, removida: null };
+    $('#ed-descartar').hidden = true; avisoFotos(''); desenharFotos();
+    editor.inicio = retrato(); editor.inicioFotos = retratoFotos();
+    dlgI.showModal(); dlgI.scrollTop = 0; $('#ed-titulo').focus();
   }
-  $('#novoImovel').addEventListener('click', () => abrirEditor(null));
-  $('#ed-cancelar').addEventListener('click', () => dlgI.close());
-  $('#formImovel').addEventListener('submit', (e) => {
+  $('#novoImovel').addEventListener('click', () => { if (exigirSessao()) abrirEditor(null); });
+
+  /* Rascunho do editor: as fotos só vão para o banco em "Salvar imóvel". */
+  let editor = null; // { fotos, coverId, inicio, preparando, salvando, removida }
+  const retrato = () => JSON.stringify([$$('input:not([type=file]), select, textarea', $('#formImovel')).filter((c) => !c.closest('#ed-fotos-lista')).map((c) => c.type === 'checkbox' ? c.checked : c.value), retratoFotos()]);
+  const retratoFotos = () => JSON.stringify([editor.coverId, editor.fotos.map((f) => [f.id, f.ambiente, f.caption])]);
+  const avisoFotos = (txt, desfazer) => { $('#ed-fotos-st').textContent = txt; $('#ed-desfazer').hidden = !desfazer; };
+  const novas = () => { const gravadas = new Set(F.proprias($('#ed-id').value).map((f) => f.id)); return [...editor.fotos, ...(editor.removida ? [editor.removida.foto] : [])].filter((f) => !gravadas.has(f.id)); };
+  function fecharEditor() { F.soltar(novas()); editor = null; if (dlgI.open) dlgI.close(); }
+  function pedirFechar() {
+    if (!editor || editor.salvando) return;
+    if (!editor.preparando && retrato() === editor.inicio) { fecharEditor(); return; }
+    $('#ed-descartar').hidden = false; $('#ed-continuar').focus();
+  }
+  $('#ed-cancelar').addEventListener('click', pedirFechar);
+  $('#ed-continuar').addEventListener('click', () => { $('#ed-descartar').hidden = true; $('#ed-titulo').focus(); });
+  $('#ed-sim').addEventListener('click', fecharEditor);
+  dlgI.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); pedirFechar(); } });
+  dlgI.addEventListener('cancel', (e) => { if (e.target !== dlgI) return; e.preventDefault(); pedirFechar(); }); // gesto de voltar no celular
+
+  function desenharFotos() {
+    const { fotos } = editor, id = $('#ed-id').value;
+    editor.coverId = F.capaValida(fotos, editor.coverId);
+    const cheio = fotos.length >= F.MAX_FOTOS;
+    $('#ed-fotos-dica').textContent = !F.disponivel ? 'Este navegador não permite guardar fotos (pode ser a navegação privada). Os outros campos funcionam.'
+      : `${fotos.length} de ${F.MAX_FOTOS} fotos. JPG, PNG ou WebP, até 15 MB cada.${!fotos.length && F.temExemplo({ id }) ? ' Este imóvel mostra fotos de exemplo; ao salvar a primeira foto sua, elas saem.' : ''}`;
+    $('#ed-fotos-add').disabled = !F.disponivel || cheio || editor.preparando;
+    $('#ed-salvar').disabled = editor.preparando || editor.salvando;
+    $('#ed-fotos-lista').innerHTML = fotos.map((f, k) => {
+      const capa = f.id === editor.coverId, n = k + 1;
+      return `<li data-id="${esc(f.id)}"><div class="ed-mini" draggable="true"><img src="${esc(f.srcMini)}" width="${+f.width}" height="${+f.height}" alt="Foto ${n}" draggable="false">${capa ? '<b>Capa</b>' : ''}</div>
+        <div class="ed-campos"><label>Ambiente<select data-campo="ambiente" aria-label="Ambiente da foto ${n}"><option value="">Não informar</option>${F.AMBIENTES.map((a) => `<option${a === f.ambiente ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+          <label>Legenda<input type="text" data-campo="caption" maxlength="${F.MAX_LEGENDA}" value="${esc(f.caption)}" aria-label="Legenda da foto ${n}"></label></div>
+        <div class="ed-botoes"><button type="button" class="btn ghost" data-ac="antes" aria-label="Mover foto ${n} para antes"${k === 0 ? ' disabled' : ''}>‹</button><button type="button" class="btn ghost" data-ac="depois" aria-label="Mover foto ${n} para depois"${n === fotos.length ? ' disabled' : ''}>›</button>
+          <button type="button" class="btn ghost" data-ac="capa" aria-pressed="${capa}" aria-label="Usar foto ${n} como capa">Capa</button><button type="button" class="btn ghost" data-ac="excluir" aria-label="Excluir foto ${n}">Excluir</button></div></li>`;
+    }).join('');
+  }
+  async function adicionarFotos(arquivos) {
+    const ed = editor; if (!ed || ed.preparando || ed.salvando || !F.disponivel) return;
+    const vagas = F.MAX_FOTOS - ed.fotos.length, fila = arquivos.slice(0, vagas), erros = [];
+    if (arquivos.length > vagas) erros.push(`O limite é de ${F.MAX_FOTOS} fotos: ${plural(arquivos.length - vagas, 'ficou', 'ficaram')} de fora.`);
+    ed.preparando = true; desenharFotos();
+    let ok = 0;
+    for (const [k, arq] of fila.entries()) { // uma por vez, para não esgotar a memória do celular
+      avisoFotos(`Preparando foto ${k + 1} de ${fila.length}…`);
+      try {
+        const f = await F.preparar(arq);
+        if (editor !== ed) { F.soltar([f]); return; } // o editor foi fechado no meio
+        ed.fotos.push(f); ok++;
+      } catch (e) { if (editor !== ed) return; erros.push(`${arq.name}: ${e.message}`); }
+    }
+    ed.preparando = false; desenharFotos();
+    avisoFotos([ok ? plural(ok, 'foto pronta', 'fotos prontas') + '. Salve o imóvel para publicar.' : '', ...erros].filter(Boolean).join(' '), !!ed.removida);
+  }
+  $('#ed-fotos-add').addEventListener('click', () => $('#ed-fotos').click());
+  $('#ed-fotos').addEventListener('change', (e) => { const a = [...e.target.files]; e.target.value = ''; if (a.length) adicionarFotos(a); });
+  const listaF = $('#ed-fotos-lista');
+  listaF.addEventListener('input', (e) => { const c = e.target.dataset.campo; if (c) editor.fotos.find((f) => f.id === e.target.closest('li').dataset.id)[c] = e.target.value; });
+  listaF.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ac]'); if (!b || editor.salvando) return;
+    const id = b.closest('li').dataset.id, k = editor.fotos.findIndex((f) => f.id === id), ac = b.dataset.ac;
+    if (ac === 'capa') { editor.coverId = id; avisoFotos(`Foto ${k + 1} é a capa.`, !!editor.removida); }
+    else if (ac === 'excluir') {
+      const eraCapa = editor.coverId === id;
+      if (editor.removida) { const r = editor.removida.foto; editor.removida = null; if (!F.proprias($('#ed-id').value).some((f) => f.id === r.id)) F.soltar([r]); }
+      editor.removida = { foto: editor.fotos.splice(k, 1)[0], k, eraCapa };
+      avisoFotos(`Foto ${k + 1} removida.`, true);
+    } else { const para = k + (ac === 'antes' ? -1 : 1); editor.fotos = F.mover(editor.fotos, id, para); avisoFotos(`Foto movida para a posição ${para + 1}.`, !!editor.removida); }
+    desenharFotos();
+    // o foco acompanha a foto; se o botão sumiu ou travou, vai para o vizinho
+    const li = $$('li', listaF).find((x) => x.dataset.id === id);
+    const alvo = li && ($(`[data-ac="${ac}"]:not(:disabled)`, li) || $('[data-ac]:not(:disabled)', li));
+    (alvo || (ac === 'excluir' ? $('#ed-desfazer') : $('#ed-fotos-add'))).focus();
+  });
+  $('#ed-desfazer').addEventListener('click', () => {
+    const r = editor.removida; if (!r) return;
+    if (editor.fotos.length >= F.MAX_FOTOS) { avisoFotos(`Já há ${F.MAX_FOTOS} fotos. Exclua uma para trazer esta de volta.`, true); return; }
+    editor.fotos.splice(r.k, 0, r.foto); if (r.eraCapa) editor.coverId = r.foto.id;
+    editor.removida = null; desenharFotos(); avisoFotos('Foto de volta.'); $('#ed-fotos-add').focus();
+  });
+  // arrastar: fotos dentro da lista, ou arquivos do computador
+  let arrastada = null;
+  listaF.addEventListener('dragstart', (e) => { const li = e.target.closest('li'); if (!li) return; arrastada = li.dataset.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); });
+  listaF.addEventListener('dragend', () => { arrastada = null; });
+  dlgI.addEventListener('dragover', (e) => { if (arrastada || e.dataTransfer.types.includes('Files')) e.preventDefault(); });
+  dlgI.addEventListener('drop', (e) => {
+    const li = e.target.closest('#ed-fotos-lista li');
+    if (arrastada) { e.preventDefault(); if (li) { editor.fotos = F.mover(editor.fotos, arrastada, editor.fotos.findIndex((f) => f.id === li.dataset.id)); desenharFotos(); } arrastada = null; }
+    else if (e.dataTransfer.files.length) { e.preventDefault(); adicionarFotos([...e.dataTransfer.files]); }
+  });
+  $('#formImovel').addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!editor || editor.preparando || editor.salvando || !exigirSessao()) return;
     const f = e.currentTarget; limparErros(f);
     const erro = $('#ed-erro'); erro.textContent = '';
+    const marcarErro = (el, msg) => { el.setAttribute('aria-invalid', 'true'); erro.textContent = msg; el.focus(); };
     const intEntre = (el, a, b) => { const v = el.value.trim(); return v !== '' && Number.isInteger(+v) && +v >= a && +v <= b; };
     const titulo = $('#ed-titulo').value.trim();
     if (titulo.length < 5) return marcarErro($('#ed-titulo'), 'O título precisa de pelo menos 5 letras.', erro);
@@ -954,12 +1075,31 @@
       im = { id: 'MS-' + (maior + 1), ...dados, x: Math.round(c.x + (r() - .5) * 40), y: Math.round(c.y + (r() - .5) * 30), desde: chaveDia(new Date()), extras: [], oculto: false };
       cat.push(im);
     }
-    salvarCatalogo(cat);
-    dlgI.close();
-    renderImoveisAdm();
+    if (editor.coverId) im.coverId = editor.coverId; else delete im.coverId;
+    // o imóvel e as fotos ficam em lugares diferentes: se as fotos não couberem, o imóvel volta ao que era
+    const ed = editor, anterior = ls.get('catalogo', null), temporarias = novas();
+    if (!salvarCatalogo(cat)) { erro.textContent = NAO_SALVOU; return; }
+    ed.salvando = true; $('#ed-salvar').disabled = true;
+    let falhou = '';
+    if (retratoFotos() !== ed.inicioFotos) {
+      try { await F.gravar(im.id, ed.fotos); F.soltar(temporarias); }
+      catch (x) {
+        if (anterior) ls.set('catalogo', anterior); else apagar('catalogo');
+        falhou = 'Não foi possível guardar as fotos neste navegador. Nada foi alterado: tente com menos fotos ou libere espaço.';
+      }
+    }
+    ed.salvando = false; $('#ed-salvar').disabled = false;
+    if (falhou) { erro.textContent = falhou; return; }
+    fecharEditor();
+    renderImoveisAdm(); atualizarBadges();
     avisar(id ? `${im.id} atualizado.` : `${im.id} cadastrado e já aparece na busca.`);
   });
 
   /* ---------- início ---------- */
-  render();
+  // imagem que não abriu vira um aviso no lugar, sem ícone quebrado
+  document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') { const s = document.createElement('span'); s.className = 'sem-foto'; s.textContent = 'Foto indisponível'; e.target.replaceWith(s); } }, true);
+  // outra aba salvou: busca as fotos de novo (com o editor aberto, espera fechar)
+  window.addEventListener('storage', (e) => { if (e.key === P + 'catalogo' && !editor) F.carregar().then(render); });
+  // espera as fotos guardadas, mas nunca mais que 1 segundo
+  Promise.race([F.carregar(), new Promise((ok) => setTimeout(ok, 1000))]).then(render);
 })();

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- CSP: sem 'unsafe-inline'; só Google Fonts e o contador de visitas da Cloudflare vêm de fora; sem conexões externas (não há cadastro nem troca de senha para conferir em vazamentos).
-     frame-ancestors não funciona em <meta>: exigiria o cabeçalho HTTP, que o GitHub Pages não permite configurar. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+     blob: mostra as fotos que o corretor envia, guardadas neste navegador; o gerar-cabecalhos.mjs copia para o _headers.
+     frame-ancestors não funciona em <meta>: no greghi.dev quem manda é o cabeçalho HTTP do _headers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Modelo de site para imobiliária com mapa e simulador | Morada Serra</title>
 <meta name="description" content="Morada Serra, imobiliária fictícia: busca de imóveis para comprar e alugar com mapa, simulador de financiamento SAC e Price, agendamento de visitas, favoritos, comparador e área do corretor.">
@@ -235,6 +236,7 @@
       <fieldset class="etapa" data-etapa="4" hidden>
         <legend>4. Revise e publique</legend>
         <div id="an-resumo"></div>
+        <p class="nota">Demonstração: nada é enviado. Os dados ficam só neste navegador.</p>
       </fieldset>
       <p class="erro" id="an-erro" aria-live="assertive"></p>
       <div class="acoes">
@@ -307,6 +309,7 @@
   <form id="formImovel" class="dlg form" novalidate>
     <h2 id="dlgImovelT">Cadastrar imóvel</h2>
     <input type="hidden" id="ed-id">
+    <h3 class="ed-sec">Dados do imóvel</h3>
     <label for="ed-titulo">Título do anúncio<input id="ed-titulo" type="text" required minlength="5" maxlength="70"></label>
     <div class="par">
       <label for="ed-op">Operação<select id="ed-op"><option value="venda">Venda</option><option value="aluguel">Aluguel</option></select></label>
@@ -316,6 +319,7 @@
       <label for="ed-cidade">Cidade<select id="ed-cidade"></select></label>
       <label for="ed-bairro">Bairro<select id="ed-bairro"></select></label>
     </div>
+    <h3 class="ed-sec">Valores e medidas</h3>
     <div class="par">
       <label for="ed-preco">Preço (R$, venda ou aluguel mensal)<input id="ed-preco" type="number" min="1" required></label>
       <label for="ed-area">Área (m²)<input id="ed-area" type="number" min="10" required></label>
@@ -334,10 +338,25 @@
       <label class="chk"><input type="checkbox" id="ed-mob"> Mobiliado</label>
     </div>
     <label for="ed-desc">Descrição<textarea id="ed-desc" rows="3" maxlength="400"></textarea></label>
-    <p class="erro" id="ed-erro" aria-live="assertive"></p>
-    <div class="acoes">
-      <button type="button" class="btn ghost" id="ed-cancelar">Cancelar</button>
-      <button type="submit" class="btn">Salvar imóvel</button>
+    <h3 class="ed-sec" id="ed-fotos-t">Fotos</h3>
+    <div class="ed-fotos" role="group" aria-labelledby="ed-fotos-t">
+      <p class="nota" id="ed-fotos-dica"></p>
+      <input class="sr" id="ed-fotos" type="file" accept="image/jpeg,image/png,image/webp" multiple tabindex="-1" aria-hidden="true">
+      <div><button type="button" class="btn ghost" id="ed-fotos-add" aria-describedby="ed-fotos-dica">Adicionar fotos</button></div>
+      <ol id="ed-fotos-lista"></ol>
+      <div class="ed-aviso"><p id="ed-fotos-st" role="status"></p><button type="button" class="btn ghost" id="ed-desfazer" hidden>Desfazer</button></div>
+    </div>
+    <div class="ed-barra">
+      <p class="erro" id="ed-erro" aria-live="assertive"></p>
+      <div class="ed-aviso" id="ed-descartar" role="alert" hidden>
+        <p>Há alterações não salvas.</p>
+        <button type="button" class="btn ghost" id="ed-sim">Descartar</button>
+        <button type="button" class="btn ghost" id="ed-continuar">Continuar editando</button>
+      </div>
+      <div class="acoes">
+        <button type="button" class="btn ghost" id="ed-cancelar">Cancelar</button>
+        <button type="submit" class="btn" id="ed-salvar">Salvar imóvel</button>
+      </div>
     </div>
   </form>
 </dialog>

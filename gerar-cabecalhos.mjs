@@ -17,13 +17,13 @@ const PULAR = new Set([".git", "node_modules"]);
 const GERAIS = Object.entries(CABECALHOS).map(([nome, valor]) => `${nome}: ${valor}`);
 
 const ESTILO_PADRAO = ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"];
-const csp = (hashes, conexoes, estilos, moldura, google) => [
+const csp = (hashes, conexoes, estilos, moldura, google, blob) => [
   "default-src 'self'",
   // cloudflareinsights: contador de visitas (Web Analytics) que a própria Cloudflare põe na página; ele envia para /cdn-cgi/rum, no site
   ["script-src 'self' https://static.cloudflareinsights.com", ...google.script, ...hashes.map((h) => `'sha256-${h}'`)].join(" "),
   "style-src " + estilos.join(" "),
   "font-src 'self' https://fonts.gstatic.com",
-  ["img-src 'self' data:", ...google.imagem].join(" "),
+  ["img-src 'self' data:", ...(blob ? ["blob:"] : []), ...google.imagem].join(" "),
   ["connect-src 'self'", ...conexoes].join(" "),
   "form-action 'self'",
   `frame-ancestors ${moldura}`,
@@ -53,6 +53,9 @@ const regraCsp = (html, nome) => ((metaCsp(html).match(new RegExp("(?:^|;)\\s*" 
 const googleDaPagina = (html) => ({ script: regraCsp(html, "script-src").filter((o) => o === "https://www.googletagmanager.com"), imagem: regraCsp(html, "img-src").filter((o) => /^https:\/\/\*\.google/.test(o)) });
 const conexoesDaPagina = (html) => regraCsp(html, "connect-src").filter((o) => /^https:\/\/(\*\.)?[a-z0-9.-]+$/i.test(o));
 
+// blob: em imagem só na pasta da página que pede na <meta> (fotos que a própria pessoa escolheu, como no Morada Serra).
+const usaBlob = (html) => regraCsp(html, "img-src").includes("blob:");
+
 // O cabeçalho fica tão rígido quanto a <meta>: só libera estilo embutido na pasta em que alguma página precisa dele.
 function estilosDaPasta(listas) {
   if (listas.some((l) => !l.length || l.includes("'unsafe-inline'"))) return ESTILO_PADRAO;
@@ -79,6 +82,7 @@ function percorrer(pasta) {
     const conjunto = porPasta.get(chave) || { hashes: new Set(), conexoes: new Set(), estilos: [], google: { script: [], imagem: [] } };
     const google = googleDaPagina(html);
     if (google.script.length) conjunto.google = google;
+    conjunto.blob ||= usaBlob(html);
     conjunto.estilos.push(regraCsp(html, "style-src"));
     for (const h of scriptsEmbutidos(html)) conjunto.hashes.add(h);
     for (const c of conexoesDaPagina(html)) conjunto.conexoes.add(c);
@@ -97,10 +101,10 @@ const tipo = (t) => ["! Content-Type", `Content-Type: ${t}; charset=utf-8`];
 const TIPOS = [["/*.js", tipo("text/javascript")], ["/*.css", tipo("text/css")], ["/", tipo("text/html")], ["/*/", tipo("text/html")], ...soltas.sort().map((rota) => [rota, tipo("text/html")])];
 
 const blocos = [["/*", GERAIS]];
-for (const [pasta, { hashes, conexoes, estilos, google }] of [...porPasta].sort()) {
+for (const [pasta, { hashes, conexoes, estilos, google, blob }] of [...porPasta].sort()) {
   const valor = "Content-Security-Policy: " + csp([...hashes].sort(), [...conexoes].sort(), estilosDaPasta(estilos),
     // A vitrine da página inicial abre as demonstrações em um quadro; as outras páginas ninguém pode embutir.
-    pasta.startsWith("projetos/") ? "'self'" : "'none'", google);
+    pasta.startsWith("projetos/") ? "'self'" : "'none'", google, blob);
   if (pasta === "") {
     // Só as páginas da raiz: "/*" pegaria as subpastas também.
     for (const rota of ["/", "/index.html", "/index"]) blocos.push([rota, [valor]]);
