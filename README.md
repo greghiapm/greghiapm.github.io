@@ -18,6 +18,15 @@ As páginas por serviço (`criacao-de-sites/`, `sites-wix/`, `criacao-de-loja-vi
 O título de busca de cada demonstração e o link da faixa no fim dela saem do **`modelos.js`**.
 Os sites de demonstração ficam em `projetos/<nome>/index.html`; o card de cada um aponta para lá em `demo`.
 
+## Dois endereços: greghi.dev e modelos.greghi.dev
+A loja, o checkout e o briefing abrem em `greghi.dev`; as demonstrações, em `modelos.greghi.dev`. O navegador isola um endereço do
+outro, e assim uma falha em um modelo não alcança o checkout. É um Worker só: as regras ficam em `servidor/enderecos.js`, e os
+endereços antigos (`greghi.dev/projetos/...`) redirecionam. No `dados.js`, `demo` continua `projetos/<nome>/index.html`.
+**Antes da primeira publicação:** no painel da Cloudflare, abra o Worker `greghiapm-github-io` e, em Domains & Routes, adicione o
+domínio `modelos.greghi.dev`. Espere `https://modelos.greghi.dev/projetos/cafe/` abrir. Se publicar antes disso, os modelos param de abrir.
+Só as páginas de `/projetos/` passam pelo servidor (`run_worker_first`, nos dois arquivos do wrangler). Não inclua as da loja: o plano
+grátis tem limite diário de pedidos ao servidor. Elas também respondem em `modelos.greghi.dev`, mas sem API, e o checkout leva ao `greghi.dev`.
+
 ## Ver no computador
 Abra o `index.html` com dois cliques no navegador.
 
@@ -93,8 +102,9 @@ Enquanto faltar qualquer item abaixo, `/assinar` não pede dados e leva ao Whats
 | O que ligar | Onde | Como |
 |---|---|---|
 | Preços | `dados.js`, `planos.itens` | `mensal` e `anual` em centavos |
-| Banco PostgreSQL | `wrangler.jsonc`, `HYPERDRIVE` | `npx wrangler hyperdrive create greghi --connection-string="postgres://..."` e tire o comentário com o id |
 | Tabelas e preços no banco | `banco/` | `DATABASE_URL="postgres://..." npm run banco:migrar` e depois `banco:planos` |
+| Usuário do site no banco | `banco/usuario.mjs` | `DATABASE_URL=... npm run banco:usuario`: cria `greghi_site`, que só lê e grava o que o site usa, e mostra o endereço dele uma vez. Rode de novo depois de cada `banco:migrar` |
+| Ligação com o banco | `wrangler.jsonc`, `HYPERDRIVE` | `npx wrangler hyperdrive create greghi --connection-string="..."` com o endereço do `greghi_site`, nunca o do dono do banco, e tire o comentário com o id |
 | Logos e fotos do briefing | `wrangler.jsonc`, `ARQUIVOS` | `npx wrangler r2 bucket create greghi-briefings` (privado, sem endereço público) e tire o comentário |
 | Asaas | `servidor/asaas.js` | `npx wrangler secret put ASAAS_API_KEY` e `ASAAS_AMBIENTE: "producao"` no `wrangler.jsonc` |
 | Aviso de pagamento | painel do Asaas, Webhooks | URL `https://greghi.dev/api/webhooks/payments`, com o mesmo texto de `npx wrangler secret put ASAAS_WEBHOOK_TOKEN` (32 ou mais caracteres sorteados) |

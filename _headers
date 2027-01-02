@@ -9,15 +9,15 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), browsing-topics=()
 
 /
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ZOmri7RhVGpVBYWBBZAYE7lFjB5czFdRXO+GksBLAG4='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ZOmri7RhVGpVBYWBBZAYE7lFjB5czFdRXO+GksBLAG4='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://modelos.greghi.dev; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
   ! Content-Type
   Content-Type: text/html; charset=utf-8
 
 /index.html
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ZOmri7RhVGpVBYWBBZAYE7lFjB5czFdRXO+GksBLAG4='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ZOmri7RhVGpVBYWBBZAYE7lFjB5czFdRXO+GksBLAG4='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://modelos.greghi.dev; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
 
 /index
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ZOmri7RhVGpVBYWBBZAYE7lFjB5czFdRXO+GksBLAG4='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ZOmri7RhVGpVBYWBBZAYE7lFjB5czFdRXO+GksBLAG4='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://modelos.greghi.dev; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
 
 /agenda-para-bar/*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ogXC7uyZCCbyYS9TKlpkF7Whq4qX4j31mTNHiFnIHoc='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
@@ -39,7 +39,7 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ogXC7uyZCCbyYS9TKlpkF7Whq4qX4j31mTNHiFnIHoc='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
 
 /en/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ZOmri7RhVGpVBYWBBZAYE7lFjB5czFdRXO+GksBLAG4='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ZOmri7RhVGpVBYWBBZAYE7lFjB5czFdRXO+GksBLAG4='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://modelos.greghi.dev; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
 
 /onboarding/*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ogXC7uyZCCbyYS9TKlpkF7Whq4qX4j31mTNHiFnIHoc='; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
@@ -49,79 +49,104 @@
   Cache-Control: no-store
 
 /projetos/advocacia/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-9/uTezUUG68svSsAKHgxrH5Ree7T/qkSd26sqMVfU2g='; style-src 'self' 'sha256-idUkdOiQk8id0rCG6MoIBw8ITXIOOieyQAperiIQEcg=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-9/uTezUUG68svSsAKHgxrH5Ree7T/qkSd26sqMVfU2g='; style-src 'self' 'sha256-idUkdOiQk8id0rCG6MoIBw8ITXIOOieyQAperiIQEcg=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/agenda/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-4JDURwy0qwUkyv6Eg66sdN+6NOQdLUDAnTa0Jg+BI1U='; style-src 'self' 'sha256-FhZQIiXGbRbf13hZcTn5ZvV3M8zrrfJsVA5Wcqnh22M=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-4JDURwy0qwUkyv6Eg66sdN+6NOQdLUDAnTa0Jg+BI1U='; style-src 'self' 'sha256-FhZQIiXGbRbf13hZcTn5ZvV3M8zrrfJsVA5Wcqnh22M=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/arquitetura/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-OddonNGYEuP2ofyfwnmAwhzoQpbtwMVYQxlhJXphmn0='; style-src 'self' 'sha256-f80pJbRI1yzEIo7YvdeA/i1FzA3ZAHglmIQZEoYsSJs=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-OddonNGYEuP2ofyfwnmAwhzoQpbtwMVYQxlhJXphmn0='; style-src 'self' 'sha256-f80pJbRI1yzEIo7YvdeA/i1FzA3ZAHglmIQZEoYsSJs=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/cafe/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.pwnedpasswords.com; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.pwnedpasswords.com; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/cogumelos/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-Z14kIO5hl2EXtHo+ib6neAIsqtR4FnB1l6nq//tk5yk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-Z14kIO5hl2EXtHo+ib6neAIsqtR4FnB1l6nq//tk5yk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/comum/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/curso/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.pwnedpasswords.com; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.pwnedpasswords.com; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/delivery/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/embalagens/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-DFdXp3qBg7dGQHN0yC4B8gFRVQBmTtDanL/oMnhJ0A4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-DFdXp3qBg7dGQHN0yC4B8gFRVQBmTtDanL/oMnhJ0A4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/energia-solar/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-saoUGL97HblZ5KkrMUA90R5fQC5mptbmZDaibkwoKV4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-saoUGL97HblZ5KkrMUA90R5fQC5mptbmZDaibkwoKV4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/estetica/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-p+jD6ErzvOShfNSjjyDicwQIDX3ohwS8litB0hcK36A='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-p+jD6ErzvOShfNSjjyDicwQIDX3ohwS8litB0hcK36A='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/festival/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-5UT7rkSw56z8JbSpI27sjVUKAl/2p1thFLQ7wr66sWs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-5UT7rkSw56z8JbSpI27sjVUKAl/2p1thFLQ7wr66sWs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/fisioterapia/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-UNRTdPZI69Krw8sinjVLN6ighEQeLbKfz96iJDaShio='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-UNRTdPZI69Krw8sinjVLN6ighEQeLbKfz96iJDaShio='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/ladrilho/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-JWCy9ABsT7ClsXVv+CSN8IP7dLJjkH/FBBFx6XA4t2c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-JWCy9ABsT7ClsXVv+CSN8IP7dLJjkH/FBBFx6XA4t2c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/loja/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-fFtiW+3jcsXf2/toVbjzpAcm0z3ag9s3bEi5oBi3WWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-fFtiW+3jcsXf2/toVbjzpAcm0z3ag9s3bEi5oBi3WWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/luthier/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-X6vpjCQkaGR3/2AQfnsPYkNLEYcBnJiVcDeD9gX5Icw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-X6vpjCQkaGR3/2AQfnsPYkNLEYcBnJiVcDeD9gX5Icw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/meliponario/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-VkrCqujKn4dFLGbTT52pA1er4HtprjrW1G8JennMBMU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-VkrCqujKn4dFLGbTT52pA1er4HtprjrW1G8JennMBMU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/morada-serra/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/painel/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-qWtPMMPAUm0uwhwEsD+ddJKSim61QRxVyqPeGQ5kmE4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-qWtPMMPAUm0uwhwEsD+ddJKSim61QRxVyqPeGQ5kmE4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/piano/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-pME4S35ll5RzoydPpOGg5QqIcM+v5kaREoGX3FDbMJM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-pME4S35ll5RzoydPpOGg5QqIcM+v5kaREoGX3FDbMJM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/plantas/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-XtTZ8GMPapiZcQ4nUj7mMMo1AEHRr8Nh6eNoko/g8Tk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-XtTZ8GMPapiZcQ4nUj7mMMo1AEHRr8Nh6eNoko/g8Tk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/pousada/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-PwrHvboxLMUz+ytWdgAWX9bj8NBPMpPueiJtNeZjwGg='; style-src 'self' 'sha256-oVURu2LGf+wWatXgeqqwAPRrEhOJGnesXfGwWDLZavg=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-PwrHvboxLMUz+ytWdgAWX9bj8NBPMpPueiJtNeZjwGg='; style-src 'self' 'sha256-oVURu2LGf+wWatXgeqqwAPRrEhOJGnesXfGwWDLZavg=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/relojoaria/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-C4YDFktOnp1rLHXNTMvhVy+5u2muk11oWHs/Li0RxUw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-C4YDFktOnp1rLHXNTMvhVy+5u2muk11oWHs/Li0RxUw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/tipografia/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-OkS53+/Ugs9DiRjKjtQUKKAomTL8NfnIHPmkN5VBFYs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-OkS53+/Ugs9DiRjKjtQUKKAomTL8NfnIHPmkN5VBFYs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /projetos/tribuna/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-c4Lbp9ACaZLeqi58bneQvE2vayRj15wuXJqHKAVR/DI=' 'sha256-nH2Uu0Yeuf1NhTxO99Ot/qkOKMOOwWYKFSFgQhWWFq0=' 'sha256-r/bpGKxdtPFOfDXO9xRVO0uuDkQUnqK2RVstSwczqas='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-c4Lbp9ACaZLeqi58bneQvE2vayRj15wuXJqHKAVR/DI=' 'sha256-nH2Uu0Yeuf1NhTxO99Ot/qkOKMOOwWYKFSFgQhWWFq0=' 'sha256-r/bpGKxdtPFOfDXO9xRVO0uuDkQUnqK2RVstSwczqas='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://greghi.dev https://www.greghi.dev https://greghiapm.github.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
 
 /psicologos/*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-t7N9CUPw9AwlBR7RrWRNJanGssEvxz4J/OB7BCD7BMY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests

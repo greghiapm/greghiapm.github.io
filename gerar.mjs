@@ -4,6 +4,7 @@
 // Uso: node gerar.mjs
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { MODELOS as MODELOS_EM } from "./servidor/enderecos.js";
 
 // Cada idioma tem o seu arquivo de dados e a sua página.
 // Partes que a página pode não ter (a versão em inglês não tem os links das páginas de serviço).
@@ -14,6 +15,9 @@ const PUBLICOS = [...SERVICOS, { pasta: "psicologos", menu: "Psicólogo" }];
 const MODELOS = new Function(readFileSync("modelos.js", "utf8") + "\nreturn MODELOS;")();
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const RAIZ = "https://greghi.dev/";
+const RAIZ_MODELOS = MODELOS_EM + "/"; // as demonstrações ficam em outro endereço (servidor/enderecos.js)
+// "projetos/cafe/index.html", como está no dados.js, vira o endereço completo da demonstração.
+const noAr = (demo) => demo.replace(/^(\.\.\/)?projetos\/(.*?)(index\.html)?$/, `${RAIZ_MODELOS}projetos/$2`);
 const IDIOMAS = [
   { idioma: "pt-BR", dados: "dados.js", html: "index.html", pasta: "" },
   { idioma: "en", dados: "en/dados.js", html: "en/index.html", pasta: "en/" },
@@ -35,7 +39,7 @@ function gerar(arqDados, arqHtml) {
     `\n  <link rel="alternate" hreflang="x-default" href="${RAIZ}">`;
   const externo = 'target="_blank" rel="noopener"';
   // À venda: todo projeto com "modelo". Cada um precisa de demonstração, de um plano e de um nicho que exista (ou vazio).
-  const modelos = d.projetos.filter((p) => p.modelo);
+  const modelos = d.projetos.filter((p) => p.modelo).map((p) => ({ ...p, demo: noAr(p.demo || "") }));
   const comTotal = (t) => t.replace("{total}", modelos.length);
   const nomePlano = (id) => pl.itens.find((x) => x.id === id)?.nome;
   modelos.forEach((p) => {
@@ -67,6 +71,14 @@ function gerar(arqDados, arqHtml) {
         "@type": "CollectionPage", "@id": b.endereco + "#pagina", url: b.endereco, name: b.titulo, description: b.descricao, inLanguage: d.idioma,
         isPartOf: { "@id": b.endereco + "#site" }, author: { "@id": pessoa["@id"] },
         mainEntity: { "@type": "ItemList", numberOfItems: modelos.length, itemListElement: modelos.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `${maiuscula(p.modelo)}: ${nomeDe(p)}`, url: new URL(p.demo.replace(/index\.html$/, ""), b.endereco).href })) },
+      },
+      // Planos e preços para buscadores e assistentes: os mesmos valores que a página mostra.
+      {
+        "@type": "Service", "@id": b.endereco + "#assinatura", name: b.titulo.split(" | ")[0], serviceType: b.assuntos[0], provider: { "@id": pessoa["@id"] }, areaServed: "BR", url: b.endereco + "#planos",
+        offers: d.planos.itens.flatMap((p) => ["mensal", "anual"].map((x) => [p, x, PRECOS.find((q) => q.id === p.id)?.[x]])).filter(([, , v]) => v).map(([p, x, v]) => ({
+          "@type": "Offer", name: `${p.nome} (${d.planos[x].toLowerCase()})`, description: p.para, url: b.endereco + "#planos",
+          priceSpecification: { "@type": "UnitPriceSpecification", price: (v / 100).toFixed(2), priceCurrency: "BRL", billingDuration: 1, unitCode: x === "anual" ? "ANN" : "MON" },
+        })),
       },
       pessoa,
     ],
@@ -108,6 +120,8 @@ function gerar(arqDados, arqHtml) {
 
   const selo = d.confirmado ? "" : ` <small class="a-confirmar">${esc(d.aConfirmar)}</small>`;
   const cp = d.comparar, cb = d.combinados;
+  // A tabela mostra só o que diferencia os planos; o que é igual nos dois primeiros vira uma lista curta.
+  const iguais = pl.limites.filter((l) => l[1] === l[2]), mudam = pl.limites.filter((l) => l[1] !== l[2]);
   if (pl.limites.some((l) => l.length !== pl.itens.length + 1)) throw new Error(`"limites" precisa de um valor por plano em ${arqDados}`);
   const linhaComparar = ([tema, antes, depois, prova]) => {
     const m = prova && modeloDe(prova[0]);
@@ -140,7 +154,7 @@ function gerar(arqDados, arqHtml) {
     filtros: `<h2 class="titulo">${esc(g.titulo)}</h2><p class="intro">${esc(g.intro)}</p><div class="filtros" id="filtros" role="group" aria-label="${esc(r.nichos)}">${[{ id: "todos", nome: g.todos }, ...g.nichos].map((n, i) => `<button type="button" data-nicho="${n.id}" ${ev("filtro", n.id)} aria-pressed="${!i}" aria-controls="listaProjetos">${esc(n.nome)}</button>`).join("")}</div><p class="contagem" id="contagem" aria-live="polite" data-texto="${esc(comTotal(g.contagem))}"></p>`,
     listaProjetos: modelos.map(cartao).join("\n"),
     verTodos: `<button type="button" class="btn btn-sec ver-todos" id="verTodos">${esc(comTotal(r.verTodos))}</button><div class="outros"><p>${esc(g.outro)} <a href="${esc(zap(d.mensagens.geral))}" ${externo} ${ev("whatsapp", "do-zero")}>${esc(g.botao)}</a></p><p>${esc(g.diagnostico)} <a href="${esc(zap(d.mensagens.diagnostico))}" ${externo} ${ev("diagnostico", "modelos")}>${esc(g.botaoDiagnostico)}</a></p></div>`,
-    planos: `<div class="planos-topo"><div><h2 class="titulo">${esc(pl.titulo)}</h2><p class="intro">${esc(pl.intro)}</p></div><fieldset class="alternar" id="alternar"><legend class="so-leitor">${esc(pl.periodo)}</legend>${["mensal", "anual"].map((x, i) => `<label><input type="radio" name="periodo" value="${x}"${i ? "" : " checked"}><span>${esc(pl[x])}${i ? ` <small>${esc(economia)}</small>` : ""}</span></label>`).join("")}</fieldset></div><div class="planos" id="listaPlanos">${pl.itens.map(plano).join("")}</div><h3 class="limites-titulo">${esc(pl.limitesTitulo)}${selo}</h3><table class="limites"><thead><tr><td></td>${pl.itens.map((p) => `<th scope="col">${esc(p.nome)}</th>`).join("")}</tr></thead><tbody>${pl.limites.map(([nome, ...v]) => `<tr><th scope="row">${esc(nome)}</th>${v.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`,
+    planos: `<div class="planos-topo"><div><h2 class="titulo">${esc(pl.titulo)}</h2><p class="intro">${esc(pl.intro)}</p></div><fieldset class="alternar" id="alternar"><legend class="so-leitor">${esc(pl.periodo)}</legend>${["mensal", "anual"].map((x, i) => `<label><input type="radio" name="periodo" value="${x}"${i ? "" : " checked"}><span>${esc(pl[x])}${i ? ` <small>${esc(economia)}</small>` : ""}</span></label>`).join("")}</fieldset></div><div class="planos" id="listaPlanos">${pl.itens.map(plano).join("")}</div><h3 class="limites-titulo">${esc(pl.limitesTitulo)}${selo}</h3><table class="limites"><thead><tr><td></td>${pl.itens.map((p) => `<th scope="col">${esc(p.nome)}</th>`).join("")}</tr></thead><tbody>${mudam.map(([nome, ...v]) => `<tr><th scope="row">${esc(nome)}</th>${v.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table><div class="iguais"><h3>${esc(pl.iguaisTitulo)}</h3><dl>${iguais.map(([nome, v]) => `<div><dt>${esc(nome)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p class="nota">${esc(pl.iguaisNota)}</p></div>`,
     processo: `<div class="lado"><h2 class="titulo">${esc(d.processo.titulo)}</h2><ol class="etapas">${d.processo.passos.map(([p, t, x]) => `<li><h3>${esc(t)}</h3><p>${esc(x)}</p><p class="etapa-prazo">${esc(p)}</p></li>`).join("")}</ol></div>`,
     atendimento: `<div class="atendimento"><div><h2 class="titulo">${esc(at.titulo)}</h2><p>${esc(at.texto)}</p><ul class="itens">${at.pontos.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div><figure><div class="provas">${at.provas.map(modeloDe).map((p) => `<img src="${esc(p.imagem)}" alt="${esc(`${r.modeloNome} ${nomeDe(p)}: ${p.modelo}`)}" loading="lazy" decoding="async" width="960" height="600">`).join("")}</div><figcaption>${esc(at.legenda)}</figcaption></figure></div>${at.casos.length ? `<h3 class="casos-titulo">${esc(at.tituloCasos)}</h3><div class="casos">${at.casos.map((x) => `<article>${x.imagem ? `<img src="${raiz}${esc(x.imagem)}" alt="" loading="lazy" width="960" height="600">` : ""}<h4>${esc(x.cliente)}</h4><p>${esc(x.resultado)}</p>${x.link ? `<a href="${esc(x.link)}" ${externo}>${esc(at.verCaso)}</a>` : ""}</article>`).join("")}</div>` : ""}`,
     duvidas: `<h2 class="titulo">${esc(d.duvidas.titulo)}</h2><div class="sv-perguntas">${d.duvidas.itens.map(([a, z], i) => `<details${i < 2 ? " open" : ""}><summary>${esc(a)}</summary><p>${esc(z)}</p></details>`).join("")}</div>`,
@@ -167,7 +181,7 @@ function gerar(arqDados, arqHtml) {
 // Página por tipo de cliente: mesmo visual da página inicial, sem depender do script.js.
 function gerarServico(s, d) {
   const url = `${RAIZ}${s.pasta}/`;
-  const demo = /^https?:/.test(s.demo) ? s.demo : `../${s.demo}`;
+  const demo = noAr(s.demo);
   const zap = esc(`https://wa.me/55${d.contato.telefone.replace(/\D/g, "")}?text=${encodeURIComponent(s.mensagem)}`);
   const externo = 'target="_blank" rel="noopener"';
   const ld = {
@@ -274,17 +288,19 @@ function gerarServico(s, d) {
 // Título de busca, autoria e faixa com link nas demonstrações (modelos.js). Pode rodar quantas vezes quiser.
 function marcarModelo(pasta, m, d) {
   const arq = `projetos/${pasta}/index.html`;
-  const url = `${RAIZ}projetos/${pasta}/`;
+  const url = `${RAIZ_MODELOS}projetos/${pasta}/`;
   let html = readFileSync(arq, "utf8").replace(/\s*<!-- gerado:(modelo-\w+) -->[\s\S]*?<!-- \/gerado:\1 -->/g, "");
   const trocar = (de, para) => { if (!de.test(html)) throw new Error(`${de} não encontrado em ${arq}`); html = html.replace(de, para); };
   const descricao = html.match(/<meta name="description" content="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&");
   const ld = { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: m.titulo, description: descricao, inLanguage: "pt-BR", isPartOf: { "@id": `${RAIZ}#site` }, author: { "@type": "Person", "@id": `${RAIZ}#pessoa`, name: d.nome, url: RAIZ } };
   trocar(/<title>[^<]*<\/title>/, () => `<title>${esc(m.titulo)}</title>`);
   trocar(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(m.titulo));
+  trocar(/(<link rel="canonical" href=")[^"]*/, (_, a) => a + url);
+  trocar(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + url);
   // A faixa usa um arquivo de estilo do próprio site: a trava da página precisa aceitar 'self'.
   trocar(/style-src [^;"]*/, (r) => r.includes("'self'") ? r : r.replace("style-src ", "style-src 'self' "));
   trocar(/\s*<\/head>/, () => `\n<!-- gerado:modelo-head --><link rel="stylesheet" href="../comum/autora.css"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script><!-- /gerado:modelo-head -->\n</head>`);
-  trocar(/\s*<\/body>/, () => `\n<!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="../../${m.ver[0]}/" target="_top">${esc(m.ver[1])}</a> <a href="../../#projetos" target="_top">Ver todos os modelos</a></p><!-- /gerado:modelo-faixa -->\n</body>`);
+  trocar(/\s*<\/body>/, () => `\n<!-- gerado:modelo-faixa --><p class="autora-modelo">Este é um modelo de site, com negócio fictício, criado por Ana Paula Greghi. <a href="${RAIZ}${m.ver[0]}/" target="_top">${esc(m.ver[1])}</a> <a href="${RAIZ}#projetos" target="_top">Ver todos os modelos</a></p><!-- /gerado:modelo-faixa -->\n</body>`);
   writeFileSync(arq, html);
 }
 
@@ -314,7 +330,7 @@ function atualizarCsp(arq) {
 
 // Catálogo do checkout, lido pelo navegador e pelo servidor: só nomes e regras. O valor cobrado sai do banco.
 function gravarCatalogo(d) {
-  const planos = d.planos.itens.map((p, i) => ({ id: p.id, nome: p.nome, inclui: p.inclui, limites: d.planos.limites.map((l) => [l[0], l[i + 1]]), compra: !p.proposta }));
+  const planos = d.planos.itens.map((p, i) => ({ id: p.id, nome: p.nome, inclui: p.inclui, limites: d.planos.limites.map((l) => [l[0], l[i + 1]]), compra: !p.proposta, mensal: p.mensal || null, anual: p.anual || null }));
   const modelos = d.projetos.filter((p) => p.modelo).map((p) => ({ id: slug(p), nome: nomeDe(p), tipo: maiuscula(p.modelo), plano: p.plano, imagem: p.imagem }));
   if (new Set(modelos.map((m) => m.id)).size !== modelos.length) throw new Error("Dois modelos com o mesmo nome curto.");
   writeFileSync("lib/catalogo.js", `// Gerado por gerar.mjs a partir do dados.js e do lib/config.js. Não edite aqui.
@@ -335,10 +351,13 @@ Object.entries(MODELOS).forEach(([pasta, m]) => marcarModelo(pasta, m, gerados[0
   .flatMap((p) => readdirSync(p || ".").filter((a) => a.endsWith(".html")).map((a) => p + a)).forEach(atualizarCsp);
 ["index.html", "en/index.html", "assinar/index.html", "onboarding/index.html"].forEach(liberarGa4);
 const hoje = new Date().toISOString().slice(0, 10);
-const paginas = [...IDIOMAS.map((i) => i.pasta), ...PUBLICOS.map((s) => `${s.pasta}/`), ...Object.keys(MODELOS).map((m) => `projetos/${m}/`)];
-writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+const paginas = [...IDIOMAS.map((i) => i.pasta), ...PUBLICOS.map((s) => `${s.pasta}/`)].map((p) => RAIZ + p);
+const paginasModelos = Object.keys(MODELOS).map((m) => `${RAIZ_MODELOS}projetos/${m}/`);
+const mapa = (urls) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paginas.map((p) => `  <url><loc>${RAIZ}${p}</loc><lastmod>${hoje}</lastmod></url>`).join("\n")}
+${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod></url>`).join("\n")}
 </urlset>
-`);
-console.log(`index.html e sitemap.xml atualizados (${gerados[0].projetos.filter((p) => p.modelo).length} modelos, ${paginas.length} página(s)).`);
+`;
+writeFileSync("sitemap.xml", mapa(paginas));
+writeFileSync("sitemap-modelos.xml", mapa(paginasModelos)); // o robots.txt, igual nos dois endereços, aponta os dois
+console.log(`index.html e sitemap.xml atualizados (${gerados[0].projetos.filter((p) => p.modelo).length} modelos, ${paginas.length + paginasModelos.length} página(s)).`);

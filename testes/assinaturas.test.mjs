@@ -19,7 +19,7 @@ import { mascaraDocumento, mascaraTelefone, telefoneValido, tipoDocumento } from
 const endereco = process.env.DATABASE_URL || "";
 if (!/^[^?]*teste(\?|$)/.test(endereco)) throw new Error('Defina DATABASE_URL com um banco cujo nome termine em "teste".');
 const TOKEN = "t".repeat(40);
-let bd, asaas, env, registros, erroOriginal;
+let bd, doSite, asaas, env, registros, erroOriginal;
 
 before(async () => {
   bd = new pg.Client({ connectionString: endereco });
@@ -27,6 +27,8 @@ before(async () => {
   await bd.query("DROP SCHEMA public CASCADE; CREATE SCHEMA public");
   const pasta = new URL("../banco/migrations/", import.meta.url);
   for (const a of readdirSync(pasta).sort()) await bd.query(readFileSync(new URL(a, pasta), "utf8"));
+  // o site roda o teste inteiro com o usuário restrito, como no ar
+  doSite = usuarioDoSite("--nova-senha").match(/^postgres.*$/m)[0];
   asaas = await asaasFalso();
   erroOriginal = console.error;
 });
@@ -37,12 +39,13 @@ beforeEach(async () => {
   asaas.falhar = null; asaas.semFiltro = false; asaas.status = 500; asaas.chamadas.length = 0;
   registros = []; console.error = (...x) => registros.push(x.join(" "));
   env = {
-    HYPERDRIVE: { connectionString: endereco }, ARQUIVOS: r2Falso(), LIMITE_CHECKOUT: limitador(), LIMITE_ESCRITA: limitador(), LIMITE_LEITURA: limitador(),
+    HYPERDRIVE: { connectionString: doSite }, ARQUIVOS: r2Falso(), LIMITE_CHECKOUT: limitador(), LIMITE_ESCRITA: limitador(), LIMITE_LEITURA: limitador(),
     ASAAS_API_KEY: "chave-de-teste", ASAAS_WEBHOOK_TOKEN: TOKEN, ONBOARDING_SECRET: "s".repeat(40), ASAAS_AMBIENTE: "sandbox", ASAAS_URL: asaas.url,
     ASSETS: { fetch: () => new Response("arquivo") },
   };
 });
 
+const usuarioDoSite = (...opcoes) => execFileSync(process.execPath, [fileURLToPath(new URL("../banco/usuario.mjs", import.meta.url)), ...opcoes], { env: { ...process.env, DATABASE_URL: endereco }, encoding: "utf8" });
 const linha = async (sql, v) => (await bd.query(sql, v)).rows[0];
 const aviso = (event, objeto, { token = TOKEN, id = randomUUID(), tipo = "payment" } = {}) =>
   navegador(servidor, env).pedir("POST", "/api/webhooks/payments", { id, event, [tipo]: { id: objeto } }, { Origin: "https://outro", "asaas-access-token": token });
@@ -67,6 +70,23 @@ async function link() {
   return tokenOnboarding(env.ONBOARDING_SECRET, b.id, b.token_nonce);
 }
 const status = async (id) => (await linha("SELECT status FROM subscriptions WHERE id = $1", [id])).status;
+
+test("o usuário do site não muda preço, não apaga o histórico de avisos e não mexe nas tabelas", async () => {
+  const site = new pg.Client({ connectionString: doSite });
+  await site.connect();
+  try {
+    assert.equal((await site.query("SELECT current_user AS u")).rows[0].u, "greghi_site");
+    for (const sql of ["UPDATE plans SET monthly_price_cents = 1", "DELETE FROM webhook_events", "UPDATE webhook_events SET external_event_id = 'x'",
+      "CREATE TABLE x (a int)", "DROP TABLE customers", "TRUNCATE payments", "ALTER TABLE payments ADD COLUMN x int", "CREATE ROLE x"]) {
+      await assert.rejects(site.query(sql), { code: "42501" }, sql);
+    }
+  } finally { await site.end(); }
+  // rodar de novo só acerta as permissões: a senha continua e não aparece
+  assert.doesNotMatch(usuarioDoSite(), /postgres/);
+  const outra = new pg.Client({ connectionString: doSite });
+  await outra.connect();
+  await outra.end();
+});
 
 test("validação: CPF, CNPJ numérico e com letras, telefone e máscaras", () => {
   assert.equal(tipoDocumento(CPF), "cpf");
@@ -250,7 +270,7 @@ test("onboarding: rascunho, arquivos, envio único e isolamento entre clientes",
   const visto = await n.pedir("GET", new URL(logo).pathname);
   assert.equal(visto.cabecalhos.get("Content-Type"), "image/png");
   assert.equal(visto.cabecalhos.get("X-Content-Type-Options"), "nosniff");
-  assert.match(visto.cabecalhos.get("Content-Disposition"), /^inline; filename="logo-[0-9a-f-]{36}\.png"$/);
+  assert.match(visto.cabecalhos.get("Content-Disposition"), /^attachment; filename="logo-[0-9a-f-]{36}\.png"$/);
 
   const { n: outra } = await comprarEPagar();
   assert.equal((await outra.pedir("GET", new URL(logo).pathname)).status, 404);

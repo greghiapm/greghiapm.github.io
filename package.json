@@ -12,6 +12,7 @@
     "teste:local": "node testes/local.mjs",
     "banco:migrar": "node banco/migrar.mjs",
     "banco:planos": "node banco/planos.mjs",
+    "banco:usuario": "node banco/usuario.mjs",
     "banco:briefings": "node banco/briefings.mjs"
   },
   "dependencies": { "pg": "8.23.1", "zod": "4.6.7" },

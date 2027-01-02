@@ -134,7 +134,7 @@ function lerPagamento(p) {
     id: p.id, assinaturaId: p.subscription || null, referencia: p.externalReference || null,
     situacao: p.deleted ? 'canceled' : SITUACAO[p.status] || 'pending', estornado: p.status === 'REFUNDED',
     emAberto: !p.deleted && ['PENDING', 'OVERDUE'].includes(p.status), // o resto está pago, em análise, em contestação...
-    valorCentavos: Math.round(p.value * 100), vencimento: p.dueDate || null,
+    valorCentavos: typeof p.value === 'number' && Number.isFinite(p.value) ? Math.round(p.value * 100) : NaN, vencimento: p.dueDate || null, // NaN é recusado em aplicarPagamento
   };
 }
 

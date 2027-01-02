@@ -13,25 +13,25 @@ O site usa CSS próprio, sem Tailwind: as classes citadas abaixo são referênci
 
 - **Marca:** `greghi.dev`, engenharia de software e desenvolvimento web full-stack por assinatura, com SLA claro, termos de assinatura e cancelamento explícitos e prova operacional.
 - **Autoria visível de Ana Paula Mourão Greghi:** PENDENTE de confirmação. Até lá, não crie seção nem assinatura nova com o nome.
-- **Paleta (papéis estritos, sem inversão aleatória):** os papéis já valem. Os valores da coluna "Proposta" estão PENDENTES de confirmação; até lá, use os da coluna "Em uso".
+- **Paleta (papéis estritos, sem inversão aleatória):** decidida em 02/01/2027: fica o bronze. Não use roxo nem lilás, mesmo que outro texto peça.
 
-| Papel | Variável | Em uso | Proposta (PENDENTE) |
-| --- | --- | --- | --- |
-| Fundo base, respiro principal | `--fundo` | `#faf9f6` | `#FAF8F5` |
-| Contraste alto: texto principal e faixas de autoridade | `--texto`, `--caixa` | `#1f1d1a` | `#21182B` |
-| Ação primária: só CTA dominante e estados ativos | `--acao` | `#eaa827` | `#7545A5` |
-| Superfície secundária: faixas de respiro e callouts discretos | `--superficie-2` | `#efece5` | `#F3EAF7` |
-| Acento editorial: linhas finas, números, bordas de ênfase | `--acento` | `#865a14` (no escuro, `#d9a95a`) | `#D9A36A` |
+| Papel | Variável | Valor |
+| --- | --- | --- |
+| Fundo base, respiro principal | `--fundo` | `#faf9f6` |
+| Contraste alto: texto principal e faixas de autoridade | `--texto`, `--caixa` | `#1f1d1a` |
+| Ação primária: só CTA dominante e estados ativos | `--acao` | `#eaa827` |
+| Superfície secundária: faixas de respiro e callouts discretos | `--superficie-2` | `#efece5` |
+| Acento editorial: linhas finas, números, bordas de ênfase | `--acento` | `#865a14` (no escuro, `#d9a95a`) |
 
-- Ao trocar uma cor, confira o contraste nos temas claro e escuro: no mínimo 4,5:1 em texto. `#D9A36A` sobre fundo claro serve para linhas, não para texto.
+- Ao trocar uma cor, confira o contraste nos temas claro e escuro: no mínimo 4,5:1 em texto.
 - **Tipografia:**
   - Títulos: `Manrope` (`600` a `800`, `tracking-tight`, `leading-[1.08]` nos títulos principais).
-  - Corpo e interface: `DM Sans` (`400` a `500`, `max-w-[65ch]` em parágrafos, legibilidade alta no celular).
+  - Corpo e interface: `DM Sans` (`400` a `500`, `max-w-[65ch]` em parágrafos, legibilidade alta no celular). Vale também para botões, tabelas e formulários.
 
 ## 2. Proibições visuais (eliminar aparência de template ou IA)
 
 - **Proibido:** `rounded-2xl`/`rounded-3xl` em excesso, sombras difusas (`shadow-lg`, `shadow-xl`), gradientes saturados, blobs decorativos, glassmorphism gratuito e ícones genéricos dentro de círculos.
-- **Proibido:** grades repetitivas de cards idênticos em sequência e animações artificiais (`bounce`, `scale-105` em tudo, entradas lentas). Use bordas finas (cor do texto a cerca de 12%), geometria seca (`rounded-sm` ou `rounded-md`), layouts assimétricos (ex.: 4/8 colunas) e transições rápidas (150 a 200 ms).
+- **Proibido:** grades repetitivas de cards idênticos em sequência, réguas em cadeia (use uma linha por grupo e espaço entre os itens) e animações artificiais (`bounce`, `scale-105` em tudo, entradas lentas). Use bordas finas (cor do texto a cerca de 12%), geometria seca (`rounded-sm` ou `rounded-md`), layouts assimétricos (ex.: 4/8 colunas) e transições rápidas (150 a 200 ms).
 - **Proibido:** vender por jargão isolado de stack sem tradução de negócio, ou esconder regras de contratação.
 
 ## 3. Arquitetura de conversão e rotas

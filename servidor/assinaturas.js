@@ -26,7 +26,8 @@ const VALIDADE_CHECKOUT = 48 * HORA;
 const VALIDADE_ONBOARDING = 30 * 24 * HORA; // do link e de cada acesso
 const MAX_ACESSOS = 5; // navegadores ao mesmo tempo no mesmo briefing; o mais antigo sai. Parado por 7 dias também sai (buscarBriefing)
 const MAX_POR_DOCUMENTO = 5; // pedidos em 24 horas; o limitador da Cloudflare é aproximado, este é exato
-const MAX_POR_DIA = 50; // pedidos sem pagamento em 24 horas, somando todo mundo: acima disso a venda segue pelo WhatsApp
+const MAX_POR_DIA = 50; // pedidos abertos, sem pagamento, em 24 horas, somando todo mundo: acima disso a venda segue pelo WhatsApp
+const MAX_CRIADOS_POR_DIA = 200; // o mesmo, contando os cancelados: criar e cancelar em sequência não gera pedidos sem fim no Asaas
 const POR_VEZ = 10; // quantos registros cada etapa da limpeza trata por hora (o plano grátis da Cloudflare limita as chamadas)
 const MAX_ARQUIVO = 5 * 1024 * 1024;
 const MAX_ARQUIVOS = 25; // por briefing, contando os que a pessoa trocou
@@ -136,8 +137,9 @@ async function assinar(request, env) {
     try {
       pedido = await transacao(bd, async () => {
         await bd.query("SELECT pg_advisory_xact_lock(hashtextextended('assinar', 0))"); // um de cada vez, para as contagens serem exatas
-        const abertos = await uma(bd, "SELECT count(*)::int AS n FROM subscriptions WHERE activated_at IS NULL AND created_at > now() - interval '24 hours'");
-        if (abertos.n >= MAX_POR_DIA) { console.error('assinar: teto diário atingido'); return erro(429, 'lotado'); }
+        const abertos = await uma(bd, `SELECT count(*) FILTER (WHERE status IN ('pending', 'past_due'))::int AS n, count(*)::int AS criados
+          FROM subscriptions WHERE activated_at IS NULL AND created_at > now() - interval '24 hours'`);
+        if (abertos.n >= MAX_POR_DIA || abertos.criados >= MAX_CRIADOS_POR_DIA) { console.error('assinar: teto diário atingido'); return erro(429, 'lotado'); }
         const feitos = await uma(bd, "SELECT count(*)::int AS n FROM customers WHERE tax_id_hmac = $1 AND created_at > now() - interval '24 hours'", [documento]);
         if (feitos.n >= MAX_POR_DOCUMENTO) return erro(429, 'muitas_tentativas');
         const preco = await uma(bd, 'SELECT id, CASE $2 WHEN \'monthly\' THEN monthly_price_cents ELSE yearly_price_cents END AS centavos FROM plans WHERE slug = $1 AND active', [p.plano, CICLO[p.periodo]]);
@@ -279,7 +281,12 @@ async function situacao(request, env) {
 
 // ---------- webhook ----------
 async function webhook(request, env) {
-  if (!env.HYPERDRIVE || !env.ONBOARDING_SECRET || !(await gateway.webhookAutentico(request, env))) return erro(401, 'nao_autorizado');
+  if (!(await gateway.webhookAutentico(request, env))) return erro(401, 'nao_autorizado');
+  // Não responde 200: o aviso se perderia. Com erro, o Asaas guarda e repete depois que a configuração for corrigida.
+  if (!env.HYPERDRIVE || !env.ONBOARDING_SECRET || !env.ASAAS_API_KEY || !['producao', 'sandbox'].includes(env.ASAAS_AMBIENTE)) {
+    console.error('webhook: falta configuração (HYPERDRIVE, ONBOARDING_SECRET, ASAAS_API_KEY ou ASAAS_AMBIENTE)');
+    return erro(503, 'desligado');
+  }
   const corpo = await lerJson(request, 64 * 1024);
   if (corpo instanceof Response) return corpo;
   const evento = gateway.lerEvento(corpo);
@@ -320,7 +327,7 @@ async function cancelar(bd, a) {
 async function aplicarPagamento(bd, env, pg_, recusado) {
   if (!pg_.assinaturaId) return 'cobrança avulsa';
   const s = await uma(bd,
-    `SELECT id, status, amount_cents, activated_at FROM subscriptions
+    `SELECT id, status, amount_cents, activated_at, canceled_at FROM subscriptions
       WHERE gateway = $1 AND (gateway_subscription_id = $2 OR (gateway_subscription_id IS NULL AND id::text = $3)) FOR UPDATE`,
     [gateway.nome, pg_.assinaturaId, pg_.referencia]);
   if (!s) return 'assinatura desconhecida';
@@ -330,15 +337,20 @@ async function aplicarPagamento(bd, env, pg_, recusado) {
   if (pagoAgora && !s.activated_at && pg_.valorCentavos < s.amount_cents) return 'valor menor que o plano';
 
   // Avisos podem chegar fora de ordem: cobrança cancelada não volta, e paga só muda para cancelada (estorno).
-  await bd.query(
+  const cobranca = await uma(bd,
     `INSERT INTO payments (subscription_id, gateway, gateway_payment_id, amount_cents, due_date, status, paid_at)
      VALUES ($1, $2, $3, $4, $5, $6, CASE WHEN $6 = 'paid' THEN now() END)
      ON CONFLICT (gateway, gateway_payment_id) DO UPDATE SET
        status = CASE WHEN payments.status = 'canceled' OR (payments.status = 'paid' AND EXCLUDED.status <> 'canceled') THEN payments.status ELSE EXCLUDED.status END,
-       paid_at = coalesce(payments.paid_at, EXCLUDED.paid_at), updated_at = now()`,
+       paid_at = coalesce(payments.paid_at, EXCLUDED.paid_at), updated_at = now() RETURNING paid_at`,
     [s.id, gateway.nome, pg_.id, pg_.valorCentavos, pg_.vencimento, recusado && pg_.situacao === 'pending' ? 'past_due' : pg_.situacao]);
 
-  if (s.status === 'canceled') return null; // o pagamento fica registrado, mas não reativa
+  if (s.status === 'canceled') { // o pagamento fica registrado, mas não reativa
+    // Só o que foi pago depois do cancelamento: o cartão avisa de novo quando o dinheiro cai, e esse já valia.
+    if (!pagoAgora || cobranca.paid_at <= s.canceled_at) return null;
+    console.error('webhook: pagamento em assinatura cancelada', s.id, pg_.id);
+    return 'pago após cancelamento: estornar ou ativar';
+  }
   if (pg_.estornado) {
     await bd.query("UPDATE subscriptions SET status = 'canceled', canceled_at = now(), updated_at = now() WHERE id = $1", [s.id]);
     return null;
@@ -450,10 +462,11 @@ async function receberArquivo(b, request, env) {
   return json({ url: `${new URL(request.url).origin}/api/onboarding/arquivos/${nome}` }, 201);
 }
 
+// "attachment": aberto direto, o navegador baixa em vez de exibir no endereço do site. Na página, a imagem aparece igual.
 async function verArquivo(b, nome, env) {
   const arquivo = RE_ARQUIVO.test(nome) && await env.ARQUIVOS.get(pastaDe(b) + nome);
   if (!arquivo) return erro(404, 'nao_encontrado');
-  return new Response(arquivo.body, { headers: { 'Content-Type': arquivo.httpMetadata.contentType, 'Content-Disposition': `inline; filename="${nome}"`, 'Referrer-Policy': 'no-referrer' } });
+  return new Response(arquivo.body, { headers: { 'Content-Type': arquivo.httpMetadata.contentType, 'Content-Disposition': `attachment; filename="${nome}"`, 'Referrer-Policy': 'no-referrer' } });
 }
 
 async function enviarBriefing(b, request, env, bd) {
