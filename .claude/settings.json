@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env*)",
+      "Read(./.dev.vars*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./node_modules/**)",
+      "Read(./.wrangler/**)",
+      "Read(./package-lock.json)",
+      "Edit(./lib/catalogo.js)",
+      "Edit(./sitemap.xml)"
+    ]
+  }
+}
